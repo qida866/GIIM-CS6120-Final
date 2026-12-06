@@ -1,0 +1,17 @@
+{
+  "status": "SUCCESS",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "response": {
+    "status": "ready",
+    "greeting": "Hello / 你好"
+  },
+  "latency_ms": 8469.252127979416,
+  "usage": {
+    "prompt_tokens": 27,
+    "completion_tokens": 21,
+    "total_tokens": 48
+  },
+  "at": "2026-12-05T07:56:36.173541+00:00"
+}

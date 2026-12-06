@@ -1,0 +1,39 @@
+# CS6120 retrieval and evaluation data
+
+## Verified source and licensing
+
+The original GIIM database initially contained 3,994 stored URLs and 3,983 indexed vectors, below the professor's target. That existing publisher corpus is preserved and is not copied into the externally shareable lab.
+
+The backfill uses [Fumika/Wikinews-multilingual](https://huggingface.co/datasets/Fumika/Wikinews-multilingual), a research dataset attributed to Fumika Isono / Primer AI and Wikinews contributors. Its dataset card identifies CC BY 2.5 and contains 15,200 records in 33 languages. Downloaded SHA-256: `b03da8d71ada96779e860e29a523a7e9f8bf5de3b595b45fd3c12d53b81958fa`. The importer rejects any other snapshot until reviewed.
+
+[English Wikinews copyright policy](https://en.wikinews.org/wiki/Wikinews:Copyright) distinguishes older CC BY 2.5 content from newer CC BY 4.0 material. This historical dataset predates the 2024 change; the importer preserves its declared license and original article links. Attribution is to Wikinews and its contributors, with the dataset curator credited. The original URLs provide contributor/history access. An actual Chinese retrieved source opened during verification currently displays a CC BY 4.0 footer. The index preserves the historical dataset’s declared CC BY 2.5 attribution; check edition-specific terms before redistribution. No images, fair-use media, paywalled articles or publisher HTML are imported. Review source-specific exceptions before redistribution; this is not a blanket clearance for all Wikinews media or future snapshots.
+
+Normalization is NFKC/whitespace. Duplicate URL and normalized body hashes are rejected, as are empty/short records and URLs whose host does not match the record's Wikinews language edition. Initial accepted manifest: **14,887 articles**, 33 languages; 170 short/empty records, 142 duplicates and one invalid source URL excluded. The target count is determined by the actual Qdrant scan, not this manifest count. Title/lead text is shortened for indexing and marked as such. Full available text goes through the existing ingestion/deduplication function into the isolated lab News table.
+
+Dates are parsed only when the source supplies ISO YYYY-MM-DD. Midnight UTC represents day precision, not a known publication time. There are 5,224 parsed dates; remaining localized/missing dates stay null and the original date string is preserved. Do not copy English dates to translations. Default retrieval excludes undated evidence; the explicit include-undated option warns that temporal eligibility is unverified.
+
+## Evaluation candidates, not ground truth
+
+User confirmed no separate human-reviewed dataset exists. `scripts.cs6120_candidates` builds 500 actual article pairs: 167 SAME_EVENT suggestions, 167 FOLLOW_UP_EVENT suggestions and 166 UNRELATED_EVENT suggestions. **484 are cross-lingual** in the revised v2 set (377 test / 123 validation candidates). Suggestions use existing language links, different-page title overlap of at least two non-generic terms, ranked by term rarity, with a 1–90-day English anchor gap, or seeded random distinct groups. These are heuristics, not adjudicated labels. In particular, title overlap often means shared topic rather than follow-up.
+
+English anchor dates guide candidate sampling only; they are not asserted as another article's publication date. The 2023 observation cutoff covers this historical snapshot and is fixed in the candidate manifest. Linked-page groups are reserved once during sampling, so candidates do not knowingly share those groups across validation/test. This does not prove that different Wikinews groups never describe the same broader event chain. Reviewers must identify this risk; merge/adjudicate such groups before a final research split.
+
+The first candidate set is preserved privately. A browser inspection exposed a weak suggestion based on a shared number word; v2 uses stricter overlap and a regression test excludes that failure. Even v2 may pair related topics or different participants incorrectly. Class counts describe **suggestions**, not a guarantee of the final reviewed balance. No approvals were manufactured.
+
+Review UI: `/annotation`, reviewer role required. Read both excerpts, open originals, select a corrected label, enter notes, and explicitly approve or mark for further review/reject. The ledger records authenticated reviewer, timestamp, version and old revisions. Reloading resumes saved progress. Competing saves return 409 rather than overwrite. Export JSON/CSV contains only currently approved rows; JSONL is evaluator-compatible. A single approval is not inter-annotator agreement.
+
+For final evaluation prefer the JSON export and run `scripts.cs6120_reviewed --source reviewed.json --output reviewed.jsonl --corpus corpus.jsonl`. This checks human-review metadata and existing event-group/article split leakage checks, then reports input/corpus overlap. No automatic suggestions can enter the evaluator as ground truth. The prior 15 synthetic fixtures remain separately identified as authored smoke tests, not part of the 500 real candidates.
+
+The retrieval corpus intentionally includes input articles and related translations. Query-time ID and near-duplicate exclusion removes the two inputs; other parallel reports may remain. Labels, suggestion rationales, review notes and expected answers never enter the classifier request. Report this overlap and consider a stricter event-group holdout ablation before claiming research generalization. No retrieval relevance judgments exist; do not report Precision@K/MRR as measured.
+
+## Exact indexed snapshot
+
+The frozen scan at `2026-12-05T07:54:57.638653+00:00` found **14,887 unique stored articles**, **10,725 unique real indexed articles**, **11,016 valid vectors**, **33 indexed languages**, no duplicate indexed lead texts and no invalid vectors. Manifest coverage is **72.04%**; **4,162 imported articles remain unindexed**. Indexing was deliberately paused after passing the mandatory threshold to reserve memory for live verification. Resume with the same manifest/fingerprints to finish the remainder, and create a new scan afterward.
+
+Of the indexed articles, 6,968 have unknown/unparsed publication dates. This is a historical research corpus, not a current-news or globally representative sample. Full source/language/date counts and collection configuration are in [the exact scan](cs6120-evidence/corpus-verification.json). Candidate sampling covers the full manifest, so not every input or related article is indexed; query-time input exclusion remains required. Freeze this corpus scan for any compared experiments rather than indexing between modes.
+
+## Final full-coverage update (supersedes the earlier partial snapshot)
+
+The new full scan at **2026-12-06 05:35:32 UTC** verifies **14,887 unique indexed real articles**, **15,317/15,317 valid dense vectors**, **33 languages**, **100% manifest coverage**, **0 missing article IDs**, **0 duplicate indexed leads**, and **0 unsafe/missing original URLs**. There are **9,663 unknown/unparsed publication dates**. The extra vectors are chunks, not additional unique articles. See `cs6120-evidence/corpus-final-indexed.json` for actual distributions and configuration. The original partial scan remains historical evidence.
+
+The 500 candidates still have 484 cross-lingual pairs and zero fabricated approvals. Independent assignments are 187/187/186, including 60 double-reviewed pairs. The current workflow hides suggestions and requires explicit adjudication; it supersedes the earlier single-review interface description above. Previously exposed demo articles and connected event chains move to validation only in the formal export, preserving the original candidates and labels. Missing dates, heuristic candidate bias, incomplete human language coverage and unknown broader event links remain limitations.

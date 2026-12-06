@@ -1,0 +1,826 @@
+[
+  {
+    "example": "Wikinews SAME_EVENT candidate 1 (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:36:24.532202+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/Microsoft_Taiwan,_IGS,_GameFlier,_and_Softstar_win_the_Popular_Game_Voting_of_2008_Taipei_Game_Show",
+      "https://zh.wikinews.org/wiki/2008%E5%8F%B0%E5%8C%97%E5%9C%8B%E9%9A%9B%E9%9B%BB%E7%8E%A9%E5%B1%95%E9%A2%A8%E9%9B%B2%E9%81%8A%E6%88%B2%E7%A5%A8%E9%81%B8_%E9%88%8A%E8%B1%A1%E9%9B%BB%E5%AD%90%E6%88%90%E6%9C%80%E5%A4%A7%E8%B4%8F%E5%AE%B6_%E5%8F%B0%E7%81%A3%E5%BE%AE%E8%BB%9F%E6%94%A4%E4%BD%8D%E6%9C%80%E9%A2%A8%E5%85%89"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "bd14b3a0-38fc-4279-821f-e55513c0e42e",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.7228440395816389,
+            "input_tokens": [
+              159,
+              401
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 2153.2559180050157
+          },
+          "explanation": "Both articles describe the same event: the 2008 Taipei Game Show's Popular Game Voting competition. Article A mentions it as the first-ever vote with specific categories. Article B (in Chinese) details the same competition, noting it was held on the last day of the exhibition (26th) with voting conducted before the end of the day (27th). The event time aligns with the 2008 Taipei Game Show, and both reports focus on the voting outcome without referencing later actions. The organizer (Taipei Computer Association) is consistent across both. No later consequences or distinct milestones are described in either report.",
+          "uncertainty": "Both articles reference the same event without explicit time conflict. Article B's date (26th) and voting completion (27th) align with Article A's publication date (Jan 29, 2008) as the event occurred before the publication. No retrieved reports conflict.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1181,
+            "completion_tokens": 224,
+            "total_tokens": 1405
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 2153.2559180050157,
+            "retrieval_ms": 0.0,
+            "inference_ms": 4862.8043360076845,
+            "total_ms": 7025.316170009319
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "1baa10d5-bae8-48d2-98c4-b506ce19e96a",
+          "status": "ERROR",
+          "prediction": null,
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": null,
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.7228440395816389,
+            "input_tokens": [
+              159,
+              401
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 2153.2559180050157
+          },
+          "explanation": "",
+          "uncertainty": "",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "1bcb5210-588c-58ef-8567-733cdbcfa151",
+              "article_id": "wikinews:2690aa46a939ead1d5122f7c83cbb2a9",
+              "title": "2008台灣精品金銀質獎 華碩電腦成最大贏家",
+              "language": "zh",
+              "published_at": null,
+              "source": "Wikinews zh",
+              "source_url": "https://zh.wikinews.org/wiki/2008%E5%8F%B0%E7%81%A3%E7%B2%BE%E5%93%81%E9%87%91%E9%8A%80%E8%B3%AA%E7%8D%8E_%E8%8F%AF%E7%A2%A9%E9%9B%BB%E8%85%A6%E6%88%90%E6%9C%80%E5%A4%A7%E8%B4%8F%E5%AE%B6",
+              "retrieval_score": 0.7319125,
+              "content_excerpt": "2008台灣精品金銀質獎 華碩電腦成最大贏家 以推廣台灣優質產品為目標的「第十六屆台灣精品獎」,今(22)日於台北國際會議中心正式公布最終的金、銀質優勝產品,產官學界高層,無不重視此項盛會,因為今年的評選,各廠商來勢洶洶,除了曾在國外的評選(iF、Red Dot、G-mark等)揚名立萬,加上國際電腦展即將於六月初開幕,進而更具指標性。 今年的精品獎,共有601件產品參與評選,較往年成長23%,而在國際電腦展前夕,受到關注的資訊相關商品,則佔了65%。評選部份,除了由國內外專家,依照「研發」、「設計」、「品質」、「行銷」等四項,發掘最後的金、銀獎商品,今年,更在評選前,舉辦民眾手機暨網路票選與專題演講等活動,藉以將台灣形象推廣至民間與國際市場。 最終,資訊與電子產業的6金獎14銀獎中,以華碩的2金6銀,外加Eee PC 4G獲得民眾的青睞,成為「最佳人氣商品」,進而拿下台灣精品風雲獎,是最為亮眼的;友訊科技不但以DGS-1008D拿下銀獎,更因此與微星科技,以歷年累積50獎項的成績,一同拿下「台灣精品成就獎」的榮譽。 體育用品產業的競爭,美利達則以Ninety Six極輕量化全避震車,略勝一籌,拿下金獎,巨大的Trance X與Twist Comfort,喬山的S7200HRT橢圓機,以及久裕的整合式全碳",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 1987,
+          "citation_validation": "NOT_RUN",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": null,
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 2153.2559180050157,
+            "retrieval_ms": 5088.294294022489,
+            "inference_ms": 9.190417011268437,
+            "total_ms": 7262.711211980786
+          },
+          "error": "local_context_budget_exceeded"
+        },
+        "prediction_changed": null,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  },
+  {
+    "example": "Wikinews SAME_EVENT candidate 2 (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:36:41.802364+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/Two_bomb_blasts_kill_at_least_17_in_Istanbul,_Turkey",
+      "https://zh.wikinews.org/wiki/%E5%9C%9F%E8%80%B3%E5%85%B6%E4%BC%8A%E6%96%AF%E5%9D%A6%E5%B8%83%E7%88%BE%E7%99%BC%E7%94%9F%E5%85%A9%E6%AC%A1%E7%82%B8%E5%BD%88%E7%88%86%E7%82%B8%E5%A4%9A%E4%BA%BA%E5%96%AA%E7%94%9F"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "81ea643c-9a01-47d1-9e93-29e601bf425a",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.7628203029203762,
+            "input_tokens": [
+              142,
+              305
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 511.7892080452293
+          },
+          "explanation": "Both reports describe the same terrorist attack in Istanbul on July 27, 2008 (Sunday evening), with 17+ deaths and 150+ injuries. The 2003 attack is a historical reference but not the primary event here. Both mention the same location (Güngören district), casualties, and Al-Qaeda's prior claim. No distinct follow-up or unrelated events are described. The date aligns with Sunday evening (July 27) per article A's publication date (2008-07-28) and article B's context (yesterday = July 27).",
+          "uncertainty": "Article B's published_at is null; exact casualty numbers differ slightly (14 vs 16) but both reports describe the same event. The 2003 attack is a reference point, not the primary event.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1047,
+            "completion_tokens": 214,
+            "total_tokens": 1261
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 511.7892080452293,
+            "retrieval_ms": 0.0,
+            "inference_ms": 3164.5504179759882,
+            "total_ms": 3685.3762509999797
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "1fff5001-5b2d-4b98-8c5d-7a0fdf5d779c",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.7628203029203762,
+            "input_tokens": [
+              142,
+              305
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 511.7892080452293
+          },
+          "explanation": "Both articles describe the same terrorist attack in Istanbul on July 27, 2008 (per article A's published_at: 2008-07-28T00:00:00Z, which implies the event occurred the previous day). Article A states 17 killed, 150+ wounded; article B reports initial 14 dead, later 16 dead. The explosions occurred in Güngören district, with two blasts 10 minutes apart, targeting residential area. Both mention Al-Qaeda claimed 2003 attack as context but this is background. The direct link is the same event: two bomb blasts in Istanbul on July 27, 2008, with consistent casualty figures (16-17 dead) and location. No follow-up or unrelated events described here.",
+          "uncertainty": "Article B's published_at is null; exact event time not specified in either article. Article A's published_at is 2008-07-28T00:00:00Z (event likely July 27, 2008). Article B mentions initial 14 dead, later 16 dead; article A says 17 dead. Retrieved report says 18 dead but this is likely a different count or rounding.",
+          "evidence_ids": [
+            "04df4050-ec6c-5bf1-b183-3ab3a5d557c5"
+          ],
+          "citations": [
+            {
+              "evidence_id": "04df4050-ec6c-5bf1-b183-3ab3a5d557c5",
+              "quote": "Lo scoppio di due bombe provoca decine di morti a Istanbul"
+            }
+          ],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "04df4050-ec6c-5bf1-b183-3ab3a5d557c5",
+              "article_id": "wikinews:a61fe6d211a403c0f7ad3977b27ac868",
+              "title": "Lo scoppio di due bombe provoca decine di morti a Istanbul",
+              "language": "it",
+              "published_at": null,
+              "source": "Wikinews it",
+              "source_url": "https://it.wikinews.org/wiki/Lo_scoppio_di_due_bombe_provoca_decine_di_morti_a_Istanbul",
+              "retrieval_score": 0.7937145,
+              "content_excerpt": "Lo scoppio di due bombe provoca decine di morti a Istanbul Lo scoppio di due ordigni, a una ventina di minuti l'uno dall'altro, ha causato almeno 18 morti e 154 feriti nella città turca di Istanbul. Le esplosioni, in un primo momento attribuite a una fuga di gas, non sono state ancora rivendicate ma si presume che possano essere ricondotte al movimento curdo del PKK. Le bombe erano state posizionate all'interno di una cabina telefonica e di un cassonetto della spazzatura e sono state fatte scoppiare a distanza di tempo in modo da provocare vittime anche fra i soccorritori. La zona è stata presto evacuata per la paura della presenza di una terza bomba,",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 1145,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1323,
+            "completion_tokens": 375,
+            "total_tokens": 1698
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 511.7892080452293,
+            "retrieval_ms": 7509.272170020267,
+            "inference_ms": 4848.512627009768,
+            "total_ms": 12919.381964020431
+          },
+          "error": null
+        },
+        "prediction_changed": false,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  },
+  {
+    "example": "Wikinews FOLLOW_UP_EVENT candidate: Discovery launch and landing (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:37:02.431731+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/Space_Shuttle_Discovery_launches_on_final_mission",
+      "https://fr.wikinews.org/wiki/Espace_:_dernier_atterrissage_de_la_navette_Discovery"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "11bcdf01-4533-46d3-bed2-dc1ed7288057",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.6873673999269438,
+            "input_tokens": [
+              157,
+              176
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 410.687625000719
+          },
+          "explanation": "Both articles describe the same event: Space Shuttle Discovery's final launch (STS-133) from Kennedy Space Center on Feb 25, 2011. Article A specifies launch time (4:53 p.m. EDT), while Article B describes landing (16:58:14 UTC) but is mislabeled as 'landing' when it's actually the launch. The mission details (delivering ISS modules) and participants match. The time discrepancy is due to time zones (EDT vs UTC), but both refer to the same STS-133 mission. The key is that the primary action is the same launch event, not the landing described in Article B.",
+          "uncertainty": "Article B describes landing but is mislabeled as 'last landing' in French title; actual event is launch. Time zones differ (EDT vs UTC), but both events are part of the same STS-133 mission. No explicit landing time in Article A.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 897,
+            "completion_tokens": 236,
+            "total_tokens": 1133
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 410.687625000719,
+            "retrieval_ms": 0.0,
+            "inference_ms": 3298.4472940443084,
+            "total_ms": 3719.502876047045
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "88b4500a-b62f-40fc-a0f4-e5a921f0aa28",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.6873673999269438,
+            "input_tokens": [
+              157,
+              176
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 410.687625000719
+          },
+          "explanation": "Both articles describe the same event: Space Shuttle Discovery's final launch (STS-133) from Kennedy Space Center on February 24, 2011. Article A states launch time (4:53 p.m. EDT), participants, and mission purpose. Article B describes landing (not launch) but is a translation of the same event chain. The retrieved reports confirm the launch date (Feb 24) and landing date (March 10), but the primary action in both articles is the launch event. The key is that both describe the same bounded occurrence (launch) with compatible participants, place, and time. The landing is a later consequence but the articles focus on the launch as the primary action.",
+          "uncertainty": "Article B mentions landing time (16:58 UTC) but article A describes launch. The primary action is launch per both articles. Retrieved reports confirm launch date (Feb 24) but not the exact time in both articles. The landing is a follow-up event, not the primary action in either article.",
+          "evidence_ids": [
+            "182855d6-3682-5ebf-acbf-103c6a8733f8",
+            "ae0a551d-918e-576f-bb08-675fbcb0b0d9"
+          ],
+          "citations": [
+            {
+              "evidence_id": "182855d6-3682-5ebf-acbf-103c6a8733f8",
+              "quote": "STS-133 launched on February 24"
+            },
+            {
+              "evidence_id": "ae0a551d-918e-576f-bb08-675fbcb0b0d9",
+              "quote": "La mission était nécessaire pour livrer du matériel à la station"
+            }
+          ],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "182855d6-3682-5ebf-acbf-103c6a8733f8",
+              "article_id": "wikinews:e6c20fd6cad2e42b5ef0c24e47c3de36",
+              "title": "Space Shuttle Discovery lands for final time",
+              "language": "en",
+              "published_at": "2011-03-10T00:00:00Z",
+              "source": "Wikinews en",
+              "source_url": "https://en.wikinews.org/wiki/Space_Shuttle_Discovery_lands_for_final_time",
+              "retrieval_score": 0.8721583,
+              "content_excerpt": "Space Shuttle Discovery lands for final time The Space Shuttle Discovery successfully landed Wednesday at the Kennedy Space Center in Florida at 11:57 AM EST (16:57 UTC) for what is scheduled to be the final time in its operational career. Upon landing, the shuttle and its six-person crew wrapped up the STS-133 mission, the Discovery's 39th and final flight into space. STS-133 launched on February 24, after several launch delays since last November due to numerous technical issues. During the twelve-day mission, the crew transported supplies and parts to the International Space Station (ISS) including Robonaut2, the first dexterous human",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            },
+            {
+              "evidence_id": "ae0a551d-918e-576f-bb08-675fbcb0b0d9",
+              "article_id": "wikinews:4618fe9eeb4e11dc7fd47db3fccc58e4",
+              "title": "La navette Discovery se pose à Cap Canaveral",
+              "language": "fr",
+              "published_at": null,
+              "source": "Wikinews fr",
+              "source_url": "https://fr.wikinews.org/wiki/La_navette_Discovery_se_pose_%C3%A0_Cap_Canaveral",
+              "retrieval_score": 0.81687206,
+              "content_excerpt": "La navette Discovery se pose à Cap Canaveral La navette Discovery s'est posée à Cap Canaveral à 1314 UTC. Elle revient d'une mission de 13 jours sur la Station spatiale internationale ISS. La mission était nécessaire pour livrer du matériel à la station et redescendre sur Terre les déchets d'ISS.",
+              "rank": 2,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 1888,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1299,
+            "completion_tokens": 369,
+            "total_tokens": 1668
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 410.687625000719,
+            "retrieval_ms": 10874.930878984742,
+            "inference_ms": 4882.084710989147,
+            "total_ms": 16181.451965007
+          },
+          "error": null
+        },
+        "prediction_changed": false,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  },
+  {
+    "example": "Wikinews FOLLOW_UP_EVENT candidate 2 (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:37:18.506598+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/Sony_Computer_Entertainment_announce_talent_project_to_help_digital_content_industry_in_Taiwan",
+      "https://zh.wikinews.org/wiki/Sony_Fair_2008_%E5%8F%B0%E5%8C%97%E4%BA%AE%E7%9B%B8_%E4%B8%BB%E6%89%93%E9%AB%98%E7%95%AB%E8%B3%AA%E5%BD%B1%E9%9F%B3%E5%A8%9B%E6%A8%82"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "d0c82a8f-ca08-42c7-a597-7b2d652a9813",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.5437617591331358,
+            "input_tokens": [
+              145,
+              179
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 444.1862920066342
+          },
+          "explanation": "Both articles describe Sony's digital content initiatives in Taiwan around 2008. Article A mentions the PS2/PSP project launch (Jan 25, 2008) with MOEA support. Article B describes Sony Fair 2008 in Taipei (likely April 2008) as a separate event. The projects are distinct: one is a talent R&D project (Jan 2008), the other is a physical exhibition (April 2008). No direct causal link exists between them. They share Sony and Taiwan but are different actions with no explicit connection.",
+          "uncertainty": "Article B's publication date is null; event timing relative to Article A is unclear. Both are Sony Taiwan activities but distinct actions.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 900,
+            "completion_tokens": 187,
+            "total_tokens": 1087
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 444.1862920066342,
+            "retrieval_ms": 0.0,
+            "inference_ms": 2709.21391795855,
+            "total_ms": 3162.5707509811036
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "855cfb7c-6a08-481e-9f99-ebd3f71e089e",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.5437617591331358,
+            "input_tokens": [
+              145,
+              179
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 444.1862920066342
+          },
+          "explanation": "Both articles describe Sony's 2008 Taipei Fair event, with article_a mentioning the project launch (Sep 2008) and article_b describing the April 2008 fair. The retrieved report confirms the April 2008 event as the same occurrence. The key is the direct link: the fair is the event described in both, with article_b being the primary action (April 2008 fair) and article_a being a later project announcement (Sep 2008). However, the problem states to classify by PRIMARY REAL-WORLD ACTION, not shared story. The primary action in article_a is the project announcement (Sep 2008), while in article_b it's the fair event (April 2008). These are distinct events with a direct link: the fair is a precursor to the project's context. But the retrieved report shows the fair happened in April 2008, while article_a mentions a September launch project. The problem says: 'Determine the link from the articles, not topic similarity.' The articles don't explicitly link the two actions. Article_a is about a project announcement (Sep 2008), article_b is about the fair (April 2008). They are two distinct events with no direct causal link. The retrieved report confirms the fair happened in April 2008, but it",
+          "uncertainty": "Article_a's project launch date is September 2008, but the retrieved report only confirms the April 2008 fair. No explicit link between the two actions is stated in the articles. The primary actions are distinct events: the fair (April 2008) and the project announcement (Sep 2008).",
+          "evidence_ids": [
+            "6fea420c-992c-5d32-a97b-7be947905309"
+          ],
+          "citations": [
+            {
+              "evidence_id": "6fea420c-992c-5d32-a97b-7be947905309",
+              "quote": "Sony Fair 2008 starts in Taipei, Taiwan with \"HD Entertainment Park\" The fifth annual Sony Fair, established and organized by Sony Taiwan Limited in Taipei, Taiwan since 2004, started at the North Square of Taipei 101 near the TWTC Hall 3 from April 3 to 13."
+            }
+          ],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "6fea420c-992c-5d32-a97b-7be947905309",
+              "article_id": "wikinews:6f6a6428fb43126e936a1b84719e9253",
+              "title": "Sony Fair 2008 starts in Taipei, Taiwan with \"HD Entertainment Park\"",
+              "language": "en",
+              "published_at": "2008-04-04T00:00:00Z",
+              "source": "Wikinews en",
+              "source_url": "https://en.wikinews.org/wiki/Sony_Fair_2008_starts_in_Taipei,_Taiwan_with_%22HD_Entertainment_Park%22",
+              "retrieval_score": 0.72411823,
+              "content_excerpt": "Sony Fair 2008 starts in Taipei, Taiwan with \"HD Entertainment Park\" The fifth annual Sony Fair, established and organized by Sony Taiwan Limited in Taipei, Taiwan since 2004, started at the North Square of Taipei 101 near the TWTC Hall 3 from April 3 to 13. With more opportunities and chances of Blu-ray and High-definition markets, the organizer named its theme slogan with \"High-definition Entertainment Park\". Not only executives supported this show, and high-definition AV-media showcases, but Sony BMG Taiwan will also invite several vocalists to hold some mini concerts in the Sony Fair 2008 to bring up the visitors during holiday nights.",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 1180,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1151,
+            "completion_tokens": 514,
+            "total_tokens": 1665
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 444.1862920066342,
+            "retrieval_ms": 4866.525878023822,
+            "inference_ms": 6611.458545026835,
+            "total_ms": 11932.515588996466
+          },
+          "error": null
+        },
+        "prediction_changed": false,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  },
+  {
+    "example": "Wikinews UNRELATED_EVENT candidate 1 (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:37:29.344253+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/China_sentences_dissident_to_eleven_years_in_prison",
+      "https://zh.wikinews.org/wiki/%E6%B0%91%E4%B8%BB%E7%B4%80%E5%BF%B5%E9%A4%A8%E6%8B%86%E5%8C%BE%E9%A1%8D_%E8%A8%98%E8%80%85%E9%81%AD%E6%83%A1%E6%84%8F%E6%92%9E%E5%82%B7_%E8%97%8D%E7%B6%A0%E5%90%8C%E8%81%B2%E8%AD%B4%E8%B2%AC%E6%9A%B4%E5%8A%9B%E8%A1%8C%E7%82%BA"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "b2e4641a-2229-42e2-89a3-400323ce75dc",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.4140233118417135,
+            "input_tokens": [
+              146,
+              380
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 782.6769170351326
+          },
+          "explanation": "Both articles describe distinct events: Article A is about Liu Xiaobo's prison sentence in China (2009-12-26), while Article B describes a journalist being injured during a political conflict in Taiwan (with no specific date). There is no direct causal link between the two events. The events are geographically and contextually separate with no shared participants, place, or time. Therefore, they are UNRELATED_EVENT.",
+          "uncertainty": "Article B has no published date; Article A's date is 2009-12-26. No direct link between events.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1110,
+            "completion_tokens": 149,
+            "total_tokens": 1259
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 782.6769170351326,
+            "retrieval_ms": 0.0,
+            "inference_ms": 2490.7893339986913,
+            "total_ms": 3282.5901270261966
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "a071592d-0e77-4707-97c3-24313c4df3a5",
+          "status": "ERROR",
+          "prediction": null,
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": null,
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.4140233118417135,
+            "input_tokens": [
+              146,
+              380
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 782.6769170351326
+          },
+          "explanation": "",
+          "uncertainty": "",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "e5e7d459-be47-5235-933b-c21263675cc1",
+              "article_id": "wikinews:f509ba67b6ca862ef644be2ba51be206",
+              "title": "11 Jahre Gefängnis für chinesischen Bürgerrechtler Liu Xiaobo",
+              "language": "de",
+              "published_at": null,
+              "source": "Wikinews de",
+              "source_url": "https://de.wikinews.org/wiki/11_Jahre_Gef%C3%A4ngnis_f%C3%BCr_chinesischen_B%C3%BCrgerrechtler_Liu_Xiaobo",
+              "retrieval_score": 0.8174735,
+              "content_excerpt": "11 Jahre Gefängnis für chinesischen Bürgerrechtler Liu Xiaobo Peking (China), 26.12.2009 – Der Bürgerrechtler Liu Xiaobo (54) wurde wegen Untergrabung der Staatsgewalt von einem chinesischen Gericht zu einer elfjährigen Haftstrafe verurteilt. Liu Xiaobo ist Verfasser eines Manifests (Charta 08), in dem zu mehr Demokratie und Beachtung der Menschenrechte in China aufgerufen wird. Von Menschenrechtsorganisationen, der US-Regierung sowie Vertretern der Europäischen Union wurde das Verfahren gegen Liu verurteilt.",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            },
+            {
+              "evidence_id": "9913a938-6717-5b12-b16d-50d2cdb18870",
+              "article_id": "wikinews:d5ed1ccabda3ecdf38081c08c96aa230",
+              "title": "Çinli Liu Xiaobo yargılanmaya başlandı",
+              "language": "tr",
+              "published_at": null,
+              "source": "Wikinews tr",
+              "source_url": "https://tr.wikinews.org/wiki/%C3%87inli_Liu_Xiaobo_yarg%C4%B1lanmaya_ba%C5%9Fland%C4%B1",
+              "retrieval_score": 0.7484442,
+              "content_excerpt": "Çinli Liu Xiaobo yargılanmaya başlandı Çin Halk Cumhuriyeti'nde hükümeti ve sosyalist sistemi devirmek amacıyla kışkırtıcı faaliyetlerde bulunduğu gerekçesiyle 2008'de tutuklanan muhalif sağcı lider Liu Xiaobo'nun yargılanmasına başlandı. Pekin'deki savcılık Xiaobo'nun 15 sene süre ile hapisle cezalandırılmasını talep etti. Bazı insan hakları dernekleri, Xiaobo'nun kesinlikle yargılanmamasını istedi. Ayrıca, Charta 08 adlı çağrıyı tasarlıyıp-hazırlayanlar arasında yer alıyor idi.",
+              "rank": 2,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 2026,
+          "citation_validation": "NOT_RUN",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": null,
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 782.6769170351326,
+            "retrieval_ms": 5532.971501990687,
+            "inference_ms": 6.964916945435107,
+            "total_ms": 6336.518877011258
+          },
+          "error": "local_context_budget_exceeded"
+        },
+        "prediction_changed": null,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  },
+  {
+    "example": "Wikinews UNRELATED_EVENT candidate 2 (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:37:51.147692+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/Man_with_grenades_arrested_outside_US_embassy_in_Austria",
+      "https://zh.wikinews.org/wiki/%E7%94%B0%E7%BA%B3%E8%A5%BF%E4%B8%80%E5%85%AD%E5%B2%81%E5%A5%B3%E7%AB%A5%E8%A2%AB%E9%BB%91%E7%86%8A%E6%9D%80%E6%AD%BB"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "168b1a1e-74f6-41cf-9bb7-56b34b2956d5",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.4506147657394106,
+            "input_tokens": [
+              169,
+              369
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 796.5272089932114
+          },
+          "explanation": "Both articles describe the same event: a man attempting to enter the US embassy in Vienna with explosives, leading to his arrest. The Chinese article describes a separate incident involving a bear attack in Tennessee, which is unrelated. The primary actions are distinct events with no direct link.",
+          "uncertainty": "Article B has no publication date; event times not specified in either article.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1064,
+            "completion_tokens": 100,
+            "total_tokens": 1164
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 796.5272089932114,
+            "retrieval_ms": 0.0,
+            "inference_ms": 1849.6461680042557,
+            "total_ms": 2656.2082509626634
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "9e024cd2-3525-4b5a-a39a-108b1e31aa03",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.4506147657394106,
+            "input_tokens": [
+              169,
+              369
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 796.5272089932114
+          },
+          "explanation": "Both articles describe the same event: a Bosnian man attempting to enter the US embassy in Vienna with a bag containing explosives (hand grenades, nails, Islamic literature) and being arrested. The Austrian counter-terrorism spokeswoman's quote about shrapnel effect matches the Spanish report's description of explosives, nails, and Islamic pamphlets. No temporal or causal links to other events are present. The Spanish report's publication date is missing but the US article's date (2007-10-01) aligns with the Spanish report's title mentioning '1 de octubre de 2007' (October 1, 2007).",
+          "uncertainty": "Spanish report's publication date is missing; US article published on 2007-10-01. Both events occurred on October 1, 2007 per the Spanish report's title and US article's date.",
+          "evidence_ids": [
+            "4fe57084-8937-5369-adf3-bbfa4ac97f62"
+          ],
+          "citations": [
+            {
+              "evidence_id": "4fe57084-8937-5369-adf3-bbfa4ac97f62",
+              "quote": "Con una mochila llena de explosivos, clavos y panfletos islamitas, el hombre fue detenido cuando dejó caer el bolso y trató de huir."
+            }
+          ],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "4fe57084-8937-5369-adf3-bbfa4ac97f62",
+              "article_id": "wikinews:fa003adc71581d4f11fa52e7b607fd7f",
+              "title": "Detienen ataque terrorista; el objetivo era la embajada estadounidense en Viena",
+              "language": "es",
+              "published_at": null,
+              "source": "Wikinews es",
+              "source_url": "https://es.wikinews.org/wiki/Detienen_ataque_terrorista;_el_objetivo_era_la_embajada_estadounidense_en_Viena",
+              "retrieval_score": 0.8123003,
+              "content_excerpt": "Detienen ataque terrorista; el objetivo era la embajada estadounidense en Viena 1 de octubre de 2007Viena, Austria — Policías austriacos arrestaron hoy a un hombre de origen bosnio después de que intentara entrar en la embajada de Estados Unidos en Viena con una mochila de explosivos. Con una mochila llena de explosivos, clavos y panfletos islamitas, el hombre fue detenido cuando dejó caer el bolso y trató de huir. Nadie resultó herido, pero la policía clausuró los accesos a la urbanización como medida de precaución. Agentes de policía patrullaron el área acompañados de perros rastreadores que olfatearon los explosivos. Los explosivos parecían ser granadas de mano; sin em",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 1221,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1345,
+            "completion_tokens": 308,
+            "total_tokens": 1653
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 796.5272089932114,
+            "retrieval_ms": 13107.810422952753,
+            "inference_ms": 4078.5142940003425,
+            "total_ms": 17998.499882989563
+          },
+          "error": null
+        },
+        "prediction_changed": false,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  }
+]

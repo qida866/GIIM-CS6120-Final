@@ -1,0 +1,3 @@
+
+# Standard CSV exports retain their recorded CRLF bytes.
+*.csv whitespace=cr-at-eol

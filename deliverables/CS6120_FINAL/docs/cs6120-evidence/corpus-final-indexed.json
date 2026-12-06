@@ -1,0 +1,1232 @@
+{
+  "verified_at": "2026-12-06T05:35:32.041671+00:00",
+  "collection": "event_lab_92a1f961f42d5550_b3de6a20125781ea",
+  "corpus_sha256": "b3de6a20125781eafcdc37bfb0168f54ea200c4eeb7d681ef3de58fbff3b74ee",
+  "status": "VERIFIED_SCAN",
+  "target": 10000,
+  "database": [
+    {
+      "total_articles": 14887,
+      "unique_urls": 14887,
+      "unique_content_hashes": 14887,
+      "missing_urls": 0,
+      "first_published": "2004-12-04 00:00:00+00",
+      "last_published": "2022-09-27 00:00:00+00"
+    }
+  ],
+  "database_languages": [
+    {
+      "language": "en",
+      "count": 5238
+    },
+    {
+      "language": "es",
+      "count": 1407
+    },
+    {
+      "language": "fr",
+      "count": 1238
+    },
+    {
+      "language": "de",
+      "count": 1009
+    },
+    {
+      "language": "pt",
+      "count": 1006
+    },
+    {
+      "language": "pl",
+      "count": 739
+    },
+    {
+      "language": "it",
+      "count": 604
+    },
+    {
+      "language": "zh",
+      "count": 480
+    },
+    {
+      "language": "ru",
+      "count": 428
+    },
+    {
+      "language": "ja",
+      "count": 288
+    },
+    {
+      "language": "nl",
+      "count": 278
+    },
+    {
+      "language": "ta",
+      "count": 229
+    },
+    {
+      "language": "sr",
+      "count": 226
+    },
+    {
+      "language": "sv",
+      "count": 210
+    },
+    {
+      "language": "cs",
+      "count": 208
+    },
+    {
+      "language": "ca",
+      "count": 191
+    },
+    {
+      "language": "tr",
+      "count": 111
+    },
+    {
+      "language": "he",
+      "count": 111
+    },
+    {
+      "language": "fi",
+      "count": 108
+    },
+    {
+      "language": "eo",
+      "count": 99
+    },
+    {
+      "language": "el",
+      "count": 94
+    },
+    {
+      "language": "hu",
+      "count": 87
+    },
+    {
+      "language": "uk",
+      "count": 75
+    },
+    {
+      "language": "no",
+      "count": 74
+    },
+    {
+      "language": "fa",
+      "count": 67
+    },
+    {
+      "language": "ar",
+      "count": 65
+    },
+    {
+      "language": "ko",
+      "count": 52
+    },
+    {
+      "language": "ro",
+      "count": 45
+    },
+    {
+      "language": "bs",
+      "count": 44
+    },
+    {
+      "language": "bg",
+      "count": 38
+    },
+    {
+      "language": "li",
+      "count": 26
+    },
+    {
+      "language": "sq",
+      "count": 10
+    },
+    {
+      "language": "th",
+      "count": 2
+    }
+  ],
+  "database_sources": [
+    {
+      "source_name": "Wikinews en",
+      "count": 5238
+    },
+    {
+      "source_name": "Wikinews es",
+      "count": 1407
+    },
+    {
+      "source_name": "Wikinews fr",
+      "count": 1238
+    },
+    {
+      "source_name": "Wikinews de",
+      "count": 1009
+    },
+    {
+      "source_name": "Wikinews pt",
+      "count": 1006
+    },
+    {
+      "source_name": "Wikinews pl",
+      "count": 739
+    },
+    {
+      "source_name": "Wikinews it",
+      "count": 604
+    },
+    {
+      "source_name": "Wikinews zh",
+      "count": 480
+    },
+    {
+      "source_name": "Wikinews ru",
+      "count": 428
+    },
+    {
+      "source_name": "Wikinews ja",
+      "count": 288
+    },
+    {
+      "source_name": "Wikinews nl",
+      "count": 278
+    },
+    {
+      "source_name": "Wikinews ta",
+      "count": 229
+    },
+    {
+      "source_name": "Wikinews sr",
+      "count": 226
+    },
+    {
+      "source_name": "Wikinews sv",
+      "count": 210
+    },
+    {
+      "source_name": "Wikinews cs",
+      "count": 208
+    },
+    {
+      "source_name": "Wikinews ca",
+      "count": 191
+    },
+    {
+      "source_name": "Wikinews tr",
+      "count": 111
+    },
+    {
+      "source_name": "Wikinews he",
+      "count": 111
+    },
+    {
+      "source_name": "Wikinews fi",
+      "count": 108
+    },
+    {
+      "source_name": "Wikinews eo",
+      "count": 99
+    },
+    {
+      "source_name": "Wikinews el",
+      "count": 94
+    },
+    {
+      "source_name": "Wikinews hu",
+      "count": 87
+    },
+    {
+      "source_name": "Wikinews uk",
+      "count": 75
+    },
+    {
+      "source_name": "Wikinews no",
+      "count": 74
+    },
+    {
+      "source_name": "Wikinews fa",
+      "count": 67
+    },
+    {
+      "source_name": "Wikinews ar",
+      "count": 65
+    },
+    {
+      "source_name": "Wikinews ko",
+      "count": 52
+    },
+    {
+      "source_name": "Wikinews ro",
+      "count": 45
+    },
+    {
+      "source_name": "Wikinews bs",
+      "count": 44
+    },
+    {
+      "source_name": "Wikinews bg",
+      "count": 38
+    },
+    {
+      "source_name": "Wikinews li",
+      "count": 26
+    },
+    {
+      "source_name": "Wikinews sq",
+      "count": 10
+    },
+    {
+      "source_name": "Wikinews th",
+      "count": 2
+    }
+  ],
+  "database_dates": [
+    {
+      "publication_month": "2004-12",
+      "count": 6
+    },
+    {
+      "publication_month": "2005-01",
+      "count": 11
+    },
+    {
+      "publication_month": "2005-02",
+      "count": 65
+    },
+    {
+      "publication_month": "2005-03",
+      "count": 89
+    },
+    {
+      "publication_month": "2005-04",
+      "count": 99
+    },
+    {
+      "publication_month": "2005-05",
+      "count": 65
+    },
+    {
+      "publication_month": "2005-06",
+      "count": 49
+    },
+    {
+      "publication_month": "2005-07",
+      "count": 90
+    },
+    {
+      "publication_month": "2005-08",
+      "count": 64
+    },
+    {
+      "publication_month": "2005-09",
+      "count": 81
+    },
+    {
+      "publication_month": "2005-10",
+      "count": 66
+    },
+    {
+      "publication_month": "2005-11",
+      "count": 50
+    },
+    {
+      "publication_month": "2005-12",
+      "count": 72
+    },
+    {
+      "publication_month": "2006-01",
+      "count": 96
+    },
+    {
+      "publication_month": "2006-02",
+      "count": 55
+    },
+    {
+      "publication_month": "2006-03",
+      "count": 82
+    },
+    {
+      "publication_month": "2006-04",
+      "count": 45
+    },
+    {
+      "publication_month": "2006-05",
+      "count": 50
+    },
+    {
+      "publication_month": "2006-06",
+      "count": 40
+    },
+    {
+      "publication_month": "2006-07",
+      "count": 75
+    },
+    {
+      "publication_month": "2006-08",
+      "count": 79
+    },
+    {
+      "publication_month": "2006-09",
+      "count": 52
+    },
+    {
+      "publication_month": "2006-10",
+      "count": 38
+    },
+    {
+      "publication_month": "2006-11",
+      "count": 38
+    },
+    {
+      "publication_month": "2006-12",
+      "count": 44
+    },
+    {
+      "publication_month": "2007-01",
+      "count": 39
+    },
+    {
+      "publication_month": "2007-02",
+      "count": 57
+    },
+    {
+      "publication_month": "2007-03",
+      "count": 46
+    },
+    {
+      "publication_month": "2007-04",
+      "count": 48
+    },
+    {
+      "publication_month": "2007-05",
+      "count": 53
+    },
+    {
+      "publication_month": "2007-06",
+      "count": 49
+    },
+    {
+      "publication_month": "2007-07",
+      "count": 102
+    },
+    {
+      "publication_month": "2007-08",
+      "count": 107
+    },
+    {
+      "publication_month": "2007-09",
+      "count": 94
+    },
+    {
+      "publication_month": "2007-10",
+      "count": 109
+    },
+    {
+      "publication_month": "2007-11",
+      "count": 81
+    },
+    {
+      "publication_month": "2007-12",
+      "count": 83
+    },
+    {
+      "publication_month": "2008-01",
+      "count": 88
+    },
+    {
+      "publication_month": "2008-02",
+      "count": 90
+    },
+    {
+      "publication_month": "2008-03",
+      "count": 75
+    },
+    {
+      "publication_month": "2008-04",
+      "count": 58
+    },
+    {
+      "publication_month": "2008-05",
+      "count": 55
+    },
+    {
+      "publication_month": "2008-06",
+      "count": 75
+    },
+    {
+      "publication_month": "2008-07",
+      "count": 62
+    },
+    {
+      "publication_month": "2008-08",
+      "count": 81
+    },
+    {
+      "publication_month": "2008-09",
+      "count": 59
+    },
+    {
+      "publication_month": "2008-10",
+      "count": 41
+    },
+    {
+      "publication_month": "2008-11",
+      "count": 37
+    },
+    {
+      "publication_month": "2008-12",
+      "count": 36
+    },
+    {
+      "publication_month": "2009-01",
+      "count": 35
+    },
+    {
+      "publication_month": "2009-02",
+      "count": 28
+    },
+    {
+      "publication_month": "2009-03",
+      "count": 39
+    },
+    {
+      "publication_month": "2009-04",
+      "count": 33
+    },
+    {
+      "publication_month": "2009-05",
+      "count": 45
+    },
+    {
+      "publication_month": "2009-06",
+      "count": 46
+    },
+    {
+      "publication_month": "2009-07",
+      "count": 38
+    },
+    {
+      "publication_month": "2009-08",
+      "count": 38
+    },
+    {
+      "publication_month": "2009-09",
+      "count": 33
+    },
+    {
+      "publication_month": "2009-10",
+      "count": 52
+    },
+    {
+      "publication_month": "2009-11",
+      "count": 40
+    },
+    {
+      "publication_month": "2009-12",
+      "count": 52
+    },
+    {
+      "publication_month": "2010-01",
+      "count": 62
+    },
+    {
+      "publication_month": "2010-02",
+      "count": 34
+    },
+    {
+      "publication_month": "2010-03",
+      "count": 34
+    },
+    {
+      "publication_month": "2010-04",
+      "count": 56
+    },
+    {
+      "publication_month": "2010-05",
+      "count": 63
+    },
+    {
+      "publication_month": "2010-06",
+      "count": 36
+    },
+    {
+      "publication_month": "2010-07",
+      "count": 35
+    },
+    {
+      "publication_month": "2010-08",
+      "count": 31
+    },
+    {
+      "publication_month": "2010-09",
+      "count": 26
+    },
+    {
+      "publication_month": "2010-10",
+      "count": 26
+    },
+    {
+      "publication_month": "2010-11",
+      "count": 21
+    },
+    {
+      "publication_month": "2010-12",
+      "count": 42
+    },
+    {
+      "publication_month": "2011-01",
+      "count": 32
+    },
+    {
+      "publication_month": "2011-02",
+      "count": 22
+    },
+    {
+      "publication_month": "2011-03",
+      "count": 56
+    },
+    {
+      "publication_month": "2011-04",
+      "count": 33
+    },
+    {
+      "publication_month": "2011-05",
+      "count": 21
+    },
+    {
+      "publication_month": "2011-06",
+      "count": 26
+    },
+    {
+      "publication_month": "2011-07",
+      "count": 26
+    },
+    {
+      "publication_month": "2011-08",
+      "count": 21
+    },
+    {
+      "publication_month": "2011-09",
+      "count": 12
+    },
+    {
+      "publication_month": "2011-10",
+      "count": 11
+    },
+    {
+      "publication_month": "2011-11",
+      "count": 7
+    },
+    {
+      "publication_month": "2011-12",
+      "count": 11
+    },
+    {
+      "publication_month": "2012-01",
+      "count": 18
+    },
+    {
+      "publication_month": "2012-02",
+      "count": 14
+    },
+    {
+      "publication_month": "2012-03",
+      "count": 18
+    },
+    {
+      "publication_month": "2012-04",
+      "count": 14
+    },
+    {
+      "publication_month": "2012-05",
+      "count": 8
+    },
+    {
+      "publication_month": "2012-06",
+      "count": 6
+    },
+    {
+      "publication_month": "2012-07",
+      "count": 8
+    },
+    {
+      "publication_month": "2012-08",
+      "count": 4
+    },
+    {
+      "publication_month": "2012-09",
+      "count": 5
+    },
+    {
+      "publication_month": "2012-10",
+      "count": 8
+    },
+    {
+      "publication_month": "2012-11",
+      "count": 9
+    },
+    {
+      "publication_month": "2012-12",
+      "count": 7
+    },
+    {
+      "publication_month": "2013-01",
+      "count": 10
+    },
+    {
+      "publication_month": "2013-02",
+      "count": 9
+    },
+    {
+      "publication_month": "2013-03",
+      "count": 16
+    },
+    {
+      "publication_month": "2013-04",
+      "count": 21
+    },
+    {
+      "publication_month": "2013-05",
+      "count": 7
+    },
+    {
+      "publication_month": "2013-06",
+      "count": 7
+    },
+    {
+      "publication_month": "2013-07",
+      "count": 11
+    },
+    {
+      "publication_month": "2013-08",
+      "count": 15
+    },
+    {
+      "publication_month": "2013-09",
+      "count": 8
+    },
+    {
+      "publication_month": "2013-10",
+      "count": 2
+    },
+    {
+      "publication_month": "2013-11",
+      "count": 10
+    },
+    {
+      "publication_month": "2013-12",
+      "count": 5
+    },
+    {
+      "publication_month": "2014-01",
+      "count": 4
+    },
+    {
+      "publication_month": "2014-02",
+      "count": 5
+    },
+    {
+      "publication_month": "2014-03",
+      "count": 5
+    },
+    {
+      "publication_month": "2014-04",
+      "count": 4
+    },
+    {
+      "publication_month": "2014-05",
+      "count": 1
+    },
+    {
+      "publication_month": "2014-06",
+      "count": 6
+    },
+    {
+      "publication_month": "2014-07",
+      "count": 3
+    },
+    {
+      "publication_month": "2014-08",
+      "count": 11
+    },
+    {
+      "publication_month": "2014-09",
+      "count": 6
+    },
+    {
+      "publication_month": "2014-10",
+      "count": 3
+    },
+    {
+      "publication_month": "2014-11",
+      "count": 4
+    },
+    {
+      "publication_month": "2014-12",
+      "count": 8
+    },
+    {
+      "publication_month": "2015-01",
+      "count": 9
+    },
+    {
+      "publication_month": "2015-02",
+      "count": 10
+    },
+    {
+      "publication_month": "2015-03",
+      "count": 9
+    },
+    {
+      "publication_month": "2015-04",
+      "count": 9
+    },
+    {
+      "publication_month": "2015-05",
+      "count": 9
+    },
+    {
+      "publication_month": "2015-06",
+      "count": 7
+    },
+    {
+      "publication_month": "2015-07",
+      "count": 9
+    },
+    {
+      "publication_month": "2015-08",
+      "count": 11
+    },
+    {
+      "publication_month": "2015-09",
+      "count": 5
+    },
+    {
+      "publication_month": "2015-10",
+      "count": 5
+    },
+    {
+      "publication_month": "2015-11",
+      "count": 2
+    },
+    {
+      "publication_month": "2015-12",
+      "count": 5
+    },
+    {
+      "publication_month": "2016-01",
+      "count": 4
+    },
+    {
+      "publication_month": "2016-02",
+      "count": 4
+    },
+    {
+      "publication_month": "2016-03",
+      "count": 7
+    },
+    {
+      "publication_month": "2016-04",
+      "count": 5
+    },
+    {
+      "publication_month": "2016-05",
+      "count": 9
+    },
+    {
+      "publication_month": "2016-06",
+      "count": 5
+    },
+    {
+      "publication_month": "2016-07",
+      "count": 10
+    },
+    {
+      "publication_month": "2016-08",
+      "count": 4
+    },
+    {
+      "publication_month": "2016-09",
+      "count": 2
+    },
+    {
+      "publication_month": "2016-10",
+      "count": 6
+    },
+    {
+      "publication_month": "2016-11",
+      "count": 3
+    },
+    {
+      "publication_month": "2016-12",
+      "count": 7
+    },
+    {
+      "publication_month": "2017-01",
+      "count": 20
+    },
+    {
+      "publication_month": "2017-02",
+      "count": 4
+    },
+    {
+      "publication_month": "2017-03",
+      "count": 4
+    },
+    {
+      "publication_month": "2017-04",
+      "count": 7
+    },
+    {
+      "publication_month": "2017-05",
+      "count": 10
+    },
+    {
+      "publication_month": "2017-06",
+      "count": 10
+    },
+    {
+      "publication_month": "2017-07",
+      "count": 9
+    },
+    {
+      "publication_month": "2017-08",
+      "count": 9
+    },
+    {
+      "publication_month": "2017-09",
+      "count": 16
+    },
+    {
+      "publication_month": "2017-10",
+      "count": 5
+    },
+    {
+      "publication_month": "2017-11",
+      "count": 6
+    },
+    {
+      "publication_month": "2017-12",
+      "count": 10
+    },
+    {
+      "publication_month": "2018-01",
+      "count": 9
+    },
+    {
+      "publication_month": "2018-02",
+      "count": 6
+    },
+    {
+      "publication_month": "2018-03",
+      "count": 9
+    },
+    {
+      "publication_month": "2018-04",
+      "count": 4
+    },
+    {
+      "publication_month": "2018-05",
+      "count": 5
+    },
+    {
+      "publication_month": "2018-06",
+      "count": 10
+    },
+    {
+      "publication_month": "2018-07",
+      "count": 7
+    },
+    {
+      "publication_month": "2018-08",
+      "count": 2
+    },
+    {
+      "publication_month": "2018-09",
+      "count": 6
+    },
+    {
+      "publication_month": "2018-10",
+      "count": 4
+    },
+    {
+      "publication_month": "2018-11",
+      "count": 5
+    },
+    {
+      "publication_month": "2018-12",
+      "count": 5
+    },
+    {
+      "publication_month": "2019-01",
+      "count": 7
+    },
+    {
+      "publication_month": "2019-02",
+      "count": 1
+    },
+    {
+      "publication_month": "2019-03",
+      "count": 4
+    },
+    {
+      "publication_month": "2019-04",
+      "count": 1
+    },
+    {
+      "publication_month": "2019-05",
+      "count": 3
+    },
+    {
+      "publication_month": "2019-06",
+      "count": 1
+    },
+    {
+      "publication_month": "2019-07",
+      "count": 4
+    },
+    {
+      "publication_month": "2019-08",
+      "count": 3
+    },
+    {
+      "publication_month": "2019-09",
+      "count": 19
+    },
+    {
+      "publication_month": "2019-10",
+      "count": 10
+    },
+    {
+      "publication_month": "2019-11",
+      "count": 2
+    },
+    {
+      "publication_month": "2019-12",
+      "count": 2
+    },
+    {
+      "publication_month": "2020-01",
+      "count": 11
+    },
+    {
+      "publication_month": "2020-02",
+      "count": 5
+    },
+    {
+      "publication_month": "2020-03",
+      "count": 8
+    },
+    {
+      "publication_month": "2020-04",
+      "count": 7
+    },
+    {
+      "publication_month": "2020-05",
+      "count": 3
+    },
+    {
+      "publication_month": "2020-06",
+      "count": 8
+    },
+    {
+      "publication_month": "2020-07",
+      "count": 5
+    },
+    {
+      "publication_month": "2020-08",
+      "count": 7
+    },
+    {
+      "publication_month": "2020-09",
+      "count": 4
+    },
+    {
+      "publication_month": "2020-10",
+      "count": 10
+    },
+    {
+      "publication_month": "2020-11",
+      "count": 7
+    },
+    {
+      "publication_month": "2020-12",
+      "count": 5
+    },
+    {
+      "publication_month": "2021-01",
+      "count": 1
+    },
+    {
+      "publication_month": "2021-02",
+      "count": 8
+    },
+    {
+      "publication_month": "2021-03",
+      "count": 4
+    },
+    {
+      "publication_month": "2021-04",
+      "count": 3
+    },
+    {
+      "publication_month": "2021-06",
+      "count": 1
+    },
+    {
+      "publication_month": "2021-07",
+      "count": 13
+    },
+    {
+      "publication_month": "2021-08",
+      "count": 5
+    },
+    {
+      "publication_month": "2021-09",
+      "count": 1
+    },
+    {
+      "publication_month": "2021-10",
+      "count": 3
+    },
+    {
+      "publication_month": "2022-01",
+      "count": 7
+    },
+    {
+      "publication_month": "2022-02",
+      "count": 11
+    },
+    {
+      "publication_month": "2022-03",
+      "count": 9
+    },
+    {
+      "publication_month": "2022-04",
+      "count": 9
+    },
+    {
+      "publication_month": "2022-05",
+      "count": 2
+    },
+    {
+      "publication_month": "2022-06",
+      "count": 5
+    },
+    {
+      "publication_month": "2022-07",
+      "count": 7
+    },
+    {
+      "publication_month": "2022-08",
+      "count": 2
+    },
+    {
+      "publication_month": "2022-09",
+      "count": 9
+    },
+    {
+      "publication_month": "unknown",
+      "count": 9663
+    }
+  ],
+  "vector_config": {
+    "size": 1024,
+    "distance": "Cosine",
+    "hnsw_config": null,
+    "quantization_config": null,
+    "on_disk": null,
+    "datatype": null,
+    "multivector_config": null
+  },
+  "manifest_articles": 14887,
+  "indexed_article_ids": 14887,
+  "total_vectors": 15317,
+  "valid_dense_vectors": 15317,
+  "invalid_vectors": {},
+  "missing_article_ids": 0,
+  "unique_real_indexed_articles": 14887,
+  "duplicate_lead_texts": 0,
+  "indexed_languages": {
+    "hu": 87,
+    "es": 1407,
+    "pt": 1006,
+    "de": 1009,
+    "en": 5238,
+    "fr": 1238,
+    "uk": 75,
+    "zh": 480,
+    "it": 604,
+    "ja": 288,
+    "ar": 65,
+    "li": 26,
+    "ta": 229,
+    "fa": 67,
+    "pl": 739,
+    "ru": 428,
+    "tr": 111,
+    "cs": 208,
+    "nl": 278,
+    "eo": 99,
+    "fi": 108,
+    "bs": 44,
+    "sv": 210,
+    "bg": 38,
+    "sr": 226,
+    "ca": 191,
+    "no": 74,
+    "el": 94,
+    "ro": 45,
+    "sq": 10,
+    "he": 111,
+    "ko": 52,
+    "th": 2
+  },
+  "indexed_sources": {
+    "Wikinews hu": 87,
+    "Wikinews es": 1407,
+    "Wikinews pt": 1006,
+    "Wikinews de": 1009,
+    "Wikinews en": 5238,
+    "Wikinews fr": 1238,
+    "Wikinews uk": 75,
+    "Wikinews zh": 480,
+    "Wikinews it": 604,
+    "Wikinews ja": 288,
+    "Wikinews ar": 65,
+    "Wikinews li": 26,
+    "Wikinews ta": 229,
+    "Wikinews fa": 67,
+    "Wikinews pl": 739,
+    "Wikinews ru": 428,
+    "Wikinews tr": 111,
+    "Wikinews cs": 208,
+    "Wikinews nl": 278,
+    "Wikinews eo": 99,
+    "Wikinews fi": 108,
+    "Wikinews bs": 44,
+    "Wikinews sv": 210,
+    "Wikinews bg": 38,
+    "Wikinews sr": 226,
+    "Wikinews ca": 191,
+    "Wikinews no": 74,
+    "Wikinews el": 94,
+    "Wikinews ro": 45,
+    "Wikinews sq": 10,
+    "Wikinews he": 111,
+    "Wikinews ko": 52,
+    "Wikinews th": 2
+  },
+  "missing_publication_dates": 9663,
+  "unsafe_or_missing_urls": 0,
+  "encoder_fingerprints": [
+    "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1"
+  ],
+  "last_successful_indexing_at": "2026-12-06T05:34:25.798404+00:00",
+  "coverage": 1.0,
+  "target_reached": true,
+  "failed_embedding_jobs": null,
+  "ingestion_job_history": "Counts alone cannot establish job failures; inspect preserved import/index logs."
+}

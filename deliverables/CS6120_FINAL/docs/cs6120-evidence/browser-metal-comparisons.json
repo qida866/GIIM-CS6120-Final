@@ -1,0 +1,180 @@
+{
+  "verified_at": "2026-12-05T19:25:29.290461+00:00",
+  "scope": "Actual browser-driven real licensed inputs; provisional categories, no human gold. IDs/quotes validated, semantic truth NOT validated.",
+  "examples": [
+    {
+      "example": "same",
+      "private_export_sha256": "ecf0394812881f0963b14150e99ca5f7af43b98294e4e46a45b24899569cb50b",
+      "results": {
+        "without_rag": {
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "explanation": "Both reports describe the 2008 Taipei Game Show's Popular Game Voting competition. Article A (en) mentions Microsoft Taiwan, IGS, GameFlier, and Softstar winning. Article B (zh) details the same event, noting '鈊象電子' (JinXiang Electronics) winning four awards and Taiwan Microsoft securing booth awards. Dates align (Jan 29, 2008 vs. Jan 26-27, 2008), locations match (Taipei World Trade Center).",
+          "uncertainty": "Both reports use different naming conventions for companies (e.g., '鈊象電子' = JinXiang Electronics, '台灣微軟' = Taiwan Microsoft) but describe identical outcomes and event structure. The Chinese report specifies the voting categories and winners in detail, while the English report lists winners concisely. The event date in Chinese report (Jan 26-27) corresponds to the English report's Jan 29 publication date, indicating the same event timeline.",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 977,
+            "completion_tokens": 243,
+            "total_tokens": 1220
+          },
+          "timing": {
+            "encoding_ms": 2350.8826259640045,
+            "retrieval_ms": 0.0,
+            "inference_ms": 3815.775085997302,
+            "total_ms": 6178.001752938144
+          },
+          "warnings": [],
+          "retrieved_source_urls": []
+        },
+        "with_rag": {
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "explanation": "Both reports describe the 2008 Taipei Game Show (Taipei International Game Show) voting event where companies/games were evaluated. Article A mentions 'Popular Game Voting' with categories like leisure games, PC console games, online RPG, and upcoming games. Article B (in Chinese) details the same event as '風雲遊戲暨廠商票選活動' with similar categories (online RPG, leisure games, single-player games, future games) and highlights winners like Microsoft Taiwan and Joon Electronics. Both reports share the same event context, participants (companies), and voting mechanics.",
+          "uncertainty": "Retrieved report focuses on Taiwan's product awards, not the game show voting. Conflicting event scope: game show vs. product awards.",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1497,
+            "completion_tokens": 245,
+            "total_tokens": 1742
+          },
+          "timing": {
+            "encoding_ms": 2350.8826259640045,
+            "retrieval_ms": 4013.4342100354843,
+            "inference_ms": 3553.1191260088235,
+            "total_ms": 9928.324087988585
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "retrieved_source_urls": [
+            "https://zh.wikinews.org/wiki/2008%E5%8F%B0%E7%81%A3%E7%B2%BE%E5%93%81%E9%87%91%E9%8A%80%E8%B3%AA%E7%8D%8E_%E8%8F%AF%E7%A2%A9%E9%9B%BB%E8%85%A6%E6%88%90%E6%9C%80%E5%A4%A7%E8%B4%8F%E5%AE%B6"
+          ]
+        }
+      }
+    },
+    {
+      "example": "follow",
+      "private_export_sha256": "73894bbb0096f94c82dae2b3a3a2b8434ba7c9cbd2f03e8fcfe3e6fea5189a7f",
+      "results": {
+        "without_rag": {
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "explanation": "Both reports describe the final landing of Space Shuttle Discovery (STS-133) at Kennedy Space Center on Feb 25, 2:53 PM EST (16:58 UTC).",
+          "uncertainty": "Both reports mention the same mission (STS-133) and landing details but differ in language and publication time. The French report specifies landing time and speed but lacks full mission context.",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 693,
+            "completion_tokens": 114,
+            "total_tokens": 807
+          },
+          "timing": {
+            "encoding_ms": 428.4768750076182,
+            "retrieval_ms": 0.0,
+            "inference_ms": 1831.9968759897165,
+            "total_ms": 2268.1799179990776
+          },
+          "warnings": [],
+          "retrieved_source_urls": []
+        },
+        "with_rag": {
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "explanation": "Both reports describe Space Shuttle Discovery's final launch (STS-133) from Kennedy Space Center on Feb 25, 2011, delivering ISS modules. Article A confirms launch time (4:53 p.m. EDT) and crew. Article B details landing at 16:58 UTC (Cap Canaveral) after 65-min descent. No conflicting dates/actions; same mission chain.",
+          "uncertainty": "Retrieved report describes 2014 Antares failure, unrelated to 2011 Discovery mission. No evidence conflicts between articles; both confirm Discovery's final mission.",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 932,
+            "completion_tokens": 209,
+            "total_tokens": 1141
+          },
+          "timing": {
+            "encoding_ms": 428.4768750076182,
+            "retrieval_ms": 10979.717588983476,
+            "inference_ms": 2746.736917993985,
+            "total_ms": 14168.658298032824
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "context_items_omitted_for_budget"
+          ],
+          "retrieved_source_urls": [
+            "https://en.wikinews.org/wiki/Launch_failure_occurs_at_Virginia_spaceport"
+          ]
+        }
+      }
+    },
+    {
+      "example": "unrelated",
+      "private_export_sha256": "8cbecdc834b3746b187e918447903bfbcb130b00e4d6f2e48328c57470d43c16",
+      "results": {
+        "without_rag": {
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "explanation": "Two events: Liu Xiaobo's prison sentence in China (2009) vs. Taiwan's memorial hall incident with journalists injured (date unknown). Different countries, contexts, participants, actions. No shared entities or progression.",
+          "uncertainty": "No date for article_b; conflicting details in article_b about perpetrators and outcomes; no evidence of connection between events.",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 906,
+            "completion_tokens": 102,
+            "total_tokens": 1008
+          },
+          "timing": {
+            "encoding_ms": 819.2134170094505,
+            "retrieval_ms": 0.0,
+            "inference_ms": 1888.348209031392,
+            "total_ms": 2716.7412510025315
+          },
+          "warnings": [],
+          "retrieved_source_urls": []
+        },
+        "with_rag": {
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "explanation": "Article A reports Liu Xiaobo's 2009 prison sentence in China; Article B describes a 2009 Taiwan incident involving journalists injured during a conflict over a memorial gate. No shared participants, actions, locations, or dates. Different countries, contexts, and events.",
+          "uncertainty": "No shared context; events are distinct with no overlapping entities or actions.",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1386,
+            "completion_tokens": 357,
+            "total_tokens": 1743
+          },
+          "timing": {
+            "encoding_ms": 819.2134170094505,
+            "retrieval_ms": 5809.078211023007,
+            "inference_ms": 4807.03737703152,
+            "total_ms": 11453.642131004017
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "retrieved_source_urls": [
+            "https://de.wikinews.org/wiki/11_Jahre_Gef%C3%A4ngnis_f%C3%BCr_chinesischen_B%C3%BCrgerrechtler_Liu_Xiaobo",
+            "https://tr.wikinews.org/wiki/%C3%87inli_Liu_Xiaobo_yarg%C4%B1lanmaya_ba%C5%9Fland%C4%B1"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "at": "2026-12-06T05:53:03.531166+00:00",
+  "origin": "https://completion-inventory-experimental-thereafter.trycloudflare.com",
+  "checks": [
+    {
+      "identity": "anonymous",
+      "path": "/api/v1/cs6120/status",
+      "status": 401
+    },
+    {
+      "identity": "anonymous",
+      "path": "/api/v1/cs6120/review/team",
+      "status": 401
+    },
+    {
+      "identity": "anonymous",
+      "path": "/api/tags",
+      "status": 401
+    },
+    {
+      "identity": "anonymous",
+      "path": "/api/generate",
+      "status": 401
+    },
+    {
+      "identity": "anonymous",
+      "path": "/collections",
+      "status": 401
+    },
+    {
+      "identity": "anonymous",
+      "path": "/docs",
+      "status": 401
+    },
+    {
+      "identity": "anonymous",
+      "path": "/.env",
+      "status": 401
+    },
+    {
+      "identity": "Qida",
+      "login": "PASS",
+      "role": "owner",
+      "secure_cookie_flags": "PASS",
+      "annotation_status": 200,
+      "progress": {
+        "assigned": 187,
+        "submitted": 0
+      }
+    },
+    {
+      "identity": "Junnan",
+      "login": "PASS",
+      "role": "reviewer",
+      "secure_cookie_flags": "PASS",
+      "annotation_status": 200,
+      "progress": {
+        "assigned": 187,
+        "submitted": 0
+      }
+    },
+    {
+      "identity": "Dongbi",
+      "login": "PASS",
+      "role": "reviewer",
+      "secure_cookie_flags": "PASS",
+      "annotation_status": 200,
+      "progress": {
+        "assigned": 186,
+        "submitted": 0
+      }
+    },
+    {
+      "identity": "Karl",
+      "login": "PASS",
+      "role": "viewer",
+      "secure_cookie_flags": "PASS",
+      "annotation_status": 403,
+      "progress": null
+    },
+    {
+      "identity": "Karl",
+      "path": "/cs6120",
+      "status": 200
+    },
+    {
+      "identity": "Karl",
+      "path": "/event-lab",
+      "status": 200
+    },
+    {
+      "identity": "Karl",
+      "path": "/corpus",
+      "status": 200
+    },
+    {
+      "identity": "Karl",
+      "path": "/evaluation",
+      "status": 200
+    },
+    {
+      "identity": "Karl",
+      "path": "/system-status",
+      "status": 200
+    },
+    {
+      "identity": "Karl",
+      "path": "/api/v1/cs6120/corpus",
+      "status": 200
+    },
+    {
+      "identity": "Karl",
+      "path": "/api/v1/cs6120/evaluation",
+      "status": 200
+    },
+    {
+      "identity": "Karl",
+      "path": "/api/v1/cs6120/status",
+      "status": 200
+    },
+    {
+      "identity": "Karl",
+      "path": "/api/tags",
+      "status": 404
+    },
+    {
+      "identity": "Karl",
+      "path": "/collections",
+      "status": 404
+    },
+    {
+      "identity": "Karl",
+      "path": "/api/v1/news",
+      "status": 404
+    },
+    {
+      "identity": "Karl",
+      "path": "/docs",
+      "status": 404
+    },
+    {
+      "identity": "Karl",
+      "path": "/.env",
+      "status": 404
+    },
+    {
+      "test": "cross-origin mutation rejected",
+      "status": 403
+    }
+  ],
+  "real_model_probe": "PASS",
+  "real_compare": "PASS",
+  "separate_physical_device": "BLOCKED: owner/teammate must test on another laptop",
+  "tls": "verified using macOS CA bundle; verification never disabled",
+  "human_votes_written": 0
+}

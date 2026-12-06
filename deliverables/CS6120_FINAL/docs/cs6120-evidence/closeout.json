@@ -1,0 +1,18 @@
+{
+  "verified_at": "2026-12-05T08:28:09.422485+00:00",
+  "browser_server_export": "PASS: actual downloaded encoding JSON parsed as BGE-M3 / 1024D",
+  "temporary_account_revoked": true,
+  "other_accounts_preserved": 0,
+  "revoked_browser_session": "PASS: annotation redirected to login",
+  "unauthenticated_model_probe_http_status": 401,
+  "final_real_probe": {
+    "status": "SUCCESS",
+    "latency_ms": 6043.866128020454,
+    "prompt_tokens": 27,
+    "completion_tokens": 21
+  },
+  "deployment": "LOCAL_ONLY; Cloudflare not activated",
+  "human_approved_pairs": 0,
+  "paid_api_calls": 0,
+  "git_push_or_merge": false
+}

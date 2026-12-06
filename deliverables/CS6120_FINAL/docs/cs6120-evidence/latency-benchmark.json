@@ -1,0 +1,940 @@
+{
+  "scope": "Frozen real retrieved prompts; no human gold labels. SUCCESS means schema and exact ID/quote validity, not semantic correctness.",
+  "runs": [
+    {
+      "run": "bench-cpu-4b",
+      "configuration": {
+        "fixture_sha256": "6724be8c0b04171326a8260af06bcee0ea3fcfdaf111a0572ba4646b851751e8",
+        "model": {
+          "name": "qwen3:4b",
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "size_bytes": 2497293931,
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 262144,
+            "embedding_length": 2560,
+            "runner": "ggml"
+          },
+          "provider": "ollama",
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ]
+        },
+        "contexts": [
+          4096,
+          8192,
+          16384
+        ],
+        "batches": [
+          64,
+          256
+        ],
+        "repeat": 2,
+        "num_gpu": 0,
+        "temperature": 0.0,
+        "max_tokens": 1024,
+        "seed": 42,
+        "keep_alive": 300,
+        "quality": "No human gold labels; report validity and label stability only."
+      },
+      "records": 11,
+      "status_counts": {
+        "ERROR": 10,
+        "SUCCESS": 1
+      },
+      "groups": [
+        {
+          "context": 4096,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 1,
+          "status_counts": {
+            "ERROR": 1
+          },
+          "median_wall_seconds": 0.006283542024902999,
+          "range_seconds": [
+            0.006283542024902999,
+            0.006283542024902999
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 1
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 1,
+          "status_counts": {
+            "ERROR": 1
+          },
+          "median_wall_seconds": 0.007330791966523975,
+          "range_seconds": [
+            0.007330791966523975,
+            0.007330791966523975
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 1
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 1,
+          "status_counts": {
+            "ERROR": 1
+          },
+          "median_wall_seconds": 0.00848554098047316,
+          "range_seconds": [
+            0.00848554098047316,
+            0.00848554098047316
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 1
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "warm",
+          "count": 1,
+          "status_counts": {
+            "ERROR": 1
+          },
+          "median_wall_seconds": 0.006920750020071864,
+          "range_seconds": [
+            0.006920750020071864,
+            0.006920750020071864
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 1
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 256,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 1,
+          "status_counts": {
+            "ERROR": 1
+          },
+          "median_wall_seconds": 0.006120542006101459,
+          "range_seconds": [
+            0.006120542006101459,
+            0.006120542006101459
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 1
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 256,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 1,
+          "status_counts": {
+            "ERROR": 1
+          },
+          "median_wall_seconds": 0.006502125004772097,
+          "range_seconds": [
+            0.006502125004772097,
+            0.006502125004772097
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 1
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 256,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 1,
+          "status_counts": {
+            "ERROR": 1
+          },
+          "median_wall_seconds": 0.006435833987779915,
+          "range_seconds": [
+            0.006435833987779915,
+            0.006435833987779915
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 1
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 256,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "warm",
+          "count": 1,
+          "status_counts": {
+            "ERROR": 1
+          },
+          "median_wall_seconds": 0.006231500010471791,
+          "range_seconds": [
+            0.006231500010471791,
+            0.006231500010471791
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 1
+          }
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 1,
+          "status_counts": {
+            "SUCCESS": 1
+          },
+          "median_wall_seconds": 107.62923904898344,
+          "range_seconds": [
+            107.62923904898344,
+            107.62923904898344
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 1,
+          "status_counts": {
+            "ERROR": 1
+          },
+          "median_wall_seconds": 29.437708720972296,
+          "range_seconds": [
+            29.437708720972296,
+            29.437708720972296
+          ],
+          "errors": {
+            "local_provider_http_500": 1
+          }
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 1,
+          "status_counts": {
+            "ERROR": 1
+          },
+          "median_wall_seconds": 2.7188080009655096,
+          "range_seconds": [
+            2.7188080009655096,
+            2.7188080009655096
+          ],
+          "errors": {
+            "local_provider_http_500": 1
+          }
+        }
+      ]
+    },
+    {
+      "run": "bench-metal-4b",
+      "configuration": {
+        "fixture_sha256": "6724be8c0b04171326a8260af06bcee0ea3fcfdaf111a0572ba4646b851751e8",
+        "model": {
+          "name": "qwen3:4b",
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "size_bytes": 2497293931,
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 262144,
+            "embedding_length": 2560,
+            "runner": "ggml"
+          },
+          "provider": "ollama",
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ]
+        },
+        "contexts": [
+          4096,
+          8192,
+          16384
+        ],
+        "batches": [
+          64,
+          256
+        ],
+        "repeat": 2,
+        "num_gpu": -1,
+        "temperature": 0.0,
+        "max_tokens": 1024,
+        "seed": 42,
+        "keep_alive": 300,
+        "quality": "No human gold labels; report validity and label stability only."
+      },
+      "records": 72,
+      "status_counts": {
+        "ERROR": 24,
+        "SUCCESS": 48
+      },
+      "groups": [
+        {
+          "context": 4096,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "ERROR": 3
+          },
+          "median_wall_seconds": 0.005181542015634477,
+          "range_seconds": [
+            0.0041545419953763485,
+            0.005932416999712586
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 3
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "ERROR": 3
+          },
+          "median_wall_seconds": 0.004708166990894824,
+          "range_seconds": [
+            0.00455841701477766,
+            0.0053612919873557985
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 3
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "ERROR": 3
+          },
+          "median_wall_seconds": 0.004434833012055606,
+          "range_seconds": [
+            0.00408812501700595,
+            0.006306750001385808
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 3
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "ERROR": 3
+          },
+          "median_wall_seconds": 0.004324625013396144,
+          "range_seconds": [
+            0.004202082986012101,
+            0.006389874964952469
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 3
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 256,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "ERROR": 3
+          },
+          "median_wall_seconds": 0.004328541981521994,
+          "range_seconds": [
+            0.004098708974197507,
+            0.004444999969564378
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 3
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 256,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "ERROR": 3
+          },
+          "median_wall_seconds": 0.00399691698839888,
+          "range_seconds": [
+            0.0038990420289337635,
+            0.004674708005040884
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 3
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 256,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "ERROR": 3
+          },
+          "median_wall_seconds": 0.004142165998928249,
+          "range_seconds": [
+            0.003857332980260253,
+            0.004452291002962738
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 3
+          }
+        },
+        {
+          "context": 4096,
+          "batch": 256,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "ERROR": 3
+          },
+          "median_wall_seconds": 0.004151083005126566,
+          "range_seconds": [
+            0.0040269999881275,
+            0.004604250018019229
+          ],
+          "errors": {
+            "local_context_budget_exceeded": 3
+          }
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 3.0183450010372326,
+          "range_seconds": [
+            2.573699750995729,
+            4.593894585967064
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 1.6642632510047406,
+          "range_seconds": [
+            1.2239745010156184,
+            2.8997922930284403
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 4.96227950201137,
+          "range_seconds": [
+            4.207081918022595,
+            6.0445549199939705
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 2.975110250990838,
+          "range_seconds": [
+            2.6011876260163262,
+            4.248526168987155
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 256,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 2.5717903759796172,
+          "range_seconds": [
+            2.176126458973158,
+            3.829680708993692
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 256,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 1.6449674590257928,
+          "range_seconds": [
+            1.2187077500275336,
+            2.8560113339917734
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 256,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 4.139354459999595,
+          "range_seconds": [
+            3.6280892929644324,
+            5.387588834972121
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 256,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 2.9428638350218534,
+          "range_seconds": [
+            2.605102667992469,
+            4.2302014179877006
+          ],
+          "errors": {}
+        },
+        {
+          "context": 16384,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 2.9742794599733315,
+          "range_seconds": [
+            2.5694584180018865,
+            4.2913276689941995
+          ],
+          "errors": {}
+        },
+        {
+          "context": 16384,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 1.6488855840289034,
+          "range_seconds": [
+            1.22481541702291,
+            2.8650266680051573
+          ],
+          "errors": {}
+        },
+        {
+          "context": 16384,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 4.850821086030919,
+          "range_seconds": [
+            4.146985875966493,
+            6.039322711003479
+          ],
+          "errors": {}
+        },
+        {
+          "context": 16384,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 2.9277441679732874,
+          "range_seconds": [
+            2.604512626014184,
+            4.265390251995996
+          ],
+          "errors": {}
+        },
+        {
+          "context": 16384,
+          "batch": 256,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 2.575157710001804,
+          "range_seconds": [
+            2.1820402099983767,
+            3.813974793010857
+          ],
+          "errors": {}
+        },
+        {
+          "context": 16384,
+          "batch": 256,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 1.6458557090372778,
+          "range_seconds": [
+            1.2255127920070663,
+            2.859868418017868
+          ],
+          "errors": {}
+        },
+        {
+          "context": 16384,
+          "batch": 256,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 4.122708543029148,
+          "range_seconds": [
+            3.6335433759959415,
+            5.378073878004216
+          ],
+          "errors": {}
+        },
+        {
+          "context": 16384,
+          "batch": 256,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 2.927802749967668,
+          "range_seconds": [
+            2.6043184600421228,
+            4.232442793028895
+          ],
+          "errors": {}
+        }
+      ]
+    },
+    {
+      "run": "bench-metal-4b-q8",
+      "configuration": {
+        "fixture_sha256": "6724be8c0b04171326a8260af06bcee0ea3fcfdaf111a0572ba4646b851751e8",
+        "model": {
+          "name": "qwen3:4b-thinking-2507-q8_0",
+          "digest": "44647463104281dcb560e8d3962c440fea54c4dacc242bf435dc9a0f313d3d48",
+          "size_bytes": 4280418409,
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q8_0",
+            "context_length": 262144,
+            "embedding_length": 2560,
+            "runner": "ggml"
+          },
+          "provider": "ollama",
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ]
+        },
+        "contexts": [
+          8192
+        ],
+        "batches": [
+          64
+        ],
+        "repeat": 2,
+        "num_gpu": -1,
+        "temperature": 0.0,
+        "max_tokens": 1024,
+        "seed": 42,
+        "keep_alive": 300,
+        "quality": "No human gold labels; report validity and label stability only."
+      },
+      "records": 12,
+      "status_counts": {
+        "SUCCESS": 12
+      },
+      "groups": [
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 3.824340460007079,
+          "range_seconds": [
+            3.3428245430113748,
+            6.72684483602643
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 2.3633610010147095,
+          "range_seconds": [
+            2.1296749589964747,
+            3.755363918025978
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 5.685349752951879,
+          "range_seconds": [
+            4.193322292994708,
+            6.736609668994788
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 4.034199835034087,
+          "range_seconds": [
+            2.407417209004052,
+            4.862779211020097
+          ],
+          "errors": {}
+        }
+      ]
+    },
+    {
+      "run": "bench-metal-8b",
+      "configuration": {
+        "fixture_sha256": "6724be8c0b04171326a8260af06bcee0ea3fcfdaf111a0572ba4646b851751e8",
+        "model": {
+          "name": "qwen3:8b",
+          "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "size_bytes": 5225388164,
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "8.2B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 40960,
+            "embedding_length": 4096,
+            "runner": "ggml"
+          },
+          "provider": "ollama",
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ]
+        },
+        "contexts": [
+          8192
+        ],
+        "batches": [
+          64
+        ],
+        "repeat": 2,
+        "num_gpu": -1,
+        "temperature": 0.0,
+        "max_tokens": 1024,
+        "seed": 42,
+        "keep_alive": 300,
+        "quality": "No human gold labels; report validity and label stability only."
+      },
+      "records": 12,
+      "status_counts": {
+        "SUCCESS": 8,
+        "ERROR": 4
+      },
+      "groups": [
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 4.604577461024746,
+          "range_seconds": [
+            3.5839973759721033,
+            5.8741382519947365
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITHOUT_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "SUCCESS": 3
+          },
+          "median_wall_seconds": 2.5587328340043314,
+          "range_seconds": [
+            1.6887668340350501,
+            2.8115268769906834
+          ],
+          "errors": {}
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "cold",
+          "count": 3,
+          "status_counts": {
+            "ERROR": 2,
+            "SUCCESS": 1
+          },
+          "median_wall_seconds": 7.900760378979612,
+          "range_seconds": [
+            4.975208710995503,
+            8.775959836959373
+          ],
+          "errors": {
+            "unsupported_or_duplicate_citation": 2
+          }
+        },
+        {
+          "context": 8192,
+          "batch": 64,
+          "mode": "LLM_WITH_RAG",
+          "warmth": "warm",
+          "count": 3,
+          "status_counts": {
+            "ERROR": 2,
+            "SUCCESS": 1
+          },
+          "median_wall_seconds": 5.76491404499393,
+          "range_seconds": [
+            2.2031945420312695,
+            5.826628627954051
+          ],
+          "errors": {
+            "unsupported_or_duplicate_citation": 2
+          }
+        }
+      ]
+    }
+  ]
+}

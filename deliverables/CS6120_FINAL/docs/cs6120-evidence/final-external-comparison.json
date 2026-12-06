@@ -1,0 +1,144 @@
+{
+  "status": "COMPLETED",
+  "result": {
+    "without_rag": {
+      "request_id": "10b692fe-ce4d-455a-be8e-25b1e6bcd461",
+      "status": "SUCCESS",
+      "prediction": "UNRELATED_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITHOUT_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.6873673999269438,
+        "input_tokens": [
+          157,
+          176
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 1906.2517510028556
+      },
+      "explanation": "Article A reports Space Shuttle Discovery's launch on final mission STS-133 from Kennedy Space Center at 4:53 p.m. EDT on Feb 25, 2. Article B reports Discovery's landing (not launch) in French, stating it landed at 16:58:14 UTC (11:57 local) at Kennedy Space Center after 65 minutes in space, with parachute deployment. Key difference: A describes launch, B describes landing. Both mention Discovery, Kennedy Space Center, and STS-133 mission. No direct link between launch and landing events as same occurrence (different times, actions).",
+      "uncertainty": "Article B's published_at is null; no date given for landing event. Both articles describe the same mission (STS-133) but different actions: launch vs. landing. No explicit causal link between launch and landing events as same occurrence.",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 810,
+        "completion_tokens": 226,
+        "total_tokens": 1036
+      },
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 1906.2517510028556,
+        "retrieval_ms": 0.0,
+        "inference_ms": 3573.646918986924,
+        "total_ms": 5489.101293962449
+      },
+      "error": null
+    },
+    "with_rag": {
+      "request_id": "11d3396c-27d2-4a05-8e22-4ef5bc4dec1b",
+      "status": "SUCCESS",
+      "prediction": "FOLLOW_UP_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITH_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.6873673999269438,
+        "input_tokens": [
+          157,
+          176
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 1906.2517510028556
+      },
+      "explanation": "Article A reports Space Shuttle Discovery's launch on final mission STS-133 at 4:53 p.m. EDT (2011-02-25). Article B reports Discovery's landing in Cap Canaveral at 16:58 UTC (11:57 local) after 13-day space mission. Both describe the same shuttle mission but different phases: launch vs. landing. Retrieved reports confirm STS-133 launched Feb 24, 2011 (after delays) and landed March 10, 2011. Article A's date (2011-02-25) conflicts with launch date from retrieved reports (Feb 24). Article B has no published date. The events are distinct actions (launch vs. landing) of the same mission chain but not the same occurrence.",
+      "uncertainty": "Article A published Feb 25, 2011 but STS-133 launched Feb 24 (retrieved reports). Article B has no published date. Both events are part of the same mission (STS-133) but different actions (launch vs. landing).",
+      "evidence_ids": [
+        "182855d6-3682-5ebf-acbf-103c6a8733f8",
+        "ae0a551d-918e-576f-bb08-675fbcb0b0d9"
+      ],
+      "citations": [
+        {
+          "evidence_id": "182855d6-3682-5ebf-acbf-103c6a8733f8",
+          "quote": "Space Shuttle Discovery lands for final time The Space Shuttle Discovery successfully landed Wednesday at the Kennedy Space Center in Florida at 11:57 AM EST (16:57 UTC) for what is scheduled to be the final time in its operational career."
+        },
+        {
+          "evidence_id": "ae0a551d-918e-576f-bb08-675fbcb0b0d9",
+          "quote": "La navette Discovery s'est posée à Cap Canaveral à 1314 UTC. Elle revient d'une mission de 13 jours sur la Station spatiale internationale ISS."
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "evidence_id": "182855d6-3682-5ebf-acbf-103c6a8733f8",
+          "article_id": "wikinews:e6c20fd6cad2e42b5ef0c24e47c3de36",
+          "title": "Space Shuttle Discovery lands for final time",
+          "language": "en",
+          "published_at": "2011-03-10T00:00:00Z",
+          "source": "Wikinews en",
+          "source_url": "https://en.wikinews.org/wiki/Space_Shuttle_Discovery_lands_for_final_time",
+          "retrieval_score": 0.8721583,
+          "content_excerpt": "Space Shuttle Discovery lands for final time The Space Shuttle Discovery successfully landed Wednesday at the Kennedy Space Center in Florida at 11:57 AM EST (16:57 UTC) for what is scheduled to be the final time in its operational career. Upon landing, the shuttle and its six-person crew wrapped up the STS-133 mission, the Discovery's 39th and final flight into space. STS-133 launched on February 24, after several launch delays since last November due to numerous technical issues. During the twelve-day mission, the crew transported supplies and parts to the International Space Station (ISS) including Robonaut2, the first dexterous human",
+          "rank": 1,
+          "license_url": "https://creativecommons.org/licenses/by/2.5/"
+        },
+        {
+          "evidence_id": "ae0a551d-918e-576f-bb08-675fbcb0b0d9",
+          "article_id": "wikinews:4618fe9eeb4e11dc7fd47db3fccc58e4",
+          "title": "La navette Discovery se pose à Cap Canaveral",
+          "language": "fr",
+          "published_at": null,
+          "source": "Wikinews fr",
+          "source_url": "https://fr.wikinews.org/wiki/La_navette_Discovery_se_pose_%C3%A0_Cap_Canaveral",
+          "retrieval_score": 0.81687206,
+          "content_excerpt": "La navette Discovery se pose à Cap Canaveral La navette Discovery s'est posée à Cap Canaveral à 1314 UTC. Elle revient d'une mission de 13 jours sur la Station spatiale internationale ISS. La mission était nécessaire pour livrer du matériel à la station et redescendre sur Terre les déchets d'ISS.",
+          "rank": 2,
+          "license_url": "https://creativecommons.org/licenses/by/2.5/"
+        }
+      ],
+      "retrieval_status": "SUCCESS",
+      "context_token_upper_bound": 1888,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 1212,
+        "completion_tokens": 474,
+        "total_tokens": 1686
+      },
+      "warnings": [
+        "citation_identifiers_are_not_semantic_truth_verification",
+        "undated_evidence_temporal_eligibility_unverified",
+        "context_items_omitted_for_budget"
+      ],
+      "timing": {
+        "encoding_ms": 1906.2517510028556,
+        "retrieval_ms": 10801.408962986898,
+        "inference_ms": 6394.445461046416,
+        "total_ms": 19112.582133966498
+      },
+      "error": null
+    },
+    "prediction_changed": true,
+    "note": "Changed does not mean improved; correctness requires an independent label."
+  }
+}

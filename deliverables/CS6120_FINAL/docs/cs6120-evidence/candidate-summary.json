@@ -1,0 +1,53 @@
+{
+  "verified_at": "2026-12-05T07:33:41.366416+00:00",
+  "candidate_sha256": "c21496efacd6f685c0b14df73f0e3903356c6e760cc06de26f8c2ede5940cb98",
+  "corpus_sha256": "b3de6a20125781eafcdc37bfb0168f54ea200c4eeb7d681ef3de58fbff3b74ee",
+  "pairs": 500,
+  "labels_are": "AUTOMATIC_SUGGESTIONS_NOT_GROUND_TRUTH",
+  "human_approved": 0,
+  "suggested_labels": {
+    "SAME_EVENT": 167,
+    "FOLLOW_UP_EVENT": 167,
+    "UNRELATED_EVENT": 166
+  },
+  "cross_lingual_pairs": 484,
+  "splits": {
+    "test": 377,
+    "validation": 123
+  },
+  "language_pairs": {
+    "en-fr": 60,
+    "en-de": 65,
+    "en-he": 5,
+    "en-no": 5,
+    "en-fi": 6,
+    "en-sr": 7,
+    "en-tr": 6,
+    "en-es": 91,
+    "en-ja": 9,
+    "en-pl": 23,
+    "en-uk": 1,
+    "en-it": 18,
+    "en-ru": 26,
+    "en-li": 1,
+    "en-pt": 37,
+    "en-nl": 8,
+    "en-ta": 6,
+    "en-sv": 9,
+    "en-zh": 36,
+    "en-cs": 16,
+    "en-eo": 6,
+    "en-ca": 16,
+    "en-fa": 3,
+    "en-el": 2,
+    "en-bg": 6,
+    "en-hu": 5,
+    "en-ko": 1,
+    "en-en": 16,
+    "en-bs": 6,
+    "en-ar": 4
+  },
+  "unique_reserved_linked_groups": 833,
+  "source_ids_and_urls_match_manifest": true,
+  "limitation": "Different page groups may still describe a shared real-world event chain; human adjudication required before frozen test split."
+}

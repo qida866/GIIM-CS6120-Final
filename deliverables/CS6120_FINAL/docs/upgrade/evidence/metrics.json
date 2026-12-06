@@ -1,0 +1,478 @@
+{
+  "EMBEDDING_BASELINE": {
+    "count": 6,
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.6666666666666666,
+    "per_class": {
+      "SAME_EVENT": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 2
+      },
+      "FOLLOW_UP_EVENT": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 2
+      },
+      "UNRELATED_EVENT": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "support": 2
+      }
+    },
+    "confusion_matrix": {
+      "SAME_EVENT": {
+        "SAME_EVENT": 1,
+        "FOLLOW_UP_EVENT": 0,
+        "UNRELATED_EVENT": 1,
+        "INVALID": 0
+      },
+      "FOLLOW_UP_EVENT": {
+        "SAME_EVENT": 0,
+        "FOLLOW_UP_EVENT": 1,
+        "UNRELATED_EVENT": 1,
+        "INVALID": 0
+      },
+      "UNRELATED_EVENT": {
+        "SAME_EVENT": 0,
+        "FOLLOW_UP_EVENT": 0,
+        "UNRELATED_EVENT": 2,
+        "INVALID": 0
+      }
+    },
+    "invalid_response_rate": 0.0,
+    "retrieval_success_rate": null,
+    "p50_total_ms": 566.5207499987446,
+    "p95_total_ms": 1106.4744999748655,
+    "latency_measurements": 6,
+    "failure_categories": {},
+    "retrieval_relevance_metrics": null
+  },
+  "LLM_WITHOUT_RAG": {
+    "count": 6,
+    "accuracy": 0.8333333333333334,
+    "macro_f1": 0.8222222222222223,
+    "per_class": {
+      "SAME_EVENT": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 2
+      },
+      "FOLLOW_UP_EVENT": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 2
+      },
+      "UNRELATED_EVENT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      }
+    },
+    "confusion_matrix": {
+      "SAME_EVENT": {
+        "SAME_EVENT": 2,
+        "FOLLOW_UP_EVENT": 0,
+        "UNRELATED_EVENT": 0,
+        "INVALID": 0
+      },
+      "FOLLOW_UP_EVENT": {
+        "SAME_EVENT": 1,
+        "FOLLOW_UP_EVENT": 1,
+        "UNRELATED_EVENT": 0,
+        "INVALID": 0
+      },
+      "UNRELATED_EVENT": {
+        "SAME_EVENT": 0,
+        "FOLLOW_UP_EVENT": 0,
+        "UNRELATED_EVENT": 2,
+        "INVALID": 0
+      }
+    },
+    "invalid_response_rate": 0.0,
+    "retrieval_success_rate": null,
+    "p50_total_ms": 20502.237926004454,
+    "p95_total_ms": 35318.54755798122,
+    "latency_measurements": 6,
+    "failure_categories": {},
+    "retrieval_relevance_metrics": null
+  },
+  "LLM_WITH_RAG": {
+    "count": 6,
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.5555555555555555,
+    "per_class": {
+      "SAME_EVENT": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "support": 2
+      },
+      "FOLLOW_UP_EVENT": {
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0,
+        "support": 2
+      },
+      "UNRELATED_EVENT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      }
+    },
+    "confusion_matrix": {
+      "SAME_EVENT": {
+        "SAME_EVENT": 2,
+        "FOLLOW_UP_EVENT": 0,
+        "UNRELATED_EVENT": 0,
+        "INVALID": 0
+      },
+      "FOLLOW_UP_EVENT": {
+        "SAME_EVENT": 2,
+        "FOLLOW_UP_EVENT": 0,
+        "UNRELATED_EVENT": 0,
+        "INVALID": 0
+      },
+      "UNRELATED_EVENT": {
+        "SAME_EVENT": 0,
+        "FOLLOW_UP_EVENT": 0,
+        "UNRELATED_EVENT": 2,
+        "INVALID": 0
+      }
+    },
+    "invalid_response_rate": 0.0,
+    "retrieval_success_rate": 1.0,
+    "p50_total_ms": 67403.20486394921,
+    "p95_total_ms": 87397.7012889809,
+    "latency_measurements": 6,
+    "failure_categories": {},
+    "retrieval_relevance_metrics": null
+  },
+  "per_language_pair": {
+    "EMBEDDING_BASELINE": {
+      "en-en": {
+        "count": 4,
+        "accuracy": 0.75,
+        "macro_f1": 0.48888888888888893,
+        "per_class": {
+          "SAME_EVENT": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "FOLLOW_UP_EVENT": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "UNRELATED_EVENT": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          }
+        },
+        "confusion_matrix": {
+          "SAME_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          },
+          "FOLLOW_UP_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 1,
+            "UNRELATED_EVENT": 1,
+            "INVALID": 0
+          },
+          "UNRELATED_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 2,
+            "INVALID": 0
+          }
+        },
+        "invalid_response_rate": 0.0,
+        "retrieval_success_rate": null,
+        "p50_total_ms": 562.558582983911,
+        "p95_total_ms": 601.6513759968802,
+        "latency_measurements": 4,
+        "failure_categories": {},
+        "retrieval_relevance_metrics": null
+      },
+      "en-zh": {
+        "count": 2,
+        "accuracy": 0.5,
+        "macro_f1": 0.2222222222222222,
+        "per_class": {
+          "SAME_EVENT": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "FOLLOW_UP_EVENT": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "UNRELATED_EVENT": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          }
+        },
+        "confusion_matrix": {
+          "SAME_EVENT": {
+            "SAME_EVENT": 1,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 1,
+            "INVALID": 0
+          },
+          "FOLLOW_UP_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          },
+          "UNRELATED_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          }
+        },
+        "invalid_response_rate": 0.0,
+        "retrieval_success_rate": null,
+        "p50_total_ms": 614.7732080426067,
+        "p95_total_ms": 1106.4744999748655,
+        "latency_measurements": 2,
+        "failure_categories": {},
+        "retrieval_relevance_metrics": null
+      }
+    },
+    "LLM_WITHOUT_RAG": {
+      "en-en": {
+        "count": 4,
+        "accuracy": 0.75,
+        "macro_f1": 0.5555555555555555,
+        "per_class": {
+          "SAME_EVENT": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "FOLLOW_UP_EVENT": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "UNRELATED_EVENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": {
+          "SAME_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          },
+          "FOLLOW_UP_EVENT": {
+            "SAME_EVENT": 1,
+            "FOLLOW_UP_EVENT": 1,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          },
+          "UNRELATED_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 2,
+            "INVALID": 0
+          }
+        },
+        "invalid_response_rate": 0.0,
+        "retrieval_success_rate": null,
+        "p50_total_ms": 19122.408883995377,
+        "p95_total_ms": 24081.73276198795,
+        "latency_measurements": 4,
+        "failure_categories": {},
+        "retrieval_relevance_metrics": null
+      },
+      "en-zh": {
+        "count": 2,
+        "accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "per_class": {
+          "SAME_EVENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "FOLLOW_UP_EVENT": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "UNRELATED_EVENT": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          }
+        },
+        "confusion_matrix": {
+          "SAME_EVENT": {
+            "SAME_EVENT": 2,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          },
+          "FOLLOW_UP_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          },
+          "UNRELATED_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          }
+        },
+        "invalid_response_rate": 0.0,
+        "retrieval_success_rate": null,
+        "p50_total_ms": 29794.421138998587,
+        "p95_total_ms": 35318.54755798122,
+        "latency_measurements": 2,
+        "failure_categories": {},
+        "retrieval_relevance_metrics": null
+      }
+    },
+    "LLM_WITH_RAG": {
+      "en-en": {
+        "count": 4,
+        "accuracy": 0.5,
+        "macro_f1": 0.3333333333333333,
+        "per_class": {
+          "SAME_EVENT": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "FOLLOW_UP_EVENT": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "UNRELATED_EVENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": {
+          "SAME_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          },
+          "FOLLOW_UP_EVENT": {
+            "SAME_EVENT": 2,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          },
+          "UNRELATED_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 2,
+            "INVALID": 0
+          }
+        },
+        "invalid_response_rate": 0.0,
+        "retrieval_success_rate": 1.0,
+        "p50_total_ms": 55115.936607995536,
+        "p95_total_ms": 82508.68528697174,
+        "latency_measurements": 4,
+        "failure_categories": {},
+        "retrieval_relevance_metrics": null
+      },
+      "en-zh": {
+        "count": 2,
+        "accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "per_class": {
+          "SAME_EVENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "FOLLOW_UP_EVENT": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "UNRELATED_EVENT": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          }
+        },
+        "confusion_matrix": {
+          "SAME_EVENT": {
+            "SAME_EVENT": 2,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          },
+          "FOLLOW_UP_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          },
+          "UNRELATED_EVENT": {
+            "SAME_EVENT": 0,
+            "FOLLOW_UP_EVENT": 0,
+            "UNRELATED_EVENT": 0,
+            "INVALID": 0
+          }
+        },
+        "invalid_response_rate": 0.0,
+        "retrieval_success_rate": 1.0,
+        "p50_total_ms": 80799.79741096031,
+        "p95_total_ms": 87397.7012889809,
+        "latency_measurements": 2,
+        "failure_categories": {},
+        "retrieval_relevance_metrics": null
+      }
+    }
+  }
+}

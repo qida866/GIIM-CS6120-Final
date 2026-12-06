@@ -1,0 +1,27 @@
+{
+  "status": "SUCCESS",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "response": {
+    "status": "ready",
+    "greeting": "Hello / \u4f60\u597d"
+  },
+  "latency_ms": 889.4291670294479,
+  "usage": {
+    "prompt_tokens": 27,
+    "completion_tokens": 17,
+    "total_tokens": 44
+  },
+  "at": "2026-12-06T05:52:37.669919+00:00",
+  "gpu": {
+    "state": "GPU_RESIDENT",
+    "model": "qwen3:4b",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "resident_bytes": 5001361489,
+    "gpu_resident_bytes": 5001361489,
+    "gpu_fraction": 1.0,
+    "context_length": 16384,
+    "note": "Observed Ollama runtime residency; backend type requires host runtime evidence."
+  }
+}

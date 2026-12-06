@@ -1,0 +1,27 @@
+{
+  "observation": "Post-evaluation/post-browser OOM-kill counter increment",
+  "saved_evaluation_memory_events": {
+    "oom": 0,
+    "oom_kill": 0
+  },
+  "later_memory_events": {
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 1
+  },
+  "container_restarts": 0,
+  "daemon_remained_running": true,
+  "cause": "Not established; shared Docker VM pressure is a possibility. No kernel attribution was obtained.",
+  "recovery_probe": {
+    "http_status": 200,
+    "elapsed_seconds": 3.512581501970999,
+    "model": "qwen3:4b",
+    "done": true,
+    "done_reason": "stop",
+    "content": "{\"ok\": true}",
+    "prompt_eval_count": 19,
+    "eval_count": 6
+  },
+  "recovery_probe_keep_alive": 0,
+  "limitation": "Recovery probe is a short structured response, not a sustained-load or full-classification reliability test."
+}

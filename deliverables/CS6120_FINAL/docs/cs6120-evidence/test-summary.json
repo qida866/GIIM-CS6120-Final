@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "backend": {
+    "passed": 224,
+    "failed": 0,
+    "deselected_paid": 2,
+    "seconds": 5.46
+  },
+  "agent_mcp": {
+    "passed": 175,
+    "failed": 0,
+    "seconds": 33.85,
+    "network": "none"
+  },
+  "frontend": {
+    "passed": 4,
+    "failed": 0
+  },
+  "total_passed": 403,
+  "ruff_checked_files": 49,
+  "python_syntax_files": 134,
+  "node_syntax_files": 5,
+  "compose": "PASS",
+  "dependencies": "PASS",
+  "git_diff_check": "PASS",
+  "live_failures": "Preserved separately; see final report",
+  "not_claimed": [
+    "Human-reviewed real-news benchmark",
+    "External laptop access",
+    "Production load certification",
+    "Comprehensive Git history audit"
+  ]
+}

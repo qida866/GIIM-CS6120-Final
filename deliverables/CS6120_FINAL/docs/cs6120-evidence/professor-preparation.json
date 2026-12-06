@@ -1,0 +1,101 @@
+{
+  "verified_at": "2026-12-05T19:31:54.145144+00:00",
+  "branch": "feature/event-intelligence-lab",
+  "head": "35a553d877b6891bf28e66ae6942f598165d1ee4",
+  "working_tree": "Uncommitted course extension; no push/merge performed",
+  "backend": {
+    "passed": 231,
+    "deselected": 2,
+    "excluded": [
+      "test_chat_basic",
+      "test_chat_with_system_message"
+    ],
+    "command": "docker compose -p giim-mcp-test -f compose.yml --env-file .env run --rm -T -e GOOGLE_API_KEY= -e DEEPSEEK_API_KEY= -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 api python -m pytest -q -p no:cacheprovider -k 'not test_chat_basic and not test_chat_with_system_message'"
+  },
+  "agent_mcp": {
+    "passed": 175,
+    "command": "docker run --rm --network none -v \"$PWD:/workspace\" -w /workspace -e PYTHONPATH=/workspace/apps/agent/src:/workspace/apps/mcp_server/src --entrypoint sh giim-agent-task2-ab-ready:local -c \"python -m pytest -q -p no:cacheprovider -c apps/agent/pyproject.toml apps/agent/tests apps/mcp_server/tests\""
+  },
+  "frontend": {
+    "passed": 4,
+    "command": "node --test tests/cs6120_frontend.test.cjs"
+  },
+  "review_gate": {
+    "status": "BLOCKED",
+    "blockers": [
+      "human_review_incomplete",
+      "insufficient_approved_pairs",
+      "missing_approved_relationship_class",
+      "missing_validation_or_test_split"
+    ],
+    "counts": {
+      "pending": 500
+    },
+    "approved": 0,
+    "labels": {},
+    "splits": {},
+    "expected": 500,
+    "minimum_approved": 300
+  },
+  "protected_local_checks": [
+    {
+      "path": "/cs6120",
+      "method": "GET",
+      "status": 303
+    },
+    {
+      "path": "/event-lab",
+      "method": "GET",
+      "status": 303
+    },
+    {
+      "path": "/api/v1/cs6120/status",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/cs6120/review/pairs",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/cs6120/model-test",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/cs6120/analyses",
+      "method": "POST",
+      "status": 401
+    },
+    {
+      "path": "/api/tags",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/health",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "external_access": "NOT_ACTIVATED_OR_VERIFIED",
+  "full_real_news_evaluation": "BLOCKED_HUMAN_REVIEW",
+  "quality_failure": "Discovery launch and landing conflated; unsupported date in unrelated RAG explanation",
+  "checks": {
+    "python_syntax_files": 35,
+    "ruff": "PASS",
+    "shell_syntax": "PASS",
+    "frontend_js_syntax": "PASS",
+    "git_diff_check": "PASS",
+    "private_paths_gitignored": "PASS",
+    "desktop_launcher": "PASS with existing native service"
+  },
+  "private_log_sha256": {
+    "backend-tests-final.txt": "0d65fccf0067987c5ec88c25c78d61fe221595198c3648ae0ecdfe1c57e89ca3",
+    "agent-tests.txt": "39b67a3d64851af0daf8166763b2e14afec42991e274b15ae544586460c1c301",
+    "frontend-tests.txt": "e32acbdb328052a7c9f78fc347f5a19d2ffc273a5f41eca2d88dcbef125dae20",
+    "quick-tunnel-local-final.txt": "adf97203888d1b36d06e90785c7654e930c87c3a24cf20699f03c6b9e49becea",
+    "desktop-launcher-metal.txt": "d29d9b0e1cfea3fd3e6615d91fe0d725b029d2b171413ceac81cac95051d3f6c"
+  }
+}

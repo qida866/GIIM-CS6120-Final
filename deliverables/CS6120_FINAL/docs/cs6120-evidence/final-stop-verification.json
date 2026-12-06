@@ -1,0 +1,7 @@
+{
+  "stopped_origin": "https://demonstrates-flame-olympics-roland.trycloudflare.com",
+  "external_health_status_after_stop": 530,
+  "local_health_after_stop": 200,
+  "active_lock_exists": false,
+  "data_deleted": false
+}

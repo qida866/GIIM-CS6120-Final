@@ -1,0 +1,17 @@
+[
+  {
+    "container": "giim-api",
+    "running": true,
+    "health": "healthy"
+  },
+  {
+    "container": "giim-postgres",
+    "running": true,
+    "health": "healthy"
+  },
+  {
+    "container": "giim-qdrant",
+    "running": true,
+    "health": null
+  }
+]

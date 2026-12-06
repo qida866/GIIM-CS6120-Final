@@ -1,0 +1,38 @@
+{
+  "backend": {
+    "passed": 243,
+    "failed": 0,
+    "deselected_paid_tests": 2
+  },
+  "agent_mcp": {
+    "passed": 175,
+    "failed": 0,
+    "network": "disabled"
+  },
+  "frontend": {
+    "passed": 4,
+    "failed": 0
+  },
+  "total_passed": 422,
+  "syntax_python_files": 249,
+  "ruff": "passed",
+  "format": "67 files already formatted",
+  "pip_check": "No broken requirements found",
+  "human_review_gate": {
+    "status": "BLOCKED",
+    "blockers": [
+      "human_review_incomplete",
+      "insufficient_approved_pairs",
+      "missing_approved_relationship_class",
+      "missing_validation_or_test_split"
+    ],
+    "counts": {
+      "pending": 500
+    },
+    "approved": 0,
+    "labels": {},
+    "splits": {},
+    "expected": 500,
+    "minimum_approved": 300
+  }
+}

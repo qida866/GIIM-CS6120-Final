@@ -1,0 +1,11 @@
+# Authored synthetic Event Lab smoke fixtures
+
+These are fictional, newly authored sentences for functional demonstration, not publisher articles, human annotation or a research benchmark. `pairs.jsonl` has 15 pairs: 9 training and 6 test, balanced over SAME_EVENT / FOLLOW_UP_EVENT / UNRELATED_EVENT within each split. There is no validation split. Train and test event chains are disjoint. `corpus.jsonl` has six authored supporting/noise documents, no labels, no publisher URLs. English and Chinese are exercised.
+
+Import one JSON object per line using the schemas in `apps/api/src/event_lab/dataset.py` and `schemas.py`. Pair fields: pair_id, split (train/validation/test), event_chain_ids, article_a/article_b (text/title/language/publication timestamp), label, as_of, provenance. Corpus fields additionally include article_id, source, optional source_url, permission, provenance and event_chain_id. Dates must carry timezone. Maximums are enforced; read API schemas before bulk import.
+
+For a real dataset, independently annotate all three labels with adjudication guidance, source rights, publication dates, chain grouping and provenance. Keep event chains and near-duplicate articles out of incompatible splits. Reserve a frozen final test set; tune thresholds/prompts on training/validation only. Separate retrieval documents from input articles and labels, enforce an observation cutoff and annotate retrieval relevance if calculating Precision@K/Recall@K/MRR/nDCG. Current near-duplicate checks are lexical and do not guarantee semantic/cross-language leakage elimination.
+
+The baseline fits two scalar thresholds on nine training scores. It assumes high similarity suggests SAME_EVENT and intermediate similarity FOLLOW_UP_EVENT; that is deliberately limited and can fail on real cases. No learned NLP classifier or research novelty is claimed.
+
+Evaluation commands and limits are in `docs/upgrade/END_TO_END_DEPLOYMENT.md`. All attempted cases remain in metrics, including invalid output and service failure. Raw evidence normally stays under ignored `.runs`; reviewed authored-only evaluation artifacts may be copied into documentation for reproducibility. Do not publish private articles or credentials with those artifacts.

@@ -1,0 +1,5 @@
+"use strict";
+const login=document.getElementById('login'),message=document.getElementById('login-status');
+async function session(body){const r=await fetch('/api/v1/cs6120/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.detail);return data;}
+login.onsubmit=async event=>{event.preventDefault();const button=login.querySelector('[type=submit]');button.disabled=true;try{await session({username:document.getElementById('username').value,password:document.getElementById('password').value});document.getElementById('password').value='';const next=new URLSearchParams(location.search).get('next');location.assign(['/cs6120','/event-lab','/corpus','/evaluation','/system-status','/annotation'].includes(next)?next:'/cs6120');}catch(error){message.textContent=error.message;}finally{button.disabled=false;}};
+document.getElementById('logout').onclick=async()=>{try{await session({logout:true});message.textContent='Signed out.';}catch(error){message.textContent=error.message;}};

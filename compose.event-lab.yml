@@ -1,0 +1,58 @@
+# Isolated additive local stack: no existing GIIM volumes or fixed container names.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: giim_lab
+      POSTGRES_DB: giim_lab
+      POSTGRES_PASSWORD: ${EVENT_LAB_DB_PASSWORD:?Generate a private password}
+    volumes: [lab_postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U giim_lab -d giim_lab]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  qdrant:
+    image: qdrant/qdrant:v1.17.1
+    volumes: [lab_qdrant:/qdrant/storage]
+  api:
+    image: ${EVENT_LAB_API_IMAGE:-giim-event-lab:local}
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+asyncpg://giim_lab:${EVENT_LAB_DB_PASSWORD}@postgres:5432/giim_lab
+      QDRANT_URL: http://qdrant:6333
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
+      OLLAMA_ALLOWED_MODELS: qwen3:8b,qwen3:4b
+      LLM_TEMPERATURE: "0"
+      LLM_MAX_OUTPUT_TOKENS: "1024"
+      LLM_TIMEOUT_SECONDS: "120"
+      OLLAMA_BATCH_SIZE: "64"
+      OLLAMA_CONTEXT_LENGTH: "8192"
+      OLLAMA_NUM_GPU: ${OLLAMA_NUM_GPU:--1}
+      EVENT_LAB_BASELINE_PATH: /app/.runs/event-lab/baseline.json
+      DEEPSEEK_API_KEY: ""
+      GOOGLE_API_KEY: ""
+      OPENAI_API_KEY: ""
+      EMBEDDING_MODEL_NAME: BAAI/bge-m3
+      EMBEDDING_CACHE_DIR: /app/.cache/huggingface
+      EMBEDDING_DEVICE: cpu
+    ports: ["127.0.0.1:${EVENT_LAB_PORT:-18005}:8000"]
+    volumes:
+      - ${EVENT_LAB_MODEL_CACHE:-./.model_cache}:/app/.cache/huggingface
+      - ${EVENT_LAB_OUTPUT:-./.runs/event-lab}:/app/.runs/event-lab
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_started}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/ready',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+volumes:
+  lab_postgres:
+  lab_qdrant:

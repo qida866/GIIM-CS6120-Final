@@ -1,0 +1,17 @@
+# Add to the existing isolated Event Lab stack. Do not point at the original GIIM DB.
+services:
+  api:
+    environment:
+      EVENT_LAB_CORPUS_PATH: /app/.runs/event-lab/cs6120/corpus.jsonl
+      CS6120_REPORT_DIR: /app/.runs/event-lab/cs6120/reports
+      CS6120_REVIEW_DB: /app/.runs/event-lab/cs6120/review.sqlite3
+      CS6120_AUTH_FILE: /app/.runs/event-lab/cs6120/access.json
+      CS6120_EXAMPLES_PATH: /app/.runs/event-lab/cs6120/examples.json
+      CS6120_EVALUATION_DIR: /app/.runs/event-lab/cs6120/evaluation
+      CS6120_MAINTENANCE: ${CS6120_MAINTENANCE:-0}
+      CS6120_PUBLIC_DEMO: ${CS6120_PUBLIC_DEMO:-0}
+      CS6120_PUBLIC_ORIGIN: ${CS6120_PUBLIC_ORIGIN:-}
+    volumes:
+      - ${CS6120_DATA_DIR:-./.runs/cs6120}:/app/.runs/event-lab/cs6120
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health',timeout=3)"]

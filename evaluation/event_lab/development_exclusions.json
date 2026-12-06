@@ -1,0 +1,27 @@
+{
+  "reason": "Used in developer-visible demos and benchmarks before formal study; not human ground truth. Freeze before formal test.",
+  "article_ids": [
+    "wikinews:3a2ad36b8f27be6fc86cda1980fe5bd9",
+    "wikinews:431f4842c7fecde4f15d8f19ce6c382d",
+    "wikinews:46429801ada073372aea4f193ea5b8ae",
+    "wikinews:4dd13313dec3905c7d6ecf416962c752",
+    "wikinews:553b504dfc14a49237e58db7ba7bca19",
+    "wikinews:58b50e19dca51da632ad29e8f49d8630",
+    "wikinews:5e4c7aa903b834b893cd4d79c738532e",
+    "wikinews:6cd1c7ab6897a3ee9796482361320d3c",
+    "wikinews:6f6a6428fb43126e936a1b84719e9253",
+    "wikinews:711d374c0f4a2f66c20669cfd816b390",
+    "wikinews:83a29360ea8be0b18626134eb273da6e",
+    "wikinews:8734a1001ba4b98789435df74e9e750a",
+    "wikinews:9dd7a8eccda7c3f20928de2928fbce65",
+    "wikinews:ac30d0122b22f0f276506106f740210b",
+    "wikinews:afabd589e926226cf19739b3eab51f8a",
+    "wikinews:b1005f019aa3c91f5b3febc1f3814992",
+    "wikinews:bd3a5b42010b0243a0b14cce7f936b59",
+    "wikinews:c3b0bb952ef661570727a377a9d8bd6e",
+    "wikinews:db36956a9b6aa0c58ac395550633db5a",
+    "wikinews:e4b5f31da604ff0de96b23b12709439d",
+    "wikinews:e753319788d790f6f8fcfbe47cb8f370",
+    "wikinews:f8e14e25f586313e677833ff0a9094d8"
+  ]
+}

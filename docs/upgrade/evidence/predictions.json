@@ -1,0 +1,1251 @@
+[
+  {
+    "pair_id": "bridge-SAME_EVENT",
+    "mode": "EMBEDDING_BASELINE",
+    "label": "SAME_EVENT",
+    "language_pair": "en-zh",
+    "timestamp": "2026-12-01T02:43:02.316138+00:00",
+    "result": {
+      "request_id": "2d9587da-1f02-4d83-856c-bbbf26e2825f",
+      "status": "SUCCESS",
+      "prediction": "UNRELATED_EVENT",
+      "provider": "embedding",
+      "model": "BAAI/bge-m3",
+      "model_digest": "ac6c4fa6f46994846a7ecfa8dbbe04fd605dbd340316d59b36b3202e4c702887",
+      "inference_mode": "EMBEDDING_BASELINE",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.771905252275852,
+        "input_tokens": [
+          16,
+          20
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 614.3532919813879
+      },
+      "explanation": "Similarity thresholds fitted only on the configured training pairs.",
+      "uncertainty": "Scalar similarity cannot reliably distinguish identity from progression.",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "NOT_RUN",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": null,
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 614.3532919813879,
+        "retrieval_ms": 0.0,
+        "inference_ms": 0.0,
+        "total_ms": 614.7732080426067
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "bridge-SAME_EVENT",
+    "mode": "LLM_WITHOUT_RAG",
+    "label": "SAME_EVENT",
+    "language_pair": "en-zh",
+    "timestamp": "2026-12-01T02:43:37.635321+00:00",
+    "result": {
+      "request_id": "d0292f91-b0bf-4348-8153-e10bbc1fc087",
+      "status": "SUCCESS",
+      "prediction": "SAME_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITHOUT_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.771905252275852,
+        "input_tokens": [
+          16,
+          20
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.07054198067635298
+      },
+      "explanation": "Both reports describe the fictional Cedar bridge collapsing during a storm on November 5, 2026. The English text states: 'The fictional Cedar bridge collapsed during a storm on November 5.' The Chinese text translates to: '11月5日，虚构的雪松大桥在暴风雨中倒塌.' Both reports share the same date (November 5, 2026), location (Cedar bridge), event (collapse during storm), and are in different languages but describe the same fictional incident. There are no conflicting details or unrelated elements.",
+      "uncertainty": "low",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 324,
+        "completion_tokens": 152,
+        "total_tokens": 476
+      },
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 0.07054198067635298,
+        "retrieval_ms": 0.0,
+        "inference_ms": 35307.150309032295,
+        "total_ms": 35318.54755798122
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "bridge-SAME_EVENT",
+    "mode": "LLM_WITH_RAG",
+    "label": "SAME_EVENT",
+    "language_pair": "en-zh",
+    "timestamp": "2026-12-01T02:45:05.032335+00:00",
+    "result": {
+      "request_id": "1a0cb4cd-6ff0-421d-95e0-942582eebcb8",
+      "status": "SUCCESS",
+      "prediction": "SAME_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITH_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.771905252275852,
+        "input_tokens": [
+          16,
+          20
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 1.806291053071618
+      },
+      "explanation": "Both articles describe the fictional Cedar bridge collapse during a storm on November 5, 2026. The English article states: 'The fictional Cedar bridge collapsed during a storm on November 5.' The Chinese article translates this as: '11月5日，虚构的雪松大桥在暴风雨中倒塌.' The retrieved reports confirm this event: evidence_id 'c1963031-a84a-5c3d-8925-53519029f967' mentions '雪松市通报:11月5日风暴损坏了大桥', and evidence_id '459ac4cc-0c3a-53bd-92fd-e8b5b42422e2' states 'Cedar authorities recorded one bridge failure during the November 5 storm.' Both articles share the same date (November 5, 2026), location (Cedar bridge), and primary action (collapse during storm). The retrieved reports provide additional context but do not contradict the core event. The event is bounded by the same date, location, and action, with no conflicting evidence.",
+      "uncertainty": "low",
+      "evidence_ids": [
+        "c1963031-a84a-5c3d-8925-53519029f967",
+        "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2"
+      ],
+      "citations": [
+        {
+          "evidence_id": "c1963031-a84a-5c3d-8925-53519029f967",
+          "quote": "雪松市通报:11月5日风暴损坏了大桥"
+        },
+        {
+          "evidence_id": "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2",
+          "quote": "Cedar authorities recorded one bridge failure during the November 5 storm."
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "evidence_id": "c1963031-a84a-5c3d-8925-53519029f967",
+          "article_id": "cedar-zh",
+          "title": "Authored cedar-zh",
+          "language": "zh",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.69811565,
+          "content_excerpt": "Authored cedar-zh 雪松市通报:11月5日风暴损坏了大桥,工程调查将审查设计与维护记录;原因尚不确定。",
+          "rank": 1
+        },
+        {
+          "evidence_id": "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2",
+          "article_id": "cedar-record",
+          "title": "Authored cedar-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.68603396,
+          "content_excerpt": "Authored cedar-record Cedar authorities recorded one bridge failure during the November 5 storm. Traffic remains diverted; investigators have not yet established the cause.",
+          "rank": 2
+        },
+        {
+          "evidence_id": "301abf66-8584-56ce-a963-719a506ee440",
+          "article_id": "harbor-record",
+          "title": "Authored harbor-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.4314021,
+          "content_excerpt": "Authored harbor-record Harbor mission control confirmed the weather satellite reached orbit on November 5. Its initial observation transmission is a later mission milestone.",
+          "rank": 3
+        }
+      ],
+      "retrieval_status": "SUCCESS",
+      "context_token_upper_bound": 1355,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 818,
+        "completion_tokens": 410,
+        "total_tokens": 1228
+      },
+      "warnings": [
+        "citation_identifiers_are_not_semantic_truth_verification"
+      ],
+      "timing": {
+        "encoding_ms": 1.806291053071618,
+        "retrieval_ms": 37.360207992605865,
+        "inference_ms": 87350.63191398513,
+        "total_ms": 87397.7012889809
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "bridge-FOLLOW_UP_EVENT",
+    "mode": "EMBEDDING_BASELINE",
+    "label": "FOLLOW_UP_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:45:05.599879+00:00",
+    "result": {
+      "request_id": "3fc50483-0bf1-4f7b-ac4e-8f5ef0835403",
+      "status": "SUCCESS",
+      "prediction": "UNRELATED_EVENT",
+      "provider": "embedding",
+      "model": "BAAI/bge-m3",
+      "model_digest": "ac6c4fa6f46994846a7ecfa8dbbe04fd605dbd340316d59b36b3202e4c702887",
+      "inference_mode": "EMBEDDING_BASELINE",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.6931390887899896,
+        "input_tokens": [
+          16,
+          21
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 564.9183330242522
+      },
+      "explanation": "Similarity thresholds fitted only on the configured training pairs.",
+      "uncertainty": "Scalar similarity cannot reliably distinguish identity from progression.",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "NOT_RUN",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": null,
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 564.9183330242522,
+        "retrieval_ms": 0.0,
+        "inference_ms": 0.0,
+        "total_ms": 566.5207499987446
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "bridge-FOLLOW_UP_EVENT",
+    "mode": "LLM_WITHOUT_RAG",
+    "label": "FOLLOW_UP_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:45:20.814506+00:00",
+    "result": {
+      "request_id": "2d44589f-b376-4374-9f20-0c9c5bd6efbd",
+      "status": "SUCCESS",
+      "prediction": "FOLLOW_UP_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITHOUT_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.6931390887899896,
+        "input_tokens": [
+          16,
+          21
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.2049999893642962
+      },
+      "explanation": "The Cedar bridge collapse occurred on November 5 (article_a) and was investigated two days later on November 7 (article_b), indicating a direct sequence of events where the investigation followed the collapse. This is a bounded real-world occurrence chain with clear temporal progression.",
+      "uncertainty": "low",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 324,
+        "completion_tokens": 93,
+        "total_tokens": 417
+      },
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 0.2049999893642962,
+        "retrieval_ms": 0.0,
+        "inference_ms": 15194.45775699569,
+        "total_ms": 15215.00346501125
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "bridge-FOLLOW_UP_EVENT",
+    "mode": "LLM_WITH_RAG",
+    "label": "FOLLOW_UP_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:46:15.924556+00:00",
+    "result": {
+      "request_id": "c54e15bb-db41-414f-8545-12652dc22e10",
+      "status": "SUCCESS",
+      "prediction": "SAME_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITH_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.6931390887899896,
+        "input_tokens": [
+          16,
+          21
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.1745420158840716
+      },
+      "explanation": "Both reports describe the Cedar bridge collapse on November 5, 2026, with the second report noting the investigation opened two days later (November 7). The retrieved reports confirm the collapse occurred on November 5 with traffic diversion and ongoing investigation, aligning with the timeline and event.",
+      "uncertainty": "low",
+      "evidence_ids": [
+        "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2",
+        "c1963031-a84a-5c3d-8925-53519029f967"
+      ],
+      "citations": [
+        {
+          "evidence_id": "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2",
+          "quote": "Cedar authorities recorded one bridge failure during the November 5 storm."
+        },
+        {
+          "evidence_id": "c1963031-a84a-5c3d-8925-53519029f967",
+          "quote": "雪松市通报:11月5日风暴损坏了大桥,工程调查将审查设计与维护记录;原因尚不确定。"
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "evidence_id": "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2",
+          "article_id": "cedar-record",
+          "title": "Authored cedar-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.68603396,
+          "content_excerpt": "Authored cedar-record Cedar authorities recorded one bridge failure during the November 5 storm. Traffic remains diverted; investigators have not yet established the cause.",
+          "rank": 1
+        },
+        {
+          "evidence_id": "c1963031-a84a-5c3d-8925-53519029f967",
+          "article_id": "cedar-zh",
+          "title": "Authored cedar-zh",
+          "language": "zh",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.586238,
+          "content_excerpt": "Authored cedar-zh 雪松市通报:11月5日风暴损坏了大桥,工程调查将审查设计与维护记录;原因尚不确定。",
+          "rank": 2
+        },
+        {
+          "evidence_id": "301abf66-8584-56ce-a963-719a506ee440",
+          "article_id": "harbor-record",
+          "title": "Authored harbor-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.4314021,
+          "content_excerpt": "Authored harbor-record Harbor mission control confirmed the weather satellite reached orbit on November 5. Its initial observation transmission is a later mission milestone.",
+          "rank": 3
+        }
+      ],
+      "retrieval_status": "SUCCESS",
+      "context_token_upper_bound": 1353,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 816,
+        "completion_tokens": 239,
+        "total_tokens": 1055
+      },
+      "warnings": [
+        "citation_identifiers_are_not_semantic_truth_verification"
+      ],
+      "timing": {
+        "encoding_ms": 0.1745420158840716,
+        "retrieval_ms": 41.162333043757826,
+        "inference_ms": 55065.957900020294,
+        "total_ms": 55115.936607995536
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "bridge-UNRELATED_EVENT",
+    "mode": "EMBEDDING_BASELINE",
+    "label": "UNRELATED_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:46:16.490269+00:00",
+    "result": {
+      "request_id": "6ff7b25c-4eb1-4836-b1b3-845b41158fe9",
+      "status": "SUCCESS",
+      "prediction": "UNRELATED_EVENT",
+      "provider": "embedding",
+      "model": "BAAI/bge-m3",
+      "model_digest": "ac6c4fa6f46994846a7ecfa8dbbe04fd605dbd340316d59b36b3202e4c702887",
+      "inference_mode": "EMBEDDING_BASELINE",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.5176863878253937,
+        "input_tokens": [
+          16,
+          13
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 561.5879580145702
+      },
+      "explanation": "Similarity thresholds fitted only on the configured training pairs.",
+      "uncertainty": "Scalar similarity cannot reliably distinguish identity from progression.",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "NOT_RUN",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": null,
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 561.5879580145702,
+        "retrieval_ms": 0.0,
+        "inference_ms": 0.0,
+        "total_ms": 562.558582983911
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "bridge-UNRELATED_EVENT",
+    "mode": "LLM_WITHOUT_RAG",
+    "label": "UNRELATED_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:46:35.613212+00:00",
+    "result": {
+      "request_id": "334ce892-2193-4828-a4b7-8a82269e8287",
+      "status": "SUCCESS",
+      "prediction": "UNRELATED_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITHOUT_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.5176863878253937,
+        "input_tokens": [
+          16,
+          13
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.27083297027274966
+      },
+      "explanation": "The two news reports describe distinct events: a bridge collapse on November 5 and a football team winning a regional final on November 6. There is no shared topic, entity, location, or progression between the events. The bridge collapse is a single incident, while the football victory is a separate event occurring the next day. No common elements exist to suggest a connection.",
+      "uncertainty": "low",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 320,
+        "completion_tokens": 111,
+        "total_tokens": 431
+      },
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 0.27083297027274966,
+        "retrieval_ms": 0.0,
+        "inference_ms": 19102.040425990708,
+        "total_ms": 19122.408883995377
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "bridge-UNRELATED_EVENT",
+    "mode": "LLM_WITH_RAG",
+    "label": "UNRELATED_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:47:58.126851+00:00",
+    "result": {
+      "request_id": "44ed3961-1756-4ab1-881f-84dd2cace0a7",
+      "status": "SUCCESS",
+      "prediction": "UNRELATED_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITH_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.5176863878253937,
+        "input_tokens": [
+          16,
+          13
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.179917027708143
+      },
+      "explanation": "The Cedar bridge collapse (Nov 5) and Mesa football victory (Nov 6) are distinct incidents with no shared context. Retrieved reports confirm: Cedar authorities recorded bridge failure during Nov 5 storm (evidence_id: 459ac4cc-0c3a-53bd-92fd-e8b5b42422e2), while Mesa sports officials reported football victory with no operational connection to Cedar infrastructure (evidence_id: 8b307e12-cf18-53ec-9009-658ff5f6a0aa). The Chinese excerpt (evidence_id: c1963031-a84a-5c3d-8925-53519029f967) confirms bridge damage but no link to football. No overlapping participants, actions, dates, or locations. Events are temporally adjacent but not causally linked.",
+      "uncertainty": "low",
+      "evidence_ids": [
+        "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2",
+        "8b307e12-cf18-53ec-9009-658ff5f6a0aa"
+      ],
+      "citations": [
+        {
+          "evidence_id": "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2",
+          "quote": "Cedar authorities recorded one bridge failure during the November 5 storm."
+        },
+        {
+          "evidence_id": "8b307e12-cf18-53ec-9009-658ff5f6a0aa",
+          "quote": "Mesa sports officials reported a football final victory; the match has no operational connection to Cedar transport infrastructure or Harbor space missions."
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "evidence_id": "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2",
+          "article_id": "cedar-record",
+          "title": "Authored cedar-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.68603396,
+          "content_excerpt": "Authored cedar-record Cedar authorities recorded one bridge failure during the November 5 storm. Traffic remains diverted; investigators have not yet established the cause.",
+          "rank": 1
+        },
+        {
+          "evidence_id": "8b307e12-cf18-53ec-9009-658ff5f6a0aa",
+          "article_id": "mesa-record",
+          "title": "Authored mesa-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.61843467,
+          "content_excerpt": "Authored mesa-record Mesa sports officials reported a football final victory; the match has no operational connection to Cedar transport infrastructure or Harbor space missions.",
+          "rank": 2
+        },
+        {
+          "evidence_id": "c1963031-a84a-5c3d-8925-53519029f967",
+          "article_id": "cedar-zh",
+          "title": "Authored cedar-zh",
+          "language": "zh",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.57170385,
+          "content_excerpt": "Authored cedar-zh 雪松市通报:11月5日风暴损坏了大桥,工程调查将审查设计与维护记录;原因尚不确定。",
+          "rank": 3
+        }
+      ],
+      "retrieval_status": "SUCCESS",
+      "context_token_upper_bound": 1356,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 815,
+        "completion_tokens": 379,
+        "total_tokens": 1194
+      },
+      "warnings": [
+        "citation_identifiers_are_not_semantic_truth_verification"
+      ],
+      "timing": {
+        "encoding_ms": 0.179917027708143,
+        "retrieval_ms": 35.123375011608005,
+        "inference_ms": 82463.93882902339,
+        "total_ms": 82508.68528697174
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "satellite-SAME_EVENT",
+    "mode": "EMBEDDING_BASELINE",
+    "label": "SAME_EVENT",
+    "language_pair": "en-zh",
+    "timestamp": "2026-12-01T02:47:59.234483+00:00",
+    "result": {
+      "request_id": "460a155f-9d7b-4f00-8c17-4ae92715ae85",
+      "status": "SUCCESS",
+      "prediction": "SAME_EVENT",
+      "provider": "embedding",
+      "model": "BAAI/bge-m3",
+      "model_digest": "ac6c4fa6f46994846a7ecfa8dbbe04fd605dbd340316d59b36b3202e4c702887",
+      "inference_mode": "EMBEDDING_BASELINE",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.8332337533584566,
+        "input_tokens": [
+          15,
+          17
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 1105.00341799343
+      },
+      "explanation": "Similarity thresholds fitted only on the configured training pairs.",
+      "uncertainty": "Scalar similarity cannot reliably distinguish identity from progression.",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "NOT_RUN",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": null,
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 1105.00341799343,
+        "retrieval_ms": 0.0,
+        "inference_ms": 0.0,
+        "total_ms": 1106.4744999748655
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "satellite-SAME_EVENT",
+    "mode": "LLM_WITHOUT_RAG",
+    "label": "SAME_EVENT",
+    "language_pair": "en-zh",
+    "timestamp": "2026-12-01T02:48:29.030255+00:00",
+    "result": {
+      "request_id": "0cca7aeb-f556-4c35-bf58-2764bb6c098d",
+      "status": "SUCCESS",
+      "prediction": "SAME_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITHOUT_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.8332337533584566,
+        "input_tokens": [
+          15,
+          17
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.4158750525675714
+      },
+      "explanation": "Both reports describe the same event: the fictional Harbor agency launching a weather satellite on November 5, 2026. The English text states: 'The fictional Harbor agency launched its weather satellite on November 5.' The Chinese text translates to: '虚构的海港机构于11月5日发射了气象卫星.' Both reports share identical dates (November 5, 2026), locations (implied by the fictional agency), and actions (launching a weather satellite). The Chinese text is a direct translation of the English text, confirming it's the same event without any additional context or discrepancies.",
+      "uncertainty": "low",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 323,
+        "completion_tokens": 166,
+        "total_tokens": 489
+      },
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 0.4158750525675714,
+        "retrieval_ms": 0.0,
+        "inference_ms": 29770.946513977833,
+        "total_ms": 29794.421138998587
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "satellite-SAME_EVENT",
+    "mode": "LLM_WITH_RAG",
+    "label": "SAME_EVENT",
+    "language_pair": "en-zh",
+    "timestamp": "2026-12-01T02:49:49.829899+00:00",
+    "result": {
+      "request_id": "2a4514e8-19e5-4ba8-ba46-60119bca37e8",
+      "status": "SUCCESS",
+      "prediction": "SAME_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITH_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.8332337533584566,
+        "input_tokens": [
+          15,
+          17
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.19841705216094851
+      },
+      "explanation": "Both articles describe the fictional Harbor agency launching a weather satellite on November 5, 2026. The English article states: 'The fictional Harbor agency launched its weather satellite on November 5.' The Chinese article translates this as: '虚构的海港机构于11月5日发射了气象卫星。' The retrieved reports confirm this event: the English report says 'Harbor mission control confirmed the weather satellite reached orbit on November 5', and the Chinese report states '海港气象任务分为发射入轨和后续观测两个阶段,首批观测是在发射成功之后传回的' (the harbor meteorological mission consists of launch into orbit and subsequent observation phases, with the first observations transmitted after successful launch). Both reports share the same date (November 5, 2026) and describe the same event without conflicting details. The bridge failure report is unrelated as it describes a different incident (bridge failure during a storm on November 5).",
+      "uncertainty": "low",
+      "evidence_ids": [
+        "301abf66-8584-56ce-a963-719a506ee440",
+        "df5ebabd-2214-58cd-90f5-9fe69e69ccc4"
+      ],
+      "citations": [
+        {
+          "evidence_id": "301abf66-8584-56ce-a963-719a506ee440",
+          "quote": "Harbor mission control confirmed the weather satellite reached orbit on November 5."
+        },
+        {
+          "evidence_id": "df5ebabd-2214-58cd-90f5-9fe69e69ccc4",
+          "quote": "海港气象任务分为发射入轨和后续观测两个阶段,首批观测是在发射成功之后传回的"
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "evidence_id": "301abf66-8584-56ce-a963-719a506ee440",
+          "article_id": "harbor-record",
+          "title": "Authored harbor-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.7668991,
+          "content_excerpt": "Authored harbor-record Harbor mission control confirmed the weather satellite reached orbit on November 5. Its initial observation transmission is a later mission milestone.",
+          "rank": 1
+        },
+        {
+          "evidence_id": "df5ebabd-2214-58cd-90f5-9fe69e69ccc4",
+          "article_id": "harbor-zh",
+          "title": "Authored harbor-zh",
+          "language": "zh",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.5925543,
+          "content_excerpt": "Authored harbor-zh 海港气象任务分为发射入轨和后续观测两个阶段,首批观测是在发射成功之后传回的。",
+          "rank": 2
+        },
+        {
+          "evidence_id": "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2",
+          "article_id": "cedar-record",
+          "title": "Authored cedar-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.47536874,
+          "content_excerpt": "Authored cedar-record Cedar authorities recorded one bridge failure during the November 5 storm. Traffic remains diverted; investigators have not yet established the cause.",
+          "rank": 3
+        }
+      ],
+      "retrieval_status": "SUCCESS",
+      "context_token_upper_bound": 1358,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 804,
+        "completion_tokens": 367,
+        "total_tokens": 1171
+      },
+      "warnings": [
+        "citation_identifiers_are_not_semantic_truth_verification"
+      ],
+      "timing": {
+        "encoding_ms": 0.19841705216094851,
+        "retrieval_ms": 34.14641600102186,
+        "inference_ms": 80757.80491100159,
+        "total_ms": 80799.79741096031
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "satellite-FOLLOW_UP_EVENT",
+    "mode": "EMBEDDING_BASELINE",
+    "label": "FOLLOW_UP_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:49:50.432754+00:00",
+    "result": {
+      "request_id": "ce500a94-fe4f-444e-8fb5-38a03b595143",
+      "status": "SUCCESS",
+      "prediction": "FOLLOW_UP_EVENT",
+      "provider": "embedding",
+      "model": "BAAI/bge-m3",
+      "model_digest": "ac6c4fa6f46994846a7ecfa8dbbe04fd605dbd340316d59b36b3202e4c702887",
+      "inference_mode": "EMBEDDING_BASELINE",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.810147427802417,
+        "input_tokens": [
+          15,
+          22
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 600.3489170107059
+      },
+      "explanation": "Similarity thresholds fitted only on the configured training pairs.",
+      "uncertainty": "Scalar similarity cannot reliably distinguish identity from progression.",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "NOT_RUN",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": null,
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 600.3489170107059,
+        "retrieval_ms": 0.0,
+        "inference_ms": 0.0,
+        "total_ms": 601.6513759968802
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "satellite-FOLLOW_UP_EVENT",
+    "mode": "LLM_WITHOUT_RAG",
+    "label": "FOLLOW_UP_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:50:14.515216+00:00",
+    "result": {
+      "request_id": "31deaa8c-0983-40ad-9cad-70cb0391f6be",
+      "status": "SUCCESS",
+      "prediction": "SAME_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITHOUT_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.810147427802417,
+        "input_tokens": [
+          15,
+          22
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.23275002604350448
+      },
+      "explanation": "Both reports describe the same weather satellite launch event by the fictional Harbor agency. Article A states the launch occurred on November 5, 2026. Article B states the satellite launched three days earlier (November 5) and transmitted first observations on November 8. The dates align (November 5 launch), the subject (Harbor weather satellite) is consistent, and the event is a single bounded occurrence with no distinct follow-up events described. The progression shows the launch happened first, followed by transmission of observations, but both are part of the same event chain.",
+      "uncertainty": "low",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 324,
+        "completion_tokens": 154,
+        "total_tokens": 478
+      },
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 0.23275002604350448,
+        "retrieval_ms": 0.0,
+        "inference_ms": 24063.504719990306,
+        "total_ms": 24081.73276198795
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "satellite-FOLLOW_UP_EVENT",
+    "mode": "LLM_WITH_RAG",
+    "label": "FOLLOW_UP_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:51:21.917618+00:00",
+    "result": {
+      "request_id": "6ca59451-e1dc-4794-95b4-d790f8241c42",
+      "status": "SUCCESS",
+      "prediction": "SAME_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITH_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.810147427802417,
+        "input_tokens": [
+          15,
+          22
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.20608300110325217
+      },
+      "explanation": "Both reports describe the same weather satellite launch event: Article A states the launch occurred on November 5, while Article B notes the satellite transmitted its first observations three days later (November 8). The retrieved reports confirm the launch date (November 5) and the subsequent observation transmission, aligning with the timeline. The Chinese report (harbor-zh) also corroborates the two-phase mission (launch and observation) with the observation following the launch.",
+      "uncertainty": "low",
+      "evidence_ids": [
+        "301abf66-8584-56ce-a963-719a506ee440",
+        "df5ebabd-2214-58cd-90f5-9fe69e69ccc4"
+      ],
+      "citations": [
+        {
+          "evidence_id": "301abf66-8584-56ce-a963-719a506ee440",
+          "quote": "Authored harbor-record Harbor mission control confirmed the weather satellite reached orbit on November 5."
+        },
+        {
+          "evidence_id": "df5ebabd-2214-58cd-90f5-9fe69e69ccc4",
+          "quote": "Authored harbor-zh 海港气象任务分为发射入轨和后续观测两个阶段,首批观测是在发射成功之后传回的。"
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "evidence_id": "301abf66-8584-56ce-a963-719a506ee440",
+          "article_id": "harbor-record",
+          "title": "Authored harbor-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.8069624,
+          "content_excerpt": "Authored harbor-record Harbor mission control confirmed the weather satellite reached orbit on November 5. Its initial observation transmission is a later mission milestone.",
+          "rank": 1
+        },
+        {
+          "evidence_id": "df5ebabd-2214-58cd-90f5-9fe69e69ccc4",
+          "article_id": "harbor-zh",
+          "title": "Authored harbor-zh",
+          "language": "zh",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.61040044,
+          "content_excerpt": "Authored harbor-zh 海港气象任务分为发射入轨和后续观测两个阶段,首批观测是在发射成功之后传回的。",
+          "rank": 2
+        },
+        {
+          "evidence_id": "459ac4cc-0c3a-53bd-92fd-e8b5b42422e2",
+          "article_id": "cedar-record",
+          "title": "Authored cedar-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.49890184,
+          "content_excerpt": "Authored cedar-record Cedar authorities recorded one bridge failure during the November 5 storm. Traffic remains diverted; investigators have not yet established the cause.",
+          "rank": 3
+        }
+      ],
+      "retrieval_status": "SUCCESS",
+      "context_token_upper_bound": 1359,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 806,
+        "completion_tokens": 270,
+        "total_tokens": 1076
+      },
+      "warnings": [
+        "citation_identifiers_are_not_semantic_truth_verification"
+      ],
+      "timing": {
+        "encoding_ms": 0.20608300110325217,
+        "retrieval_ms": 25.106500019319355,
+        "inference_ms": 67369.36753097689,
+        "total_ms": 67403.20486394921
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "satellite-UNRELATED_EVENT",
+    "mode": "EMBEDDING_BASELINE",
+    "label": "UNRELATED_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:51:21.918701+00:00",
+    "result": {
+      "request_id": "6d5987eb-ffcf-4723-95da-04e828ae6e69",
+      "status": "SUCCESS",
+      "prediction": "UNRELATED_EVENT",
+      "provider": "embedding",
+      "model": "BAAI/bge-m3",
+      "model_digest": "ac6c4fa6f46994846a7ecfa8dbbe04fd605dbd340316d59b36b3202e4c702887",
+      "inference_mode": "EMBEDDING_BASELINE",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.5239341202653036,
+        "input_tokens": [
+          15,
+          13
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.1169589813798666
+      },
+      "explanation": "Similarity thresholds fitted only on the configured training pairs.",
+      "uncertainty": "Scalar similarity cannot reliably distinguish identity from progression.",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "NOT_RUN",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": null,
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 0.1169589813798666,
+        "retrieval_ms": 0.0,
+        "inference_ms": 0.0,
+        "total_ms": 0.42287498945370317
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "satellite-UNRELATED_EVENT",
+    "mode": "LLM_WITHOUT_RAG",
+    "label": "UNRELATED_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:51:42.421257+00:00",
+    "result": {
+      "request_id": "c74f8c76-835a-4e8f-9909-cb431e4596cb",
+      "status": "SUCCESS",
+      "prediction": "UNRELATED_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITHOUT_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.5239341202653036,
+        "input_tokens": [
+          15,
+          13
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.05620799493044615
+      },
+      "explanation": "The two news reports describe distinct fictional events: a weather satellite launch by the fictional Harbor agency on November 5 and a fictional Mesa football team winning its regional final on November 6. There is no shared topic, entity, location, or progression between the events. The dates are consecutive but the events are fundamentally different in nature and context.",
+      "uncertainty": "low",
+      "evidence_ids": [],
+      "citations": [],
+      "retrieved_evidence": [],
+      "retrieval_status": "NOT_REQUESTED",
+      "context_token_upper_bound": 0,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 320,
+        "completion_tokens": 105,
+        "total_tokens": 425
+      },
+      "warnings": [],
+      "timing": {
+        "encoding_ms": 0.05620799493044615,
+        "retrieval_ms": 0.0,
+        "inference_ms": 20492.90563503746,
+        "total_ms": 20502.237926004454
+      },
+      "error": null
+    }
+  },
+  {
+    "pair_id": "satellite-UNRELATED_EVENT",
+    "mode": "LLM_WITH_RAG",
+    "label": "UNRELATED_EVENT",
+    "language_pair": "en-en",
+    "timestamp": "2026-12-01T02:52:30.120332+00:00",
+    "result": {
+      "request_id": "6520f633-7247-4e9b-bcca-670e858b8782",
+      "status": "SUCCESS",
+      "prediction": "UNRELATED_EVENT",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "inference_mode": "LLM_WITH_RAG",
+      "encoding": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+        "dimension": 1024,
+        "semantic_similarity": 0.5239341202653036,
+        "input_tokens": [
+          15,
+          13
+        ],
+        "chunks": [
+          1,
+          1
+        ],
+        "latency_ms": 0.12379098916426301
+      },
+      "explanation": "The two news reports describe distinct events: a weather satellite launch by the fictional Harbor agency on November 5 and a football team victory by the fictional Mesa team on November 6. The retrieved reports confirm no operational connection between the events (Mesa sports officials reported the football final victory has no operational connection to Cedar transport infrastructure or Harbor space missions). Participants, actions, dates, and locations differ significantly with no shared context or progression.",
+      "uncertainty": "low",
+      "evidence_ids": [
+        "8b307e12-cf18-53ec-9009-658ff5f6a0aa"
+      ],
+      "citations": [
+        {
+          "evidence_id": "8b307e12-cf18-53ec-9009-658ff5f6a0aa",
+          "quote": "Mesa sports officials reported a football final victory; the match has no operational connection to Cedar transport infrastructure or Harbor space missions."
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "evidence_id": "301abf66-8584-56ce-a963-719a506ee440",
+          "article_id": "harbor-record",
+          "title": "Authored harbor-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.7668991,
+          "content_excerpt": "Authored harbor-record Harbor mission control confirmed the weather satellite reached orbit on November 5. Its initial observation transmission is a later mission milestone.",
+          "rank": 1
+        },
+        {
+          "evidence_id": "8b307e12-cf18-53ec-9009-658ff5f6a0aa",
+          "article_id": "mesa-record",
+          "title": "Authored mesa-record",
+          "language": "en",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.61843467,
+          "content_excerpt": "Authored mesa-record Mesa sports officials reported a football final victory; the match has no operational connection to Cedar transport infrastructure or Harbor space missions.",
+          "rank": 2
+        },
+        {
+          "evidence_id": "df5ebabd-2214-58cd-90f5-9fe69e69ccc4",
+          "article_id": "harbor-zh",
+          "title": "Authored harbor-zh",
+          "language": "zh",
+          "published_at": "2026-11-06T12:00:00Z",
+          "source": "GIIM authored demo",
+          "source_url": null,
+          "retrieval_score": 0.5438323,
+          "content_excerpt": "Authored harbor-zh 海港气象任务分为发射入轨和后续观测两个阶段,首批观测是在发射成功之后传回的。",
+          "rank": 3
+        }
+      ],
+      "retrieval_status": "SUCCESS",
+      "context_token_upper_bound": 1361,
+      "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+      "semantic_claim_verification": "NOT_PERFORMED",
+      "usage": {
+        "prompt_tokens": 801,
+        "completion_tokens": 195,
+        "total_tokens": 996
+      },
+      "warnings": [
+        "citation_identifiers_are_not_semantic_truth_verification"
+      ],
+      "timing": {
+        "encoding_ms": 0.12379098916426301,
+        "retrieval_ms": 12.345208961050957,
+        "inference_ms": 47677.60602099588,
+        "total_ms": 47699.628603993915
+      },
+      "error": null
+    }
+  }
+]

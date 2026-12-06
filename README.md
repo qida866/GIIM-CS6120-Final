@@ -28,6 +28,37 @@ Fresh local verification on **November 16, 2026** passed **175 Agent/MCP tests a
 
 See the [installation, tool contracts and interview demo](docs/mcp-agent.md), [Task 2 report](docs/reports/mcp-agent-report.md), and [reproducible evidence](docs/evidence/mcp-agent/). Install these packages in their own environment; the existing API dependency set is preserved.
 
+## Self-hosted Event Intelligence Lab
+
+The additive `/event-lab` application compares two reports as **SAME_EVENT**, **FOLLOW_UP_EVENT** or **UNRELATED_EVENT**, using the existing BGE-M3 encoder, a separate versioned Qdrant corpus and local Ollama generation. It exposes actual token/chunk counts, 1,024-dimensional cosine similarity, bounded evidence, validated citation IDs/quotes and side-by-side with/without-RAG results. A training-fitted scalar baseline and resumable evaluator preserve failed predictions.
+
+Real Qwen3-4B inference and multilingual browser comparisons are verified locally with external LLM keys unset. Native Apple Metal acceleration now works with the existing 4B Q4 model. A later native 8B trial generated outputs but failed strict citation validation on four of twelve requests; it is not the selected demo model. Earlier native startup failures remain historical evidence. The included fictional corpus and 15 authored pairs are **functional smoke fixtures, not a research benchmark**. Exact citations do not establish semantic truth. Existing ingestion, clustering, event matching and Agent/MCP functionality remain intact.
+
+See [deployment and model setup](docs/upgrade/END_TO_END_DEPLOYMENT.md), [implemented architecture](docs/upgrade/ARCHITECTURE.md), [encoding](docs/upgrade/NLP_ENCODING_AND_EMBEDDINGS.md), [RAG controls](docs/upgrade/RAG_PIPELINE.md) and the [verification report](docs/upgrade/FINAL_IMPLEMENTATION_REPORT.md). The separate CPU Compose overlay binds only the API to localhost and requires no paid model API.
+
+<details>
+<summary>Actual self-hosted Event Lab comparison (authored fictional inputs)</summary>
+
+![Live local Event Lab comparison](docs/upgrade/event-lab-verified.jpg)
+
+</details>
+
+## CS6120 research and review workspace
+
+The course extension studies **Cross-lingual News Event Relationship Classification Using Retrieval-Augmented Generation**. Its six connected pages expose real multilingual encoding, local Qwen inference, RAG/non-RAG comparison, original citations, corpus statistics, annotation and measured evaluation artifacts.
+
+The final full scan verifies **14,887 unique real indexed Wikinews articles**, **15,317 valid 1,024D BGE-M3 vectors**, **33 languages** and **100% indexing coverage**. Article IDs and chunk counts are distinguished. The corpus is historical and unevenly distributed; 9,663 dates are unknown/unparsed.
+
+There are **500 automatically suggested real pairs**, including **484 cross-lingual pairs**, and **zero fabricated human approvals**. Three individual reviewers have blinded, balanced assignments and a 60-pair independent overlap, with UNSURE, save/resume, optimistic edit versions, explicit owner adjudication, agreement statistics and approved-only exports. The formal paired study remains blocked on actual review. The runner quarantines exposed development examples, verifies a frozen prompt/model/corpus protocol, saves intermediate predictions and resumes unchanged work.
+
+The final local configuration uses self-hosted **Qwen3-4B Q4**, native Apple Metal, context 16,384, temperature 0 and identical settings for both modes. Twelve final development predictions completed with strict citation-ID/quote validation. Semantic failures remain: Discovery was UNRELATED without RAG and FOLLOW_UP with RAG; its earlier SAME/SAME failure is preserved. These developer-visible examples do not establish held-out accuracy or RAG improvement. The historical six authored pairs remain labeled as smoke evidence.
+
+A free temporary HTTPS preview with individual **application username/password login** was verified through actual external requests and a browser. Raw Ollama/database/vector administration is not exposed. The professor's separate-laptop check is still pending. Temporary URLs change after restart; obtain the active URL from the external launcher, not this source README. No paid infrastructure/domain or commercial model call was required.
+
+Final local regressions: **243 backend + 175 Agent/MCP + 4 frontend tests passed (422 total)**; two existing paid-provider tests were deselected. Earlier failed intermediate runs remain recorded. See [acceptance evidence](docs/CS6120_ACCEPTANCE_CHECKLIST.md), [academic report](docs/CS6120_FINAL_REPORT.md), [data provenance](docs/CS6120_DATASET.md), [architecture](docs/CS6120_ARCHITECTURE.md), [evaluation protocol](docs/CS6120_EVALUATION.md), [deployment](docs/CS6120_DEPLOYMENT.md), [team guide](docs/CS6120_TEAM_GUIDE.md), and [presentation/demo](docs/CS6120_PRESENTATION.md).
+
+The current Mac has separate local/start-external/stop-external Desktop launchers. On a new machine, follow the explicit dependency, corpus import, model and private account setup in the deployment guide; raw datasets, weights, credentials and local volumes are intentionally excluded from Git. The final course source remains on a local feature branch awaiting an authorized **private** destination. The existing public repository is unchanged.
+
 ## Interface
 
 The following images show the actual frontend running locally with **explicitly synthetic, authored demonstration reports in an isolated database**. They illustrate source-excerpt presentation, not real publisher coverage, a production deployment or benchmark outcomes. No publisher article text or private operational data is included in these screenshots.

@@ -1,0 +1,17 @@
+# Security and operating limits
+
+- All new corpus and pair text is fictional and authored. No private publisher dataset, user API key, existing `.env`, model weight or database export is a release input.
+- Private runtime evidence, credentials and models stay under ignored `.runs` or existing caches. The candidate scan reports paths only, never values. Two pattern matches in existing MCP documentation were Markdown-anchor false positives, not new credentials. A regex scan cannot prove all possible secrets absent; publication still needs its own reviewed authorization.
+- The Ollama adapter allows only explicit local origins, disables environment proxies and redirects, rejects cloud-tag configuration/remote-model metadata and validates model digests. It does not accept URLs or arbitrary tools from user articles. CPU serving sets `OLLAMA_NO_CLOUD=1`; paid API variables are blank in the lab stack.
+- Only loopback API port 18005 is exposed. Model/Postgres/Qdrant CPU services are internal. This is a local demonstration, not authenticated multi-tenant hosting. Do not expose it publicly without access control, network isolation, monitoring, rights review and a production threat model.
+- Retrieved and pasted text is untrusted JSON data under system instructions. The model has no shell, write or network tools. Frontend rendering uses `textContent`; citation links permit only HTTP(S) and use `noopener noreferrer`. Prompt instructions alone are not a universal defense against semantic manipulation.
+- Schema validation and evidence ID/quote membership fail closed. They do not prove entailment or factual accuracy. No independent semantic verifier is claimed for the lab.
+- Request/body/context/output/retry limits are explicit. One API worker and a process lock bound concurrent analyses; multiple independent CLI processes are not globally locked across output directories. Run one evaluator at a time. Ollama itself is limited to one generation worker.
+- Model/container memory failures occurred during verification and remain recorded. The pinned CPU overlay disables large prompt caches, but 4 GiB is still a constrained model budget. Monitor OOM counters and stop/review failures rather than repeatedly allocating larger resources.
+- The lab creates separate collections and named volumes, with no destructive initialization and no new SQL migration. An interrupted corpus import is not automatically repaired. Changing a model/corpus identity requires a separate collection.
+- Fixture accuracy cannot generalize to real publisher reports. Split checks are lexical/event-ID checks, not exhaustive semantic leakage detection. Exact context tokens are unknown; byte upper bounds and runtime prompt counts are reported separately.
+- No new paid API call, GCP deployment, branch merge or GitHub push was performed.
+
+## Final memory observation
+
+The saved 18-prediction evaluation completed with zero OOM counters, but a later audit after the successful browser run found one OOM-kill event. The daemon remained available and a short real generation recovered in 3.51 seconds. The exact cause is unresolved; shared Docker VM pressure is possible. Do not infer sustained stability from catalog health or the successful evaluation. Establish memory headroom and verify a sustained workload before unattended use. The recovery probe unloaded its model afterward. See [the final report](FINAL_IMPLEMENTATION_REPORT.md) for evidence and scope.

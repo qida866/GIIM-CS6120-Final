@@ -1,0 +1,10 @@
+{
+  "low": 0.7889253731616936,
+  "high": 0.8256873820645436,
+  "encoder_fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+  "dataset_hash": "b374f742b9c4e4b5896eb91f2575b39d43a2047b02c3153cec3e364368dca92c",
+  "fit_split": "train",
+  "training_count": 9,
+  "training_correct": 7,
+  "rule": "unrelated below low; follow-up below high; otherwise same"
+}

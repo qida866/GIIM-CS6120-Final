@@ -1,0 +1,15 @@
+# Copy to a private file and replace placeholders after configuring Cloudflare Access.
+# No public tunnel is activated by this file.
+tunnel: REPLACE_WITH_TUNNEL_UUID
+credentials-file: /ABSOLUTE/PRIVATE/PATH/TUNNEL_UUID.json
+ingress:
+  - hostname: REPLACE_WITH_YOUR_HOSTNAME
+    service: http://127.0.0.1:18005
+    originRequest:
+      connectTimeout: 10s
+      access:
+        required: true
+        teamName: REPLACE_WITH_ACCESS_TEAM_NAME
+        audTag:
+          - REPLACE_WITH_APPLICATION_AUDIENCE_TAG
+  - service: http_status:404

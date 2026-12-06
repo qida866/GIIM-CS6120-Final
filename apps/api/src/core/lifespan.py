@@ -1,6 +1,7 @@
 """生命周期模块，负责应用启动与关闭资源管理。"""
 
 from collections.abc import AsyncIterator
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -19,6 +20,7 @@ logger = get_logger(__name__)
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """管理 FastAPI 应用生命周期。"""
     from src.db.session import async_engine
+
     db_engine = async_engine
     qdrant_client = QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key or None)
     embedding_client = EmbeddingClient()
@@ -36,6 +38,17 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     try:
         yield
     finally:
+        tasks = [
+            j["task"]
+            for j in getattr(app.state, "cs6120_jobs", {}).values()
+            if not j["task"].done()
+        ]
+        for task in tasks:
+            task.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
+        if hasattr(app.state, "event_lab"):
+            await app.state.event_lab.provider.close()
         await vector_store.close()
         await db_engine.dispose()
         qdrant_client.close()

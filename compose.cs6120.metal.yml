@@ -1,0 +1,13 @@
+# Optional macOS Metal serving. Start scripts/cs6120_native.sh on the host first.
+# Apply after CPU/course overlays. Keep private data mounts and credentials unchanged.
+services:
+  api:
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11436
+      OLLAMA_MODEL: qwen3:4b
+      OLLAMA_ALLOWED_MODELS: qwen3:4b
+      OLLAMA_NUM_GPU: "-1"
+      OLLAMA_CONTEXT_LENGTH: "16384"
+      OLLAMA_BATCH_SIZE: "64"
+      OLLAMA_KEEP_ALIVE_SECONDS: "300"
+      EVENT_LAB_RELEASE_EMBEDDINGS: "0"

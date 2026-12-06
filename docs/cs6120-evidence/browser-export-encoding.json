@@ -1,0 +1,16 @@
+{
+  "model": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+  "dimension": 1024,
+  "semantic_similarity": 0.7228440395816389,
+  "input_tokens": [
+    159,
+    401
+  ],
+  "chunks": [
+    1,
+    2
+  ],
+  "latency_ms": 2329.617208975833
+}

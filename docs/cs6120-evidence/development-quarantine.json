@@ -1,0 +1,8 @@
+{
+  "quarantined_pairs": 8,
+  "resulting_candidate_splits": {
+    "test": 371,
+    "validation": 129
+  },
+  "warning": "Split plan only; all labels remain unreviewed; final approved counts will differ."
+}

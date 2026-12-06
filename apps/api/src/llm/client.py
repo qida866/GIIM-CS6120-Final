@@ -25,6 +25,15 @@ class LLMClient:
     """封装 DeepSeek(OpenAI 兼容) 聊天接口。"""
 
     def __init__(self) -> None:
+        self._local = None
+        provider = os.getenv("LLM_PROVIDER", "deepseek").strip()
+        if provider == "ollama":
+            from src.llm.ollama import OllamaClient
+            self._local = OllamaClient()
+            self.metrics = self._local.metrics
+            return
+        if provider != "deepseek":
+            raise ValueError("Unsupported LLM_PROVIDER; explicitly select deepseek or ollama")
         api_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
         resolved_base_url = os.getenv("LLM_BASE_URL", "").strip()
         resolved_model = os.getenv("LLM_MODEL", "").strip()
@@ -42,6 +51,8 @@ class LLMClient:
 
     async def chat(self, request: LLMRequest) -> LLMResponse:
         """调用聊天接口并返回标准化响应。"""
+        if self._local is not None:
+            return await self._local.chat(request)
         self.metrics["logical_requests"]+=1
         model = request.model or self._default_model
         started_at = time.perf_counter()
@@ -141,4 +152,7 @@ class LLMClient:
         return LLMErrorType.UNKNOWN
 
     async def close(self) -> None:
+        if self._local is not None:
+            await self._local.close()
+            return
         await self._client.close()

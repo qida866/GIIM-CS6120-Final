@@ -26,6 +26,7 @@ class LLMRequest(BaseModel):
     temperature: float = Field(default=0.7, ge=0.0, le=2.0)
     max_tokens: int = Field(default=1000, gt=0, le=8192)
     model: str | None = None
+    response_schema: dict | None = None
 
 
 class LLMUsage(BaseModel):
@@ -33,9 +34,9 @@ class LLMUsage(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    prompt_tokens: int
-    completion_tokens: int
-    total_tokens: int
+    prompt_tokens: int | None
+    completion_tokens: int | None
+    total_tokens: int | None
 
 
 class LLMResponse(BaseModel):
@@ -47,6 +48,9 @@ class LLMResponse(BaseModel):
     usage: LLMUsage
     model: str
     finish_reason: str
+    provider: str = "deepseek"
+    model_digest: str | None = None
+    latency_ms: float | None = None
 
 
 class LLMErrorType(str, Enum):

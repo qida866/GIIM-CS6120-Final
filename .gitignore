@@ -119,3 +119,18 @@ docs/motivation.md
 
 # Private ADK sessions
 .adk/
+
+# Reviewed authored Event Lab fixtures, never private evaluation output
+!evaluation/event_lab/
+!evaluation/event_lab/*.jsonl
+!evaluation/event_lab/*.md
+reports/event_lab/
+
+# Course runtime reports, annotations and tunnel credentials remain private.
+reports/cs6120/
+reports/corpus_statistics.json
+reports/corpus_validation.json
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm

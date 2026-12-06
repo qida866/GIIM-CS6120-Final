@@ -1,0 +1,69 @@
+{
+  "completed_at": "2026-12-05T08:16:35Z",
+  "verification": "Actual browser Compare Both via local FastAPI, BGE-M3, Qdrant and Ollama",
+  "purpose": "Functional smoke only; automatic candidate label is not ground truth",
+  "pair": "English/Chinese 2008 Taipei Game Show Popular Game Voting",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "configuration": {
+    "temperature": 0,
+    "seed": 42,
+    "context_length": 8192,
+    "max_output_tokens": 1024,
+    "top_k": 3,
+    "retrieval_context_bound": 2048,
+    "include_undated": true,
+    "as_of": "2023-12-31T23:59:59Z"
+  },
+  "encoding": {
+    "dimension": 1024,
+    "similarity_displayed": 0.7228,
+    "input_tokens": [
+      159,
+      401
+    ],
+    "chunks": [
+      1,
+      2
+    ],
+    "latency_ms_rounded": 2396
+  },
+  "without_rag": {
+    "status": "SUCCESS",
+    "prediction": "SAME_EVENT",
+    "inference_ms_rounded": 82468,
+    "total_ms_rounded": 85091,
+    "prompt_tokens_from_ollama_log": 977,
+    "completion_tokens_from_ollama_log": 215,
+    "total_tokens": 1192,
+    "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID"
+  },
+  "with_rag": {
+    "status": "SUCCESS",
+    "prediction": "SAME_EVENT",
+    "inference_ms_rounded": 129695,
+    "total_ms_rounded": 136386,
+    "retrieval_ms_rounded": 4192,
+    "prompt_tokens_from_ollama_log": 1497,
+    "completion_tokens_from_ollama_log": 271,
+    "total_tokens": 1768,
+    "retrieved_items": 1,
+    "context_bound": 1987,
+    "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+    "uncertainty": "Retrieved report focuses on Taiwan's product awards, not the game show voting. Conflicting event scope: game show vs. product awards."
+  },
+  "semantic_claim_verification": "NOT_PERFORMED",
+  "limitations": [
+    "One pair only; no human-reviewed accuracy measurement",
+    "Retrieved context describes a different awards event; Top-K3 reduced to one item by context budget",
+    "Output translates 鈊象電子 as Joon Enterprise; not independently validated and should not be treated as a verified entity name",
+    "Output conjectures date alignment despite unknown Chinese publication date; uncertainty remains",
+    "Word-count instructions are advisory and were not strictly followed",
+    "Browser Blob export failed; server attachment repair is verified separately"
+  ],
+  "evidence_sources": {
+    "browser_dom_sha256": "7f940ec08c254ec41ed8bed0aafffcb2e4bf299b030df2dc2cca1727e17b0f63",
+    "ollama_log_sha256": "486ff5e00c78f00a5c83bbdc0c69410a22b413c7e69f1378c4fab17915ce895f"
+  },
+  "cost": "No paid API calls; local compute only"
+}

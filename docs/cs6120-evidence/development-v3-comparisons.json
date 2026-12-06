@@ -1,0 +1,842 @@
+[
+  {
+    "example": "Wikinews SAME_EVENT candidate 1 (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:38:35.206393+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/Microsoft_Taiwan,_IGS,_GameFlier,_and_Softstar_win_the_Popular_Game_Voting_of_2008_Taipei_Game_Show",
+      "https://zh.wikinews.org/wiki/2008%E5%8F%B0%E5%8C%97%E5%9C%8B%E9%9A%9B%E9%9B%BB%E7%8E%A9%E5%B1%95%E9%A2%A8%E9%9B%B2%E9%81%8A%E6%88%B2%E7%A5%A8%E9%81%B8_%E9%88%8A%E8%B1%A1%E9%9B%BB%E5%AD%90%E6%88%90%E6%9C%80%E5%A4%A7%E8%B4%8F%E5%AE%B6_%E5%8F%B0%E7%81%A3%E5%BE%AE%E8%BB%9F%E6%94%A4%E4%BD%8D%E6%9C%80%E9%A2%A8%E5%85%89"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "70ecbdd6-17f3-41fa-8166-0b3324951a09",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.7228440395816389,
+            "input_tokens": [
+              159,
+              401
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 2109.9140850128606
+          },
+          "explanation": "Article A reports Microsoft Taiwan, IGS, GameFlier, and Softstar winning the 2008 Taipei Game Show's Popular Game Voting competition, described as the first-ever vote with categories for game quality and presentation. Article B describes the 2008 Taipei International Game Show (in Chinese) where companies like Microsoft Taiwan, New力, Joon, and others competed in a voting event called 'Wind and Cloud Game and Vendor Voting', with detailed results showing Joon Electronics winning four awards including the game category, while Microsoft Taiwan won two booth awards. Both articles describe the same event: the 2008 Taipei Game Show's voting competition, with the same winners and categories. The event occurred on January 29, 2008 (Article A) and the Chinese article mentions the event ending on the 26th of the month (likely January 26, 2008) but the voting was conducted over multiple days with results announced on the 27th (January 27, 2008). The Chinese article states the event is the 2008 Taipei International Game Show, which matches the English article's '2008 Taipei Game Show'. The Chinese article mentions the voting was conducted on the day before the final day (27th) with results on",
+          "uncertainty": "Article A published on 2008-01-29; Chinese article mentions voting ended on Jan 27 (26th day of event) but no specific date for results announcement. Both describe the same event with same winners and categories, but Chinese article provides more detail on the voting process and winners. The Chinese article uses '2008年台北國際電玩展' which translates to '2008 Taipei International Game Show', matching the English article's '2008 Taipei Game Show'. The Chinese article states the event is the 2008 Taipei International Game Show, which is the same as the English article's event. The Chinese article says:",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1094,
+            "completion_tokens": 458,
+            "total_tokens": 1552
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 2109.9140850128606,
+            "retrieval_ms": 0.0,
+            "inference_ms": 7390.282545005903,
+            "total_ms": 9510.107588022947
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "1c9ee010-d3dc-4cbc-ac1b-de247aa87762",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.7228440395816389,
+            "input_tokens": [
+              159,
+              401
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 2109.9140850128606
+          },
+          "explanation": "Article A reports Microsoft Taiwan, IGS, GameFlier, and Softstar winning the Popular Game Voting at the 2008 Taipei Game Show on Jan 29, 2008. Article B describes the 2008 Taipei International Game Show (in Chinese) where companies like Microsoft Taiwan won booth awards and Joon Electronics won four game awards, with voting conducted on Jan 26-27 (based on 'yesterday' reference). Both articles describe the same event: the 2008 Taipei Game Show voting competition. Article A mentions it's the first-ever vote with categories for game quality and presentation. Article B specifies the voting was conducted on Jan 26-27 (with Jan 27 being the last day), and notes Joon Electronics won four awards including game category. The event dates differ slightly (Jan 29 vs Jan 26-27) but refer to the same show. Both articles report the same voting competition as the main action, with different winners and details. The retrieved report about Taiwan's product awards is unrelated to this event.",
+          "uncertainty": "Article B's date reference implies voting ended Jan 27, but Article A states Jan 29 publication. Both describe the same show's voting event with similar winners (Microsoft Taiwan, Joon Electronics).",
+          "evidence_ids": [
+            "1bcb5210-588c-58ef-8567-733cdbcfa151"
+          ],
+          "citations": [
+            {
+              "evidence_id": "1bcb5210-588c-58ef-8567-733cdbcfa151",
+              "quote": "2008台灣精品金銀質獎 華碩電腦成最大贏家"
+            }
+          ],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "1bcb5210-588c-58ef-8567-733cdbcfa151",
+              "article_id": "wikinews:2690aa46a939ead1d5122f7c83cbb2a9",
+              "title": "2008台灣精品金銀質獎 華碩電腦成最大贏家",
+              "language": "zh",
+              "published_at": null,
+              "source": "Wikinews zh",
+              "source_url": "https://zh.wikinews.org/wiki/2008%E5%8F%B0%E7%81%A3%E7%B2%BE%E5%93%81%E9%87%91%E9%8A%80%E8%B3%AA%E7%8D%8E_%E8%8F%AF%E7%A2%A9%E9%9B%BB%E8%85%A6%E6%88%90%E6%9C%80%E5%A4%A7%E8%B4%8F%E5%AE%B6",
+              "retrieval_score": 0.7319125,
+              "content_excerpt": "2008台灣精品金銀質獎 華碩電腦成最大贏家 以推廣台灣優質產品為目標的「第十六屆台灣精品獎」,今(22)日於台北國際會議中心正式公布最終的金、銀質優勝產品,產官學界高層,無不重視此項盛會,因為今年的評選,各廠商來勢洶洶,除了曾在國外的評選(iF、Red Dot、G-mark等)揚名立萬,加上國際電腦展即將於六月初開幕,進而更具指標性。 今年的精品獎,共有601件產品參與評選,較往年成長23%,而在國際電腦展前夕,受到關注的資訊相關商品,則佔了65%。評選部份,除了由國內外專家,依照「研發」、「設計」、「品質」、「行銷」等四項,發掘最後的金、銀獎商品,今年,更在評選前,舉辦民眾手機暨網路票選與專題演講等活動,藉以將台灣形象推廣至民間與國際市場。 最終,資訊與電子產業的6金獎14銀獎中,以華碩的2金6銀,外加Eee PC 4G獲得民眾的青睞,成為「最佳人氣商品」,進而拿下台灣精品風雲獎,是最為亮眼的;友訊科技不但以DGS-1008D拿下銀獎,更因此與微星科技,以歷年累積50獎項的成績,一同拿下「台灣精品成就獎」的榮譽。 體育用品產業的競爭,美利達則以Ninety Six極輕量化全避震車,略勝一籌,拿下金獎,巨大的Trance X與Twist Comfort,喬山的S7200HRT橢圓機,以及久裕的整合式全碳",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 1987,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1614,
+            "completion_tokens": 374,
+            "total_tokens": 1988
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 2109.9140850128606,
+            "retrieval_ms": 5105.488919012714,
+            "inference_ms": 5139.066168980207,
+            "total_ms": 12369.567465037107
+          },
+          "error": null
+        },
+        "prediction_changed": false,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  },
+  {
+    "example": "Wikinews SAME_EVENT candidate 2 (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:38:52.879319+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/Two_bomb_blasts_kill_at_least_17_in_Istanbul,_Turkey",
+      "https://zh.wikinews.org/wiki/%E5%9C%9F%E8%80%B3%E5%85%B6%E4%BC%8A%E6%96%AF%E5%9D%A6%E5%B8%83%E7%88%BE%E7%99%BC%E7%94%9F%E5%85%A9%E6%AC%A1%E7%82%B8%E5%BD%88%E7%88%86%E7%82%B8%E5%A4%9A%E4%BA%BA%E5%96%AA%E7%94%9F"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "df96ba62-eb29-4194-8edf-910b4969f3c1",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.7628203029203762,
+            "input_tokens": [
+              142,
+              305
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 492.6279589999467
+          },
+          "explanation": "Article A reports a terrorist bombing in Istanbul on Sunday evening (2008-07-28) killing at least 17, with 5 children among the dead. It references the 2003 Istanbul Bombings as the previous worst attack. Article B describes the same event in Chinese, stating initial death toll of 14 rising to 16, with details about two explosions 10 minutes apart, 1000 people present, and attribution to Kurdish rebel group (though no group claimed responsibility). Both articles describe the same incident with consistent timing (Sunday evening, 2008-07-28) and location (Güngören district, Istanbul). Article B's published_at is null but context indicates it's a follow-up report from the same event day.",
+          "uncertainty": "Article B's published_at is null; no date specified in Chinese text. Both articles describe the same event with consistent details (17+ deaths, two explosions, 2003 reference).",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 960,
+            "completion_tokens": 246,
+            "total_tokens": 1206
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 492.6279589999467,
+            "retrieval_ms": 0.0,
+            "inference_ms": 3528.8253349717706,
+            "total_ms": 4030.777461011894
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "ffda7b5f-21df-4aed-8b0b-a053f406e681",
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.7628203029203762,
+            "input_tokens": [
+              142,
+              305
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 492.6279589999467
+          },
+          "explanation": "Article A reports a terrorist bombing in Istanbul on July 28, 2008, killing 17+ people with 150+ wounded, described as the worst since 2003. Article B describes the same event in Chinese, reporting initial death toll of 14 rising to 16, with details on two explosions 10 mins apart, attributed to PKK by local officials. Both articles describe the same event chain with consistent casualty figures and attribution to Kurdish militant group. Retrieved report confirms 18 deaths, 154 injured, and PKK connection.",
+          "uncertainty": "Article B's published_at is null; retrieved report has no date. Both articles mention 17-18 deaths but differ slightly on exact numbers (17 vs 16).",
+          "evidence_ids": [
+            "04df4050-ec6c-5bf1-b183-3ab3a5d557c5"
+          ],
+          "citations": [
+            {
+              "evidence_id": "04df4050-ec6c-5bf1-b183-3ab3a5d557c5",
+              "quote": "Lo scoppio di due bombe provoca decine di morti a Istanbul Lo scoppio di due ordigni, a una ventina di minuti l'uno dall'altro, ha causato almeno 18 morti e 154 feriti nella città turca di Istanbul."
+            }
+          ],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "04df4050-ec6c-5bf1-b183-3ab3a5d557c5",
+              "article_id": "wikinews:a61fe6d211a403c0f7ad3977b27ac868",
+              "title": "Lo scoppio di due bombe provoca decine di morti a Istanbul",
+              "language": "it",
+              "published_at": null,
+              "source": "Wikinews it",
+              "source_url": "https://it.wikinews.org/wiki/Lo_scoppio_di_due_bombe_provoca_decine_di_morti_a_Istanbul",
+              "retrieval_score": 0.7937145,
+              "content_excerpt": "Lo scoppio di due bombe provoca decine di morti a Istanbul Lo scoppio di due ordigni, a una ventina di minuti l'uno dall'altro, ha causato almeno 18 morti e 154 feriti nella città turca di Istanbul. Le esplosioni, in un primo momento attribuite a una fuga di gas, non sono state ancora rivendicate ma si presume che possano essere ricondotte al movimento curdo del PKK. Le bombe erano state posizionate all'interno di una cabina telefonica e di un cassonetto della spazzatura e sono state fatte scoppiare a distanza di tempo in modo da provocare vittime anche fra i soccorritori. La zona è stata presto evacuata per la paura della presenza di una terza bomba,",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 1145,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1236,
+            "completion_tokens": 308,
+            "total_tokens": 1544
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 492.6279589999467,
+            "retrieval_ms": 7604.28533697268,
+            "inference_ms": 4018.020627030637,
+            "total_ms": 12128.708673000801
+          },
+          "error": null
+        },
+        "prediction_changed": false,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  },
+  {
+    "example": "Wikinews FOLLOW_UP_EVENT candidate: Discovery launch and landing (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:39:15.346353+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/Space_Shuttle_Discovery_launches_on_final_mission",
+      "https://fr.wikinews.org/wiki/Espace_:_dernier_atterrissage_de_la_navette_Discovery"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "210869ad-a13c-43e9-aadf-14dc3343fb40",
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.6873673999269438,
+            "input_tokens": [
+              157,
+              176
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 412.8674999810755
+          },
+          "explanation": "Article A reports Space Shuttle Discovery's launch on final mission STS-133 from Kennedy Space Center at 4:53 p.m. EDT on Feb 25, 2. Article B reports Discovery's landing (not launch) in French, stating it landed at 16:58:14 UTC (11:57 local) at Kennedy Space Center after 65 minutes in space, with parachute deployment. Key difference: A describes launch, B describes landing. Both mention Discovery, Kennedy Space Center, and STS-133 mission. No direct link between launch and landing events as same occurrence (different times, actions).",
+          "uncertainty": "Article B's published_at is null; no date given for landing event. Both articles describe the same mission (STS-133) but different actions: launch vs. landing. No explicit causal link between launch and landing events as same occurrence.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 810,
+            "completion_tokens": 226,
+            "total_tokens": 1036
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 412.8674999810755,
+            "retrieval_ms": 0.0,
+            "inference_ms": 3176.9875840400346,
+            "total_ms": 3599.368000985123
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "10489c14-0f89-4541-a0f7-670b6449aff5",
+          "status": "SUCCESS",
+          "prediction": "FOLLOW_UP_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.6873673999269438,
+            "input_tokens": [
+              157,
+              176
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 412.8674999810755
+          },
+          "explanation": "Article A reports Space Shuttle Discovery's launch on final mission STS-133 at 4:53 p.m. EDT (2011-02-25). Article B reports Discovery's landing in Cap Canaveral at 16:58 UTC (11:57 local) after 13-day space mission. Both describe the same shuttle mission but different phases: launch vs. landing. Retrieved reports confirm STS-133 launched Feb 24, 2011 (after delays) and landed March 10, 2011. Article A's date (2011-02-25) conflicts with launch date from retrieved reports (Feb 24). Article B has no published date. The events are distinct actions (launch vs. landing) of the same mission chain but not the same occurrence.",
+          "uncertainty": "Article A published Feb 25, 2011 but STS-133 launched Feb 24 (retrieved reports). Article B has no published date. Both events are part of the same mission (STS-133) but different actions (launch vs. landing).",
+          "evidence_ids": [
+            "182855d6-3682-5ebf-acbf-103c6a8733f8",
+            "ae0a551d-918e-576f-bb08-675fbcb0b0d9"
+          ],
+          "citations": [
+            {
+              "evidence_id": "182855d6-3682-5ebf-acbf-103c6a8733f8",
+              "quote": "Space Shuttle Discovery lands for final time The Space Shuttle Discovery successfully landed Wednesday at the Kennedy Space Center in Florida at 11:57 AM EST (16:57 UTC) for what is scheduled to be the final time in its operational career."
+            },
+            {
+              "evidence_id": "ae0a551d-918e-576f-bb08-675fbcb0b0d9",
+              "quote": "La navette Discovery s'est posée à Cap Canaveral à 1314 UTC. Elle revient d'une mission de 13 jours sur la Station spatiale internationale ISS."
+            }
+          ],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "182855d6-3682-5ebf-acbf-103c6a8733f8",
+              "article_id": "wikinews:e6c20fd6cad2e42b5ef0c24e47c3de36",
+              "title": "Space Shuttle Discovery lands for final time",
+              "language": "en",
+              "published_at": "2011-03-10T00:00:00Z",
+              "source": "Wikinews en",
+              "source_url": "https://en.wikinews.org/wiki/Space_Shuttle_Discovery_lands_for_final_time",
+              "retrieval_score": 0.8721583,
+              "content_excerpt": "Space Shuttle Discovery lands for final time The Space Shuttle Discovery successfully landed Wednesday at the Kennedy Space Center in Florida at 11:57 AM EST (16:57 UTC) for what is scheduled to be the final time in its operational career. Upon landing, the shuttle and its six-person crew wrapped up the STS-133 mission, the Discovery's 39th and final flight into space. STS-133 launched on February 24, after several launch delays since last November due to numerous technical issues. During the twelve-day mission, the crew transported supplies and parts to the International Space Station (ISS) including Robonaut2, the first dexterous human",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            },
+            {
+              "evidence_id": "ae0a551d-918e-576f-bb08-675fbcb0b0d9",
+              "article_id": "wikinews:4618fe9eeb4e11dc7fd47db3fccc58e4",
+              "title": "La navette Discovery se pose à Cap Canaveral",
+              "language": "fr",
+              "published_at": null,
+              "source": "Wikinews fr",
+              "source_url": "https://fr.wikinews.org/wiki/La_navette_Discovery_se_pose_%C3%A0_Cap_Canaveral",
+              "retrieval_score": 0.81687206,
+              "content_excerpt": "La navette Discovery se pose à Cap Canaveral La navette Discovery s'est posée à Cap Canaveral à 1314 UTC. Elle revient d'une mission de 13 jours sur la Station spatiale internationale ISS. La mission était nécessaire pour livrer du matériel à la station et redescendre sur Terre les déchets d'ISS.",
+              "rank": 2,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 1888,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1212,
+            "completion_tokens": 474,
+            "total_tokens": 1686
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 412.8674999810755,
+            "retrieval_ms": 10823.373797000386,
+            "inference_ms": 6115.836835990194,
+            "total_ms": 17362.136090931017
+          },
+          "error": null
+        },
+        "prediction_changed": true,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  },
+  {
+    "example": "Wikinews FOLLOW_UP_EVENT candidate 2 (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:39:29.854241+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/Sony_Computer_Entertainment_announce_talent_project_to_help_digital_content_industry_in_Taiwan",
+      "https://zh.wikinews.org/wiki/Sony_Fair_2008_%E5%8F%B0%E5%8C%97%E4%BA%AE%E7%9B%B8_%E4%B8%BB%E6%89%93%E9%AB%98%E7%95%AB%E8%B3%AA%E5%BD%B1%E9%9F%B3%E5%A8%9B%E6%A8%82"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "4b443246-8512-4c29-94ce-3c917b6c8879",
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.5437617591331358,
+            "input_tokens": [
+              145,
+              179
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 402.44841598905623
+          },
+          "explanation": "Article A reports Sony Computer Entertainment's announcement of a Taiwan Digital Content Talent R&D Project (September launch) supported by MOEA, targeting gaming industry opportunities. Article B describes Sony Fair 2008 exhibition in Taipei (held on 3rd day) with HD focus, featuring concerts by New Power Generation artists. Both mention Sony but describe distinct events: one is a talent project launch, the other is a physical exhibition. No shared event chain or direct link between the two actions. Dates differ (Article A: 2008-01-25; Article B: unspecified but described as 'yesterday' relative to publication), locations differ (Taiwan vs. Taipei), and purposes differ (talent R&D vs. exhibition/concerts).",
+          "uncertainty": "Article B's published_at is null; no explicit date given for Sony Fair 2008 event in Article B. Both events are Sony-related but distinct actions with no causal link or shared timeline.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 813,
+            "completion_tokens": 230,
+            "total_tokens": 1043
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 402.44841598905623,
+            "retrieval_ms": 0.0,
+            "inference_ms": 3203.2352929818444,
+            "total_ms": 3614.374126016628
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "47993623-89e5-44c3-90be-2439ec4fc5c5",
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.5437617591331358,
+            "input_tokens": [
+              145,
+              179
+            ],
+            "chunks": [
+              1,
+              1
+            ],
+            "latency_ms": 402.44841598905623
+          },
+          "explanation": "Article A reports Sony Computer Entertainment's announcement of a Taiwan Digital Content Talent R&D Project (September launch) with MOEA support. Article B describes Sony Fair 2008 in Taipei (April 3 start) with HD Entertainment Park theme. Both involve Sony Taiwan operations but are distinct events: one is a talent project (September 2008), the other is a physical exhibition (April 2008). No direct causal link or shared action. Retrieved report confirms Sony Fair 2008 dates and theme, but doesn't connect to Article A's project.",
+          "uncertainty": "Article B's published_at is null; retrieved report shows Sony Fair 2008 started April 3, 2008. Article A's project launches in September 2008. Different timeframes, locations (Taiwan), and purposes (talent R&D vs. exhibition).",
+          "evidence_ids": [
+            "6fea420c-992c-5d32-a97b-7be947905309"
+          ],
+          "citations": [
+            {
+              "evidence_id": "6fea420c-992c-5d32-a97b-7be947905309",
+              "quote": "Sony Fair 2008 starts in Taipei, Taiwan with \"HD Entertainment Park\" The fifth annual Sony Fair, established and organized by Sony Taiwan Limited in Taipei, Taiwan since 2004, started at the North Square of Taipei 101 near the TWTC Hall 3 from April 3 to 13."
+            }
+          ],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "6fea420c-992c-5d32-a97b-7be947905309",
+              "article_id": "wikinews:6f6a6428fb43126e936a1b84719e9253",
+              "title": "Sony Fair 2008 starts in Taipei, Taiwan with \"HD Entertainment Park\"",
+              "language": "en",
+              "published_at": "2008-04-04T00:00:00Z",
+              "source": "Wikinews en",
+              "source_url": "https://en.wikinews.org/wiki/Sony_Fair_2008_starts_in_Taipei,_Taiwan_with_%22HD_Entertainment_Park%22",
+              "retrieval_score": 0.72411823,
+              "content_excerpt": "Sony Fair 2008 starts in Taipei, Taiwan with \"HD Entertainment Park\" The fifth annual Sony Fair, established and organized by Sony Taiwan Limited in Taipei, Taiwan since 2004, started at the North Square of Taipei 101 near the TWTC Hall 3 from April 3 to 13. With more opportunities and chances of Blu-ray and High-definition markets, the organizer named its theme slogan with \"High-definition Entertainment Park\". Not only executives supported this show, and high-definition AV-media showcases, but Sony BMG Taiwan will also invite several vocalists to hold some mini concerts in the Sony Fair 2008 to bring up the visitors during holiday nights.",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 1180,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1064,
+            "completion_tokens": 335,
+            "total_tokens": 1399
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 402.44841598905623,
+            "retrieval_ms": 4857.299294031691,
+            "inference_ms": 4263.423417985905,
+            "total_ms": 9534.803294984158
+          },
+          "error": null
+        },
+        "prediction_changed": false,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  },
+  {
+    "example": "Wikinews UNRELATED_EVENT candidate 1 (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:39:42.350279+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/China_sentences_dissident_to_eleven_years_in_prison",
+      "https://zh.wikinews.org/wiki/%E6%B0%91%E4%B8%BB%E7%B4%80%E5%BF%B5%E9%A4%A8%E6%8B%86%E5%8C%BE%E9%A1%8D_%E8%A8%98%E8%80%85%E9%81%AD%E6%83%A1%E6%84%8F%E6%92%9E%E5%82%B7_%E8%97%8D%E7%B6%A0%E5%90%8C%E8%81%B2%E8%AD%B4%E8%B2%AC%E6%9A%B4%E5%8A%9B%E8%A1%8C%E7%82%BA"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "c5b6b124-7d5f-462c-9ea4-8ea85d8d82e0",
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.4140233118417135,
+            "input_tokens": [
+              146,
+              380
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 778.2609590212815
+          },
+          "explanation": "Article A reports China sentencing Liu Xiaobo to 11 years in prison for subverting state power, with international reactions. Article B describes a violent incident in Taiwan where journalists were injured during a conflict over the removal of a memorial gate. The events are geographically and contextually distinct with no apparent connection between them.",
+          "uncertainty": "Article B has no published date; both events occur in different countries with no causal link established.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1023,
+            "completion_tokens": 115,
+            "total_tokens": 1138
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 778.2609590212815,
+            "retrieval_ms": 0.0,
+            "inference_ms": 2032.868918031454,
+            "total_ms": 2820.8826270420104
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "4c6a29ad-55e0-4ee9-af17-198c18aacba7",
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.4140233118417135,
+            "input_tokens": [
+              146,
+              380
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 778.2609590212815
+          },
+          "explanation": "Article A reports China sentencing Liu Xiaobo to 11 years in prison for inciting subversion of state power, with international reactions. Article B describes a violent incident in Taiwan where journalists were injured during a conflict over the removal of a memorial gate's plaque, with political figures condemning violence. No temporal overlap or causal links exist between the two events. Both events are distinct with no shared context beyond the word 'event' in the titles.",
+          "uncertainty": "Article B has no published date; both events occurred in 2009 but specific dates differ (Article A: Dec 26, 2009; Article B: unknown). No direct connection between the events.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "e5e7d459-be47-5235-933b-c21263675cc1",
+              "article_id": "wikinews:f509ba67b6ca862ef644be2ba51be206",
+              "title": "11 Jahre Gefängnis für chinesischen Bürgerrechtler Liu Xiaobo",
+              "language": "de",
+              "published_at": null,
+              "source": "Wikinews de",
+              "source_url": "https://de.wikinews.org/wiki/11_Jahre_Gef%C3%A4ngnis_f%C3%BCr_chinesischen_B%C3%BCrgerrechtler_Liu_Xiaobo",
+              "retrieval_score": 0.8174735,
+              "content_excerpt": "11 Jahre Gefängnis für chinesischen Bürgerrechtler Liu Xiaobo Peking (China), 26.12.2009 – Der Bürgerrechtler Liu Xiaobo (54) wurde wegen Untergrabung der Staatsgewalt von einem chinesischen Gericht zu einer elfjährigen Haftstrafe verurteilt. Liu Xiaobo ist Verfasser eines Manifests (Charta 08), in dem zu mehr Demokratie und Beachtung der Menschenrechte in China aufgerufen wird. Von Menschenrechtsorganisationen, der US-Regierung sowie Vertretern der Europäischen Union wurde das Verfahren gegen Liu verurteilt.",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            },
+            {
+              "evidence_id": "9913a938-6717-5b12-b16d-50d2cdb18870",
+              "article_id": "wikinews:d5ed1ccabda3ecdf38081c08c96aa230",
+              "title": "Çinli Liu Xiaobo yargılanmaya başlandı",
+              "language": "tr",
+              "published_at": null,
+              "source": "Wikinews tr",
+              "source_url": "https://tr.wikinews.org/wiki/%C3%87inli_Liu_Xiaobo_yarg%C4%B1lanmaya_ba%C5%9Fland%C4%B1",
+              "retrieval_score": 0.7484442,
+              "content_excerpt": "Çinli Liu Xiaobo yargılanmaya başlandı Çin Halk Cumhuriyeti'nde hükümeti ve sosyalist sistemi devirmek amacıyla kışkırtıcı faaliyetlerde bulunduğu gerekçesiyle 2008'de tutuklanan muhalif sağcı lider Liu Xiaobo'nun yargılanmasına başlandı. Pekin'deki savcılık Xiaobo'nun 15 sene süre ile hapisle cezalandırılmasını talep etti. Bazı insan hakları dernekleri, Xiaobo'nun kesinlikle yargılanmamasını istedi. Ayrıca, Charta 08 adlı çağrıyı tasarlıyıp-hazırlayanlar arasında yer alıyor idi.",
+              "rank": 2,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 2026,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1503,
+            "completion_tokens": 169,
+            "total_tokens": 1672
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget",
+            "retrieved_context_not_cited"
+          ],
+          "timing": {
+            "encoding_ms": 778.2609590212815,
+            "retrieval_ms": 5643.771753006149,
+            "inference_ms": 2614.4823350477964,
+            "total_ms": 9050.473254057579
+          },
+          "error": null
+        },
+        "prediction_changed": false,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  },
+  {
+    "example": "Wikinews UNRELATED_EVENT candidate 2 (unreviewed)",
+    "annotation_source": "automatic_candidate",
+    "purpose": "Development-only functional verification; not ground truth or formal accuracy",
+    "at": "2026-12-06T05:40:05.018829+00:00",
+    "source_urls": [
+      "https://en.wikinews.org/wiki/Man_with_grenades_arrested_outside_US_embassy_in_Austria",
+      "https://zh.wikinews.org/wiki/%E7%94%B0%E7%BA%B3%E8%A5%BF%E4%B8%80%E5%85%AD%E5%B2%81%E5%A5%B3%E7%AB%A5%E8%A2%AB%E9%BB%91%E7%86%8A%E6%9D%80%E6%AD%BB"
+    ],
+    "result": {
+      "status": "COMPLETED",
+      "result": {
+        "without_rag": {
+          "request_id": "6be3d4f6-bb67-4370-ab3f-f285f5e113c2",
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITHOUT_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.4506147657394106,
+            "input_tokens": [
+              169,
+              369
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 1109.194207994733
+          },
+          "explanation": "Article A reports a man arrested outside the US embassy in Vienna with a bag containing hand grenades, nails, and 'Islamic literature' who triggered metal detectors. Article B reports a 6-year-old girl killed by a black bear in Tennessee, with her mother and brother injured. The events are unrelated: one is a security incident in Austria (2007), the other is a bear attack in Tennessee (date unknown). No shared context or causal links exist between the two events.",
+          "uncertainty": "Article B has no published date; both events occur in different countries, times, and contexts with no established link.",
+          "evidence_ids": [],
+          "citations": [],
+          "retrieved_evidence": [],
+          "retrieval_status": "NOT_REQUESTED",
+          "context_token_upper_bound": 0,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 977,
+            "completion_tokens": 152,
+            "total_tokens": 1129
+          },
+          "warnings": [],
+          "timing": {
+            "encoding_ms": 1109.194207994733,
+            "retrieval_ms": 0.0,
+            "inference_ms": 2446.5865429956466,
+            "total_ms": 3564.449416997377
+          },
+          "error": null
+        },
+        "with_rag": {
+          "request_id": "b6f49eda-71eb-461c-b34c-6568e4fb258d",
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "inference_mode": "LLM_WITH_RAG",
+          "encoding": {
+            "model": "BAAI/bge-m3",
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "fingerprint": "92a1f961f42d55504ff3efc81b208a4f9541ab53d5777c2a276285a257a685e1",
+            "dimension": 1024,
+            "semantic_similarity": 0.4506147657394106,
+            "input_tokens": [
+              169,
+              369
+            ],
+            "chunks": [
+              1,
+              2
+            ],
+            "latency_ms": 1109.194207994733
+          },
+          "explanation": "Article A reports a Bosnian man arrested outside the US embassy in Vienna, Austria on 2007-10-01, attempting to enter with a bag containing hand grenades, nails, and Islamic literature. He triggered metal detectors, placed the bag at the embassy, and ran. Article B reports a 6-year-old girl in Tennessee killed by a black bear that also attacked her mother and 2-year-old brother. The bear attacked at a campsite near a waterfall in Cherokee National Forest. Both events are distinct: one is a terrorist attempt at a US embassy in Austria (Oct 2007), the other is a bear attack in Tennessee with no date specified but likely recent. No direct link between events.",
+          "uncertainty": "Article B has no published date; both events are in different countries, contexts, and times. No shared participants, locations, or causal links.",
+          "evidence_ids": [
+            "4fe57084-8937-5369-adf3-bbfa4ac97f62"
+          ],
+          "citations": [
+            {
+              "evidence_id": "4fe57084-8937-5369-adf3-bbfa4ac97f62",
+              "quote": "Detienen ataque terrorista; el objetivo era la embajada estadounidense en Viena 1 de octubre de 2007Viena, Austria — Policías austriacos arrestaron hoy a un hombre de origen bosnio después de que intentara entrar en la embajada de Estados Unidos en Viena con una mochila de explosivos."
+            }
+          ],
+          "retrieved_evidence": [
+            {
+              "evidence_id": "4fe57084-8937-5369-adf3-bbfa4ac97f62",
+              "article_id": "wikinews:fa003adc71581d4f11fa52e7b607fd7f",
+              "title": "Detienen ataque terrorista; el objetivo era la embajada estadounidense en Viena",
+              "language": "es",
+              "published_at": null,
+              "source": "Wikinews es",
+              "source_url": "https://es.wikinews.org/wiki/Detienen_ataque_terrorista;_el_objetivo_era_la_embajada_estadounidense_en_Viena",
+              "retrieval_score": 0.8123003,
+              "content_excerpt": "Detienen ataque terrorista; el objetivo era la embajada estadounidense en Viena 1 de octubre de 2007Viena, Austria — Policías austriacos arrestaron hoy a un hombre de origen bosnio después de que intentara entrar en la embajada de Estados Unidos en Viena con una mochila de explosivos. Con una mochila llena de explosivos, clavos y panfletos islamitas, el hombre fue detenido cuando dejó caer el bolso y trató de huir. Nadie resultó herido, pero la policía clausuró los accesos a la urbanización como medida de precaución. Agentes de policía patrullaron el área acompañados de perros rastreadores que olfatearon los explosivos. Los explosivos parecían ser granadas de mano; sin em",
+              "rank": 1,
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"
+            }
+          ],
+          "retrieval_status": "SUCCESS",
+          "context_token_upper_bound": 1221,
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_claim_verification": "NOT_PERFORMED",
+          "usage": {
+            "prompt_tokens": 1258,
+            "completion_tokens": 338,
+            "total_tokens": 1596
+          },
+          "warnings": [
+            "citation_identifiers_are_not_semantic_truth_verification",
+            "undated_evidence_temporal_eligibility_unverified",
+            "context_items_omitted_for_budget"
+          ],
+          "timing": {
+            "encoding_ms": 1109.194207994733,
+            "retrieval_ms": 13064.356754999608,
+            "inference_ms": 4404.275044042151,
+            "total_ms": 18592.155964986887
+          },
+          "error": null
+        },
+        "prediction_changed": false,
+        "note": "Changed does not mean improved; correctness requires an independent label."
+      }
+    }
+  }
+]

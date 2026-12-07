@@ -20,6 +20,14 @@
 
 ## 3. Formal evaluation and observed errors
 
+**Recovery, December 7:** an HTTPS polling timeout stopped the original runner after
+81 pairs. The expired next job was documented and only its unrecorded pair rerun.
+Authenticated persistent loopback execution resumed at 1:12 PM, with no inter-pair
+cooldown and unchanged serving code, prompts, labels, retrieval and model settings.
+The original 81 pairs and configuration remain byte-identical. The refreshed report
+contains **173/368 pairs at 1:42 PM Pacific**; the live dashboard can be newer.
+See [diagnosis, measured throughput and latency limitations](docs/CS6120_EVALUATION_RECOVERY.md).
+
 **PARTIAL:** The real paired run began December 7, 2026 at 12:06 PM Pacific. Its exact dated counts, metrics, per-class scores, matrices, latency and paired cases are in [aggregate results](docs/cs6120-evidence/grading-evaluation-aggregate.json) and the [report](deliverables/CS6120_FINAL_SUBMISSION/FINAL_PROJECT_REPORT.md). The live dashboard may have newer results. No partial snapshot is described as final accuracy, and no claim that RAG improves performance is forced.
 
 The runner uses the same fixed model/settings/test pairs, excludes ground-truth fields from model requests, durably records both modes including failures, and checks immutable code/data/model identities. Known target/near-duplicate retrieval exclusions and temporal checks remain; unknown dates and residual translations mean complete answer-leakage elimination is **not** established. Fixed mode order and shared-host load confound latency.
@@ -37,6 +45,7 @@ The evaluator stops admitting work six minutes before 3:15 PM. Checkpoints are p
 | Failed external LLM integration tests | Two: DeepSeek credentials intentionally unset; no unauthorized paid calls |
 | Focused earlier CS6120 suite | 76 passed |
 | New submission export/privacy tests | 3 passed; also included in full backend count |
+| Recovery runner + original runner + submission regressions | 29 passed after recovery changes; includes 11 new recovery tests |
 | Frontend tests | 6 passed |
 | Syntax, changed-file Ruff, operator shell syntax | Passed |
 | Source/history security | No known active credential matches; two pattern findings verified as documentation checksums |

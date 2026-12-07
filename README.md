@@ -66,6 +66,11 @@ The current Mac has separate local/start-external/stop-external Desktop launcher
 
 ## December 7 grading mode
 
+The formal study resumed after an HTTPS polling interruption using authenticated
+loopback transport and no inter-pair cooldown. The original recorded predictions and
+frozen inference protocol are preserved; operational speed and model latency are
+reported separately. See the [recovery record](docs/CS6120_EVALUATION_RECOVERY.md).
+
 The opt-in anonymous demo was deployed on December 7 with operator approval and verified through public HTTPS. Set `CS6120_PUBLIC_DEMO=1` and `CS6120_ANONYMOUS_DEMO=1` together. Public visitors can use `/cs6120`, `/event-lab`, `/corpus`, `/evaluation` and `/system-status`; optional Sign In preserves authenticated annotation and administration. Public progress is read transactionally from the SQLite annotation ledger, while news remains in PostgreSQL. No reviewer identities or individual votes are included in public totals.
 
 The public inference gate permits one analysis at a time, with no hidden queue and shared request quotas. Anonymous job results are scoped to an opaque HttpOnly session. Do not expose Ollama, PostgreSQL or Qdrant ports. Keep the Mac awake throughout grading and obtain the current temporary HTTPS URL from the private tunnel launcher.

@@ -2,7 +2,7 @@
 
 **CS6120 Final Project | Qida Wang, Dongbi Jin, Junnan Ye**
 
-**PARTIAL - PROVISIONAL REPORT**. Measurement snapshot: 2026-12-07T20:31:25.567833+00:00. Formal paired records: **48/368**.
+**PARTIAL - PROVISIONAL REPORT**. Measurement snapshot: 2026-12-07T21:42:51.323878+00:00. Formal paired records: **173/368**.
 The website can contain newer results; this report describes the dated snapshot only.
 
 ## 1. Abstract
@@ -12,7 +12,7 @@ and unrelated events across languages. Its course extension integrates BGE-M3 de
 Qdrant retrieval and self-hosted Qwen3-4B with a real interactive interface and strict citation
 checks. A verified corpus contains 14,887 indexed articles in 33 languages. Three reviewers
 submitted all 560 assigned reviews; adjudication approved 497 of 500 pairs and rejected three.
-The frozen study contains 368 test and 129 validation pairs. At this snapshot, 48 test pairs
+The frozen study contains 368 test and 129 validation pairs. At this snapshot, 173 test pairs
 have both model outcomes recorded. Results below include failed predictions and do not
 establish that RAG necessarily improves performance.
 
@@ -139,7 +139,16 @@ The frozen approved dataset SHA-256 is
 The evaluator records dataset, corpus, serving code, runner and model identities. Human
 labels, notes and event-chain IDs never reach model requests. No prompt or model tuning is
 performed against held-out answers. Validation examples are separate from the scored set.
-Pairs run serially through the live shared inference gate, with a ten-second cooldown.
+Pairs run serially through the live shared inference gate. The initial phase used public
+HTTPS and a ten-second cooldown. After 81 pairs, an HTTPS polling timeout interrupted the
+runner; the unrecorded next job expired from the API's ten-minute retention. Its original
+attempt was archived, and that unrecorded pair was re-executed without selecting on quality.
+At 1:12 PM Pacific, an authenticated persistent loopback runner resumed with zero cooldown,
+one-second polling and bounded read retries. The original 81 pairs and protocol file were
+preserved byte-for-byte. Serving code, prompts, labels, retrieval and model settings did not
+change. Submission timeouts are never blindly retried. This operational phase change can
+affect cache warmth and contention: pooled latency is descriptive, not a controlled speed
+benchmark, and increased throughput does not establish faster model inference.
 Both outcomes append and fsync together; failed outcomes remain in denominators. Resume
 rejects changed configurations, duplicate results or unresolved in-flight jobs. A deadline
 stops admitting work six minutes before 3:15 PM Pacific to reserve the website for grading.
@@ -148,55 +157,55 @@ with the same protocol and output directory; a new stop time does not alter mode
 
 ## 14. Actual formal results
 
-**PARTIAL - PROVISIONAL REPORT: 48/368 paired test records; 96/736 predictions.**
+**PARTIAL - PROVISIONAL REPORT: 173/368 paired test records; 346/736 predictions.**
 
 | Mode | Recorded N | Successful / failed | Accuracy | Macro-F1 |
 |---|---:|---:|---:|---:|
-| Non-RAG | 48 | 48 / 0 | 89.58% | 0.8005 |
-| RAG | 48 | 47 / 1 | 87.50% | 0.7917 |
+| Non-RAG | 173 | 173 / 0 | 84.39% | 0.7623 |
+| RAG | 173 | 164 / 9 | 76.30% | 0.6782 |
 
-Paired outcomes: both_correct: 40, both_incorrect: 3, rag_correction: 2, rag_regression: 3.
+Paired outcomes: both_correct: 125, both_incorrect: 20, rag_correction: 7, rag_regression: 21.
 
 **Non-RAG: class-specific scores**
 
 | Class | Precision | Recall | F1 | Support |
 |---|---:|---:|---:|---:|
-| SAME_EVENT | 77.78% | 100.00% | 87.50% | 14 |
-| FOLLOW_UP_EVENT | 75.00% | 42.86% | 54.55% | 7 |
-| UNRELATED_EVENT | 100.00% | 96.30% | 98.11% | 27 |
+| SAME_EVENT | 71.79% | 100.00% | 83.58% | 56 |
+| FOLLOW_UP_EVENT | 85.71% | 35.29% | 50.00% | 34 |
+| UNRELATED_EVENT | 96.30% | 93.98% | 95.12% | 83 |
 
 **Confusion matrix: rows are human labels, columns are predictions.**
 
 | Actual / predicted | SAME_EVENT | FOLLOW_UP_EVENT | UNRELATED_EVENT | INVALID |
 |---|---|---|---|---|
-| SAME_EVENT | 14 | 0 | 0 | 0 |
-| FOLLOW_UP_EVENT | 4 | 3 | 0 | 0 |
-| UNRELATED_EVENT | 0 | 1 | 26 | 0 |
+| SAME_EVENT | 56 | 0 | 0 | 0 |
+| FOLLOW_UP_EVENT | 19 | 12 | 3 | 0 |
+| UNRELATED_EVENT | 3 | 2 | 78 | 0 |
 
 
 **RAG: class-specific scores**
 
 | Class | Precision | Recall | F1 | Support |
 |---|---:|---:|---:|---:|
-| SAME_EVENT | 81.25% | 92.86% | 86.67% | 14 |
-| FOLLOW_UP_EVENT | 75.00% | 42.86% | 54.55% | 7 |
-| UNRELATED_EVENT | 96.30% | 96.30% | 96.30% | 27 |
+| SAME_EVENT | 70.00% | 87.50% | 77.78% | 56 |
+| FOLLOW_UP_EVENT | 66.67% | 23.53% | 34.78% | 34 |
+| UNRELATED_EVENT | 91.46% | 90.36% | 90.91% | 83 |
 
 **Confusion matrix: rows are human labels, columns are predictions.**
 
 | Actual / predicted | SAME_EVENT | FOLLOW_UP_EVENT | UNRELATED_EVENT | INVALID |
 |---|---|---|---|---|
-| SAME_EVENT | 13 | 1 | 0 | 0 |
-| FOLLOW_UP_EVENT | 3 | 3 | 1 | 0 |
-| UNRELATED_EVENT | 0 | 0 | 26 | 1 |
+| SAME_EVENT | 49 | 2 | 0 | 5 |
+| FOLLOW_UP_EVENT | 17 | 8 | 7 | 2 |
+| UNRELATED_EVENT | 4 | 2 | 75 | 2 |
 
 
 **Measured latency (seconds)**
 
 | Mode | Mean total | Median total | Mean retrieval | Mean inference |
 |---|---:|---:|---:|---:|
-| Non-RAG | 3.71 | 3.63 | 0.00 | 3.15 |
-| RAG | 16.44 | 15.16 | 11.81 | 4.04 |
+| Non-RAG | 3.70 | 3.59 | 0.00 | 3.22 |
+| RAG | 15.36 | 13.92 | 10.86 | 3.96 |
 
 These statistics describe recorded pairs only; failed predictions count as incorrect,
 while unprocessed pairs are not scored. Partial results are not a random final sample and

@@ -223,7 +223,16 @@ The frozen approved dataset SHA-256 is
 The evaluator records dataset, corpus, serving code, runner and model identities. Human
 labels, notes and event-chain IDs never reach model requests. No prompt or model tuning is
 performed against held-out answers. Validation examples are separate from the scored set.
-Pairs run serially through the live shared inference gate, with a ten-second cooldown.
+Pairs run serially through the live shared inference gate. The initial phase used public
+HTTPS and a ten-second cooldown. After 81 pairs, an HTTPS polling timeout interrupted the
+runner; the unrecorded next job expired from the API's ten-minute retention. Its original
+attempt was archived, and that unrecorded pair was re-executed without selecting on quality.
+At 1:12 PM Pacific, an authenticated persistent loopback runner resumed with zero cooldown,
+one-second polling and bounded read retries. The original 81 pairs and protocol file were
+preserved byte-for-byte. Serving code, prompts, labels, retrieval and model settings did not
+change. Submission timeouts are never blindly retried. This operational phase change can
+affect cache warmth and contention: pooled latency is descriptive, not a controlled speed
+benchmark, and increased throughput does not establish faster model inference.
 Both outcomes append and fsync together; failed outcomes remain in denominators. Resume
 rejects changed configurations, duplicate results or unresolved in-flight jobs. A deadline
 stops admitting work six minutes before 3:15 PM Pacific to reserve the website for grading.

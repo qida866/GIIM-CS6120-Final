@@ -1,0 +1,13 @@
+{
+  "captured_at": "2026-12-07T21:43:22.016333+00:00",
+  "original_pairs_preserved": 81,
+  "original_prefix_byte_identical": true,
+  "frozen_configuration_byte_identical": true,
+  "baseline_inter_pair_mean_seconds": 31.08254072368145,
+  "resumed_recorded_pairs": 94,
+  "resumed_job_mean_wall_seconds": 19.45682957803984,
+  "resumed_elapsed_per_pair_including_pauses_seconds": 19.891121606382978,
+  "bounded_read_errors": 33,
+  "expired_unrecorded_attempts": 1,
+  "latency_comparability": "Different article subsets; transport/cooldown changed, inference protocol unchanged. Descriptive throughput, not controlled model speedup."
+}

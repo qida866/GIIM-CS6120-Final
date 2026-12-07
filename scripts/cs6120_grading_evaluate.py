@@ -82,6 +82,16 @@ def main() -> None:
     stop = datetime.fromisoformat(a.stop_at)
     if stop.tzinfo is None or a.cooldown < 5 or (a.max_pairs is not None and a.max_pairs < 1):
         p.error("Timezone, cooldown >= 5 seconds and positive pair cap are required")
+    parsed = urllib.parse.urlsplit(a.url)
+    if (
+        parsed.scheme != "https"
+        or parsed.username
+        or parsed.password
+        or parsed.query
+        or parsed.fragment
+        or parsed.path not in {"", "/"}
+    ):
+        p.error("Use the exact HTTPS origin without credentials or path")
     plan = {
         "status": "PLAN_ONLY",
         "test_pairs": len(rows),
@@ -94,16 +104,6 @@ def main() -> None:
     if not a.execute_approved_evaluation:
         print(json.dumps(plan, indent=2))
         return
-    parsed = urllib.parse.urlsplit(a.url)
-    if (
-        parsed.scheme != "https"
-        or parsed.username
-        or parsed.password
-        or parsed.query
-        or parsed.fragment
-        or parsed.path not in {"", "/"}
-    ):
-        p.error("Use the exact HTTPS origin without credentials or path")
     if stop.timestamp() - time.time() < 360:
         p.error("Not enough time before the approved stop")
     headers = {"Content-Type": "application/json", "Origin": a.url.rstrip("/")}

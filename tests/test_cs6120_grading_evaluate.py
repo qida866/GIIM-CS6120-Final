@@ -216,3 +216,26 @@ def test_inflight_resume_never_resubmits(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Previous job"):
         main()
     assert (output / "inflight.json").exists() and not (output / ".running").exists()
+
+
+def test_dry_run_rejects_page_url_instead_of_origin(tmp_path, monkeypatch):
+    frozen(tmp_path)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "evaluate",
+            "--frozen",
+            str(tmp_path),
+            "--output",
+            str(tmp_path / "output"),
+            "--url",
+            "https://example.test/cs6120",
+            "--stop-at",
+            "2099-01-01T00:00:00+00:00",
+        ],
+    )
+    with pytest.raises(SystemExit) as failure:
+        main()
+    assert failure.value.code == 2
+    assert not (tmp_path / "output").exists()

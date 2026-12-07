@@ -1,4 +1,7 @@
-# GIIM — Global Intelligence & Impact Monitor
+# GIIM CS6120 Final — Global Intelligence & Impact Monitor
+
+
+**Private CS6120 source delivery:** [qida866/GIIM-CS6120-Final](https://github.com/qida866/GIIM-CS6120-Final). Start with the [clean-machine reproduction guide](docs/CS6120_REPRODUCING.md), [course report](docs/CS6120_FINAL_REPORT.md), and [professor demo guide](docs/CS6120_DEMO_GUIDE.md). This repository includes the complete backend/frontend, local RAG, independent annotation, resumable evaluation, Docker setup, tests and prior Agent/MCP system. Runtime credentials, article databases, raw datasets and model weights are intentionally excluded. Human annotation and the formal held-out study remain pending; historical metrics below are not new research results.
 
 **Multilingual reporting → coherent stories → attributable evidence.**
 
@@ -57,7 +60,7 @@ A free temporary HTTPS preview with individual **application username/password l
 
 Final local regressions: **243 backend + 175 Agent/MCP + 4 frontend tests passed (422 total)**; two existing paid-provider tests were deselected. Earlier failed intermediate runs remain recorded. See [acceptance evidence](docs/CS6120_ACCEPTANCE_CHECKLIST.md), [academic report](docs/CS6120_FINAL_REPORT.md), [data provenance](docs/CS6120_DATASET.md), [architecture](docs/CS6120_ARCHITECTURE.md), [evaluation protocol](docs/CS6120_EVALUATION.md), [deployment](docs/CS6120_DEPLOYMENT.md), [team guide](docs/CS6120_TEAM_GUIDE.md), and [presentation/demo](docs/CS6120_PRESENTATION.md).
 
-The current Mac has separate local/start-external/stop-external Desktop launchers. On a new machine, follow the explicit dependency, corpus import, model and private account setup in the deployment guide; raw datasets, weights, credentials and local volumes are intentionally excluded from Git. The final course source remains on a local feature branch awaiting an authorized **private** destination. The existing public repository is unchanged.
+The current Mac has separate local/start-external/stop-external Desktop launchers. On a new machine, follow the explicit dependency, corpus import, model and private account setup in the deployment guide; raw datasets, weights, credentials and local volumes are intentionally excluded from Git. The final course source is delivered in this **private** repository. The existing public `qida866/giim` repository is unchanged. See the [reproduction and collaborator instructions](docs/CS6120_REPRODUCING.md).
 
 ## Interface
 

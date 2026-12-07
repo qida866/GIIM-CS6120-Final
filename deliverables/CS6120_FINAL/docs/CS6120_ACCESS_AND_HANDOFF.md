@@ -30,7 +30,7 @@ Only the owner opens these locally and manually sends each person their own cred
 
 ## Source delivery
 
-Current branch: `feature/event-intelligence-lab`. The project owner will provide an authorized private repository URL. The historical public remote `https://github.com/qida866/giim` is **not the approved destination for this final course update** and remains unchanged. Local source/checkpoint is ready; source Git delivery and teammate Git permissions remain pending. See the package's source information for the local commit.
+Source delivery repository: **https://github.com/qida866/GIIM-CS6120-Final**, private, default branch `main`. It preserves the reviewed source history from the local `feature/event-intelligence-lab` checkpoint. The historical public `qida866/giim` repository and its main branch are unchanged. See [clean-machine setup and collaborator access](CS6120_REPRODUCING.md). Website accounts and GitHub permissions are separate; no collaborator invitations have been sent.
 
 ## Message draft — send manually
 

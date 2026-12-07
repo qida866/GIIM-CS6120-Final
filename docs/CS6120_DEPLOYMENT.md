@@ -1,6 +1,6 @@
 # CS6120 local deployment and protected professor access
 
-External HTTPS access is **not verified or activated**. With no owned domain, use the prepared [email-protected temporary HTTPS procedure](CS6120_TEMPORARY_HTTPS.md), which also requires the GIIM application login. The named Tunnel + Access procedure below remains an optional stable-domain alternative. No purchase or paid resource is required for the temporary route. Never use an unauthenticated quick tunnel for this application.
+Current status: the application-authenticated temporary HTTPS preview was verified during final delivery; a separate professor-device check remains pending. The earlier email-gated/domain preparation notes are historical. Use the [current reproduction guide](CS6120_REPRODUCING.md) for a clean checkout, [access sheet](CS6120_ACCESS_AND_HANDOFF.md) for the recorded preview, and the launcher’s current URL for an active session. A named Tunnel + Access deployment is an optional custom-domain alternative, not a completed deployment. No domain purchase is required for the temporary application-authenticated route.
 
 The current Mac uses verified native Metal Qwen3-4B through the private API override; see [the measured configuration and rollback](CS6120_LATENCY_BENCHMARK.md). The CPU setup below is retained as a portable fallback and historical baseline, not the current latency configuration.
 

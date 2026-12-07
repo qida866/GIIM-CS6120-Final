@@ -18,7 +18,7 @@ Status: **Ready for team review. Formal human-reviewed study and separate-device
 
 Recorded evidence is under `docs/cs6120-evidence/`, including real responses, GPU/latency measurements, security/network tests and screenshots. `docs/upgrade/evidence/` contains the historical authored six-pair metrics/confusion matrix; it is **not** the unfinished human-reviewed study. Screenshots are recorded evidence, not live inference. The old tunnel hostname in some screenshots was intentionally stopped; use the current access sheet/launcher URL.
 
-No credentials, databases, raw corpus or model weights are included. Source remains in the existing local feature branch awaiting the owner's private repository URL. Follow repository documentation for source files referenced by these guides; the delivery folder is the report/demo package, not a standalone deployed application.
+No credentials, databases, raw corpus or model weights are included. Complete source is delivered in the private [GIIM-CS6120-Final repository](https://github.com/qida866/GIIM-CS6120-Final). See [reproduction](docs/CS6120_REPRODUCING.md) and [publication verification](docs/CS6120_PRIVATE_RELEASE.md). Follow repository documentation for source files referenced by these guides; the delivery folder is the report/demo package, not a standalone deployed application.
 
 [Source branch and checkpoint](SOURCE_INFORMATION.md).
 

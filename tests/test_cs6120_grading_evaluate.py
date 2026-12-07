@@ -239,3 +239,22 @@ def test_dry_run_rejects_page_url_instead_of_origin(tmp_path, monkeypatch):
         main()
     assert failure.value.code == 2
     assert not (tmp_path / "output").exists()
+
+
+def test_public_split_summary_contains_no_labels_or_reviewer_data(tmp_path):
+    from src.cs6120.progress import frozen_split_status
+
+    frozen(tmp_path)
+    p = tmp_path / "manifest.json"
+    m = json.loads(p.read_text())
+    m["created_at"] = "2026-12-07"
+    p.write_text(json.dumps(m))
+    result = frozen_split_status(tmp_path)
+    assert result["test_pairs"] == 1 and result["validation_pairs"] == 0
+    assert set(result) == {
+        "status",
+        "test_pairs",
+        "validation_pairs",
+        "dataset_sha256",
+        "frozen_at",
+    }

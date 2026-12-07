@@ -1,6 +1,6 @@
 # Reproducing the private CS6120 delivery
 
-Repository: https://github.com/qida866/GIIM-CS6120-Final (private). Source baseline: `cc08cc4447e88f5636f78289237a2eefb52c0c63`; packaging changes only clarify documentation. The existing public `qida866/giim` repository is a separate project destination and is not modified by this delivery.
+Repository: https://github.com/qida866/GIIM-CS6120-Final (private). Source baseline: `cc08cc4447e88f5636f78289237a2eefb52c0c63`; this is the initial packaging baseline; the current grading feature adds anonymous access and frozen paired evaluation. The existing public `qida866/giim` repository is a separate project destination and is not modified by this delivery.
 
 ## What is included and excluded
 
@@ -95,7 +95,7 @@ For the recorded native Metal configuration, install/start native Ollama using [
 
 ## Evaluation and tests
 
-Human review/adjudication must finish before a formal evaluation. The [evaluation protocol](CS6120_EVALUATION.md) explains approved-only export, development quarantine, immutable snapshots, matching RAG/non-RAG settings and resumable predictions. Never replace human labels with automatic suggestions. The existing automatic evaluation shell wrapper contains host-specific private configuration defaults; adapt them to the new checkout before using it. Offline evaluation can stop its own API and must be scheduled outside a live demo.
+Human review/adjudication must finish before a formal evaluation. On the hosting Mac it is complete; a fresh reproduction must obtain its own genuine reviews. The live grading run uses the non-disruptive HTTP evaluator in [the current protocol](CS6120_EVALUATION.md). The [evaluation protocol](CS6120_EVALUATION.md) explains approved-only export, development quarantine, immutable snapshots, matching RAG/non-RAG settings and resumable predictions. Never replace human labels with automatic suggestions. The existing automatic evaluation shell wrapper contains host-specific private configuration defaults; adapt them to the new checkout before using it. Offline evaluation can stop its own API and must be scheduled outside a live demo.
 
 For backend tests on this new installation, create a **separate** test database once and migrate it using the private environment inside the container:
 

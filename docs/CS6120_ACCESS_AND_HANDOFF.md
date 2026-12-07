@@ -1,5 +1,7 @@
 # Current access and handoff
 
+> Historical December 5/6 record. For the deployed December 7 update, completed human review, fresh tests and partial formal study, use [the current delivery report](../FINAL_PROJECT_DELIVERY_REPORT.md). Earlier pending states below are preserved as history.
+
 Verified delivery preview (temporary, December 5, 2026 local time):
 
 **https://completion-inventory-experimental-thereafter.trycloudflare.com/cs6120**

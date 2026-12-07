@@ -1,0 +1,282 @@
+{
+  "checked_at": "2026-12-07T20:30:45.842003+00:00",
+  "public_origin": "https://accountability-trout-celebrate-moore.trycloudflare.com",
+  "anonymous_http_pages": {
+    "/cs6120": {
+      "status": 200,
+      "final_url": "https://accountability-trout-celebrate-moore.trycloudflare.com/cs6120"
+    },
+    "/event-lab": {
+      "status": 200,
+      "final_url": "https://accountability-trout-celebrate-moore.trycloudflare.com/event-lab"
+    },
+    "/corpus": {
+      "status": 200,
+      "final_url": "https://accountability-trout-celebrate-moore.trycloudflare.com/corpus"
+    },
+    "/evaluation": {
+      "status": 200,
+      "final_url": "https://accountability-trout-celebrate-moore.trycloudflare.com/evaluation"
+    },
+    "/system-status": {
+      "status": 200,
+      "final_url": "https://accountability-trout-celebrate-moore.trycloudflare.com/system-status"
+    }
+  },
+  "model_probe": {
+    "status": "SUCCESS",
+    "provider": "ollama",
+    "model": "qwen3:4b",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "response": {
+      "status": "ready",
+      "greeting": "Hello / \u4f60\u597d"
+    },
+    "latency_ms": 1861.5487089846283,
+    "usage": {
+      "prompt_tokens": 27,
+      "completion_tokens": 17,
+      "total_tokens": 44
+    },
+    "at": "2026-12-07T20:02:35.210171+00:00",
+    "gpu": {
+      "state": "GPU_RESIDENT",
+      "model": "qwen3:4b",
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "resident_bytes": 5001361489,
+      "gpu_resident_bytes": 5001361489,
+      "gpu_fraction": 1.0,
+      "context_length": 16384,
+      "note": "Observed Ollama runtime residency; backend type requires host runtime evidence."
+    }
+  },
+  "backup_restore": {
+    "postgres_restore": "PASS",
+    "news_rows": 14887,
+    "public_tables": 9,
+    "sqlite_integrity": "ok"
+  },
+  "role_verification": [
+    {
+      "role": "owner",
+      "login": "PASS",
+      "assigned_review_status": 200
+    },
+    {
+      "role": "reviewer",
+      "login": "PASS",
+      "assigned_review_status": 200
+    },
+    {
+      "role": "reviewer",
+      "login": "PASS",
+      "assigned_review_status": 200
+    },
+    {
+      "role": "viewer",
+      "login": "PASS",
+      "assigned_review_status": 403
+    }
+  ],
+  "citation_availability": [
+    {
+      "url": "https://en.wikinews.org/wiki/2007_Taipei_International_Travel_Fair:_Bigger_than_ever_before_it_even_begins",
+      "status": 200
+    },
+    {
+      "url": "https://zh.wikinews.org/wiki/2007%E5%8F%B0%E5%8C%97%E5%9C%8B%E9%9A%9B%E6%97%85%E5%B1%95_%E6%94%BF%E9%99%A2%E9%AB%98%E5%B1%A4%E5%AE%A3%E7%A4%BA%E5%8A%9B%E6%8C%BA%E8%A7%80%E5%85%89%E6%A5%AD",
+      "status": 200
+    },
+    {
+      "url": "https://en.wikinews.org/wiki/NASA%27s_Phoenix_spacecraft_lands_safely_on_Mars",
+      "status": 200
+    },
+    {
+      "url": "https://de.wikinews.org/wiki/Spekulationen_%C3%BCber_Eisfund_durch_Raumsonde_%E2%80%9EPhoenix%E2%80%9C_auf_dem_Mars",
+      "status": 200
+    },
+    {
+      "url": "https://en.wikinews.org/wiki/Sony_Computer_Entertainment_announce_talent_project_to_help_digital_content_industry_in_Taiwan",
+      "status": 200
+    },
+    {
+      "url": "https://zh.wikinews.org/wiki/Sony_Fair_2008_%E5%8F%B0%E5%8C%97%E4%BA%AE%E7%9B%B8_%E4%B8%BB%E6%89%93%E9%AB%98%E7%95%AB%E8%B3%AA%E5%BD%B1%E9%9F%B3%E5%A8%9B%E6%A8%82",
+      "status": 200
+    }
+  ],
+  "validation_demos": [
+    {
+      "example": "SAME_EVENT \u00b7 human-approved validation example",
+      "operation": "encode",
+      "job_status": "COMPLETED",
+      "elapsed_seconds": 4.3686008339282125
+    },
+    {
+      "example": "SAME_EVENT \u00b7 human-approved validation example",
+      "operation": "compare",
+      "job_status": "COMPLETED",
+      "elapsed_seconds": 16.931723749963567,
+      "outcomes": {
+        "without_rag": {
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_validation": null,
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "usage": {
+            "prompt_tokens": 977,
+            "completion_tokens": 298,
+            "total_tokens": 1275
+          },
+          "timing": {
+            "encoding_ms": 0.22066698875278234,
+            "retrieval_ms": 0.0,
+            "inference_ms": 4906.102461041883,
+            "total_ms": 4918.064835947007
+          }
+        },
+        "with_rag": {
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_validation": null,
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "usage": {
+            "prompt_tokens": 1225,
+            "completion_tokens": 347,
+            "total_tokens": 1572
+          },
+          "timing": {
+            "encoding_ms": 0.22066698875278234,
+            "retrieval_ms": 5672.216501901858,
+            "inference_ms": 4918.868793989532,
+            "total_ms": 10604.734378983267
+          }
+        }
+      }
+    },
+    {
+      "example": "FOLLOW_UP_EVENT \u00b7 human-approved validation example",
+      "operation": "compare",
+      "job_status": "COMPLETED",
+      "elapsed_seconds": 25.91570395801682,
+      "outcomes": {
+        "without_rag": {
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_validation": null,
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "usage": {
+            "prompt_tokens": 795,
+            "completion_tokens": 313,
+            "total_tokens": 1108
+          },
+          "timing": {
+            "encoding_ms": 481.6282090032473,
+            "retrieval_ms": 0.0,
+            "inference_ms": 4567.332252045162,
+            "total_ms": 5056.351920007728
+          }
+        },
+        "with_rag": {
+          "status": "SUCCESS",
+          "prediction": "SAME_EVENT",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_validation": null,
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "usage": {
+            "prompt_tokens": 1074,
+            "completion_tokens": 480,
+            "total_tokens": 1554
+          },
+          "timing": {
+            "encoding_ms": 481.6282090032473,
+            "retrieval_ms": 11871.79817201104,
+            "inference_ms": 6860.255670035258,
+            "total_ms": 19227.631550980732
+          }
+        }
+      }
+    },
+    {
+      "example": "UNRELATED_EVENT \u00b7 human-approved validation example",
+      "operation": "compare",
+      "job_status": "COMPLETED",
+      "elapsed_seconds": 15.496092707966454,
+      "outcomes": {
+        "without_rag": {
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_validation": null,
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "usage": {
+            "prompt_tokens": 813,
+            "completion_tokens": 230,
+            "total_tokens": 1043
+          },
+          "timing": {
+            "encoding_ms": 548.8219580147415,
+            "retrieval_ms": 0.0,
+            "inference_ms": 3573.0175010394305,
+            "total_ms": 4131.063834065571
+          }
+        },
+        "with_rag": {
+          "status": "SUCCESS",
+          "prediction": "UNRELATED_EVENT",
+          "citation_validation": "IDENTIFIERS_AND_QUOTES_VALID",
+          "semantic_validation": null,
+          "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "usage": {
+            "prompt_tokens": 1064,
+            "completion_tokens": 335,
+            "total_tokens": 1399
+          },
+          "timing": {
+            "encoding_ms": 548.8219580147415,
+            "retrieval_ms": 5008.0857099965215,
+            "inference_ms": 4996.543585904874,
+            "total_ms": 10563.975921017118
+          }
+        }
+      }
+    }
+  ],
+  "annotation_ledger_unchanged": true,
+  "account_hashes_unchanged": true,
+  "cross_origin_rejection": "PASS",
+  "anonymous_internal_routes": {
+    "/api/tags": 401,
+    "/api/generate": 401,
+    "/collections": 401,
+    "/api/v1/admin": 401
+  },
+  "tests": {
+    "backend": {
+      "passed": 270,
+      "failed": 5,
+      "failures": [
+        "tests/test_embedding.py::test_embed_single",
+        "tests/test_embedding.py::test_embed_batch",
+        "tests/test_embedding.py::test_embed_semantic_similarity",
+        "tests/test_llm_client.py::test_chat_basic",
+        "tests/test_llm_client.py::test_chat_with_system_message"
+      ],
+      "failure_causes": [
+        "isolated offline container lacks BGE weights",
+        "DeepSeek credentials intentionally unset"
+      ]
+    },
+    "frontend": {
+      "passed": 6,
+      "failed": 0
+    },
+    "submission_privacy": {
+      "passed": 3,
+      "failed": 0,
+      "included_in_backend": true
+    }
+  }
+}

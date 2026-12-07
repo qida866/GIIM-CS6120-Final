@@ -4,8 +4,8 @@ The extension reuses GIIM's FastAPI app, News model and deduplication pipeline, 
 
 ```mermaid
 flowchart TD
-  User[Professor or reviewer] --> Access[Cloudflare Access + Tunnel: deployment pending]
-  Access --> Auth[FastAPI demo authentication and role limits]
+  User[Professor or reviewer] --> Access[Free Cloudflare Quick Tunnel]
+  Access --> Auth[Anonymous demo allowlist / authenticated review and admin]
   Local[Local browser] --> Auth
   Auth --> UI[CS6120 pages and Event Lab]
   UI --> Job[Bounded inference job / short polling]
@@ -57,3 +57,6 @@ The new benchmark helper captures production prompts/retrieval and invokes the p
 The final model schema emits factual explanation/uncertainty before prediction, preserving the same strict required fields, labels and citation validation. Prompt version `action-before-label-v3` and shared context 16,384 are frozen for the formal experiment. `protocol.py` checks drift and `cs6120_development.py` quarantines previously exposed input/article-chain groups. Known semantic failures remain separate from syntactic/citation validity.
 
 `runtime.py` queries actual Ollama `/api/ps` internally and exposes only sanitized model/residency statistics through protected System Status. The Quick Tunnel forwards only course FastAPI. Its application-auth mode uses no email identity service; roles, secure sessions and same-origin write checks remain in the API. A STOP marker triggers connector termination before local-mode restoration. The raw model server and database/vector administration are never tunnel origins.
+
+
+December 7 grading mode adds an explicit anonymous capability allowlist and isolated demo sessions. Annotation/admin still require existing roles. Aggregate progress comes from the real SQLite ledger and validated frozen split; the formal dashboard reads durable paired outputs. No Cloudflare Access account or custom domain is used for this temporary classroom deployment. See [operations](CS6120_GRADING_OPERATIONS.md).

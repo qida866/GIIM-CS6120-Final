@@ -1,5 +1,7 @@
 # Final delivery status
 
+> Historical December 5/6 record. For the deployed December 7 update, completed human review, fresh tests and partial formal study, use [the current delivery report](../FINAL_PROJECT_DELIVERY_REPORT.md). Earlier pending states below are preserved as history.
+
 December 5, 2026 local / December 6 UTC. Detailed evidence: [professor acceptance](CS6120_ACCEPTANCE_CHECKLIST.md), [academic report](CS6120_FINAL_REPORT.md), [verification](CS6120_FINAL_VERIFICATION.md).
 
 | Phase | Status | Evidence / remaining action |

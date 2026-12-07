@@ -1,0 +1,321 @@
+{
+  "paired_completed": 48,
+  "recorded_predictions": 96,
+  "expected_predictions": 736,
+  "not_recorded": 640,
+  "completion_status": "PARTIAL_OR_UNKNOWN",
+  "differences": {
+    "accuracy": -0.02083333333333337,
+    "macro_f1": -0.008834148614022985
+  },
+  "snapshot_at": "2026-12-07T20:31:25.567833+00:00",
+  "public_origin": "https://accountability-trout-celebrate-moore.trycloudflare.com",
+  "modes": {
+    "LLM_WITHOUT_RAG": {
+      "count": 48,
+      "accuracy": 0.8958333333333334,
+      "macro_f1": 0.8005288736420813,
+      "macro_precision": 0.8425925925925926,
+      "macro_recall": 0.7971781305114638,
+      "completed": 48,
+      "failed": 0,
+      "per_class": {
+        "SAME_EVENT": {
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.8750000000000001,
+          "support": 14
+        },
+        "FOLLOW_UP_EVENT": {
+          "precision": 0.75,
+          "recall": 0.42857142857142855,
+          "f1": 0.5454545454545454,
+          "support": 7
+        },
+        "UNRELATED_EVENT": {
+          "precision": 1.0,
+          "recall": 0.9629629629629629,
+          "f1": 0.9811320754716981,
+          "support": 27
+        }
+      },
+      "confusion_matrix": {
+        "SAME_EVENT": {
+          "SAME_EVENT": 14,
+          "FOLLOW_UP_EVENT": 0,
+          "UNRELATED_EVENT": 0,
+          "INVALID": 0
+        },
+        "FOLLOW_UP_EVENT": {
+          "SAME_EVENT": 4,
+          "FOLLOW_UP_EVENT": 3,
+          "UNRELATED_EVENT": 0,
+          "INVALID": 0
+        },
+        "UNRELATED_EVENT": {
+          "SAME_EVENT": 0,
+          "FOLLOW_UP_EVENT": 1,
+          "UNRELATED_EVENT": 26,
+          "INVALID": 0
+        }
+      },
+      "invalid_response_rate": 0.0,
+      "inference_ms": {
+        "mean": 3152.551733151389,
+        "median": 3080.6336679961532,
+        "measurements": 48
+      },
+      "retrieval_ms": {
+        "mean": 0.0,
+        "median": 0.0,
+        "measurements": 48
+      },
+      "total_ms": {
+        "mean": 3714.844564233014,
+        "median": 3627.3538144887425,
+        "measurements": 48
+      },
+      "failure_categories": {}
+    },
+    "LLM_WITH_RAG": {
+      "count": 48,
+      "accuracy": 0.875,
+      "macro_f1": 0.7916947250280583,
+      "macro_precision": 0.841820987654321,
+      "macro_recall": 0.7733686067019401,
+      "completed": 47,
+      "failed": 1,
+      "per_class": {
+        "SAME_EVENT": {
+          "precision": 0.8125,
+          "recall": 0.9285714285714286,
+          "f1": 0.8666666666666666,
+          "support": 14
+        },
+        "FOLLOW_UP_EVENT": {
+          "precision": 0.75,
+          "recall": 0.42857142857142855,
+          "f1": 0.5454545454545454,
+          "support": 7
+        },
+        "UNRELATED_EVENT": {
+          "precision": 0.9629629629629629,
+          "recall": 0.9629629629629629,
+          "f1": 0.9629629629629629,
+          "support": 27
+        }
+      },
+      "confusion_matrix": {
+        "SAME_EVENT": {
+          "SAME_EVENT": 13,
+          "FOLLOW_UP_EVENT": 1,
+          "UNRELATED_EVENT": 0,
+          "INVALID": 0
+        },
+        "FOLLOW_UP_EVENT": {
+          "SAME_EVENT": 3,
+          "FOLLOW_UP_EVENT": 3,
+          "UNRELATED_EVENT": 1,
+          "INVALID": 0
+        },
+        "UNRELATED_EVENT": {
+          "SAME_EVENT": 0,
+          "FOLLOW_UP_EVENT": 0,
+          "UNRELATED_EVENT": 26,
+          "INVALID": 1
+        }
+      },
+      "invalid_response_rate": 0.020833333333333332,
+      "inference_ms": {
+        "mean": 4035.508610186904,
+        "median": 4210.250960488338,
+        "measurements": 48
+      },
+      "retrieval_ms": {
+        "mean": 11805.717324083767,
+        "median": 10216.698692529462,
+        "measurements": 48
+      },
+      "total_ms": {
+        "mean": 16444.600892837723,
+        "median": 15159.969276515767,
+        "measurements": 48
+      },
+      "failure_categories": {
+        "unsupported_or_duplicate_citation": 1
+      }
+    }
+  },
+  "provenance": {
+    "created_at": "2026-12-07T20:06:03.728095+00:00",
+    "configuration": {
+      "dataset_sha256": "02695c15238ffb70d06da34ee4cb40b6f52eb935822e2c6ea8d33b72113c0900",
+      "corpus_sha256": "b3de6a20125781eafcdc37bfb0168f54ea200c4eeb7d681ef3de58fbff3b74ee",
+      "code_sha256": "a3895b7c6c10f4de56f1837f3b6cea6b8dc65e087e09f2cc5a0bf375204b7c3e",
+      "context_length": 16384,
+      "max_output_tokens": 1024,
+      "temperature": 0,
+      "seed": 42,
+      "keep_alive_seconds": 300,
+      "top_k": 3,
+      "include_undated": true,
+      "mode_order": "fixed non-RAG then RAG; warm-cache/order effects are a limitation",
+      "limitations": "Human-approved held-out pairs; developer-visible examples quarantined. Input IDs/near-duplicate text excluded; other translations can remain. Unknown-date retrieval is explicitly enabled. Fixed mode order and shared-host contention confound latency. Citation validity is not factual truth.",
+      "model": {
+        "name": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      }
+    }
+  },
+  "paired_outcomes": {
+    "both_correct": 40,
+    "both_incorrect": 3,
+    "rag_regression": 3,
+    "rag_correction": 2
+  },
+  "paired_cases": [
+    {
+      "pair_id": "018906d1b7dcb347ad4775b9",
+      "category": "both_correct",
+      "label": "UNRELATED_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "UNRELATED_EVENT"
+      },
+      "with_rag": {
+        "status": "SUCCESS",
+        "prediction": "UNRELATED_EVENT"
+      }
+    },
+    {
+      "pair_id": "01994df05e1a14ac5fd993c3",
+      "category": "both_incorrect",
+      "label": "FOLLOW_UP_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "SAME_EVENT"
+      },
+      "with_rag": {
+        "status": "SUCCESS",
+        "prediction": "SAME_EVENT"
+      }
+    },
+    {
+      "pair_id": "021ef38b5d3aa126d5aabcc0",
+      "category": "both_correct",
+      "label": "SAME_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "SAME_EVENT"
+      },
+      "with_rag": {
+        "status": "SUCCESS",
+        "prediction": "SAME_EVENT"
+      }
+    },
+    {
+      "pair_id": "02a165b36b39f85b5cc1a0c5",
+      "category": "both_correct",
+      "label": "UNRELATED_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "UNRELATED_EVENT"
+      },
+      "with_rag": {
+        "status": "SUCCESS",
+        "prediction": "UNRELATED_EVENT"
+      }
+    },
+    {
+      "pair_id": "086ba7898d9d72287e2be954",
+      "category": "rag_regression",
+      "label": "SAME_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "SAME_EVENT"
+      },
+      "with_rag": {
+        "status": "SUCCESS",
+        "prediction": "FOLLOW_UP_EVENT"
+      }
+    },
+    {
+      "pair_id": "0916c8a81c2a76738067ddc9",
+      "category": "both_incorrect",
+      "label": "FOLLOW_UP_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "SAME_EVENT"
+      },
+      "with_rag": {
+        "status": "SUCCESS",
+        "prediction": "SAME_EVENT"
+      }
+    },
+    {
+      "pair_id": "10de60f345be8da8306a918b",
+      "category": "rag_correction",
+      "label": "FOLLOW_UP_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "SAME_EVENT"
+      },
+      "with_rag": {
+        "status": "SUCCESS",
+        "prediction": "FOLLOW_UP_EVENT"
+      }
+    },
+    {
+      "pair_id": "13a12ba51dcb9520d13c6b39",
+      "category": "rag_regression",
+      "label": "FOLLOW_UP_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "FOLLOW_UP_EVENT"
+      },
+      "with_rag": {
+        "status": "SUCCESS",
+        "prediction": "UNRELATED_EVENT"
+      }
+    },
+    {
+      "pair_id": "1f56f3a33ef01e7c750aec23",
+      "category": "rag_correction",
+      "label": "UNRELATED_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "FOLLOW_UP_EVENT"
+      },
+      "with_rag": {
+        "status": "SUCCESS",
+        "prediction": "UNRELATED_EVENT"
+      }
+    },
+    {
+      "pair_id": "20613e0073d577bdcd8cf1b7",
+      "category": "rag_regression",
+      "label": "UNRELATED_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "UNRELATED_EVENT"
+      },
+      "with_rag": {
+        "status": "ERROR",
+        "prediction": null
+      }
+    },
+    {
+      "pair_id": "206a55ff945a0836083d8abe",
+      "category": "both_incorrect",
+      "label": "FOLLOW_UP_EVENT",
+      "without_rag": {
+        "status": "SUCCESS",
+        "prediction": "SAME_EVENT"
+      },
+      "with_rag": {
+        "status": "SUCCESS",
+        "prediction": "SAME_EVENT"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-12-07T20:30:13.113700+00:00",
+  "source": "Owner response in this task",
+  "verification": "Owner selected Verified on another device after being asked to open the public Overview without login and Event Lab in a fresh private window, preferably on another laptop/phone.",
+  "scope": [
+    "public Overview loads without login",
+    "Event Lab opens",
+    "another physical device"
+  ],
+  "not_claimed": [
+    "model inference on the second device",
+    "agent-captured browser screenshot",
+    "all interactive controls on second device"
+  ]
+}

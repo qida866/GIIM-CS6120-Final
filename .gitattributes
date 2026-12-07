@@ -1,3 +1,5 @@
-
 # Standard CSV exports retain their recorded CRLF bytes.
 *.csv whitespace=cr-at-eol
+
+# Generated submission PDFs are binary artifacts.
+*.pdf binary

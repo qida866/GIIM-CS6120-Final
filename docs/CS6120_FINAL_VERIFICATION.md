@@ -1,5 +1,7 @@
 # Final verification record
 
+> Historical December 5/6 record. For the deployed December 7 update, completed human review, fresh tests and partial formal study, use [the current delivery report](../FINAL_PROJECT_DELIVERY_REPORT.md). Earlier pending states below are preserved as history.
+
 Date: December 5, 2026 local / December 6 UTC. Commands ran in the existing course worktree unless another directory is noted. No paid model call, cloud deployment, branch merge or remote push was performed.
 
 ## Final automated outcome

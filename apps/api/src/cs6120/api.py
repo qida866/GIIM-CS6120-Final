@@ -11,7 +11,7 @@ from typing import Literal
 from fastapi.responses import Response
 from src.cs6120.exports import measured_export
 from src.cs6120.runtime import runtime
-from src.cs6120.progress import annotation_progress, annotation_state_counts
+from src.cs6120.progress import annotation_progress, annotation_state_counts, frozen_split_status
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import text
@@ -31,7 +31,14 @@ async def progress() -> dict:
     if not path:
         raise HTTPException(503, "Human annotation ledger not configured")
     try:
-        return await asyncio.to_thread(annotation_progress, Path(path))
+        data = await asyncio.to_thread(annotation_progress, Path(path))
+        frozen = os.getenv("CS6120_FROZEN_DATASET_DIR")
+        data["evaluation_split"] = (
+            await asyncio.to_thread(frozen_split_status, Path(frozen))
+            if frozen
+            else {"status": "NOT_CONFIGURED"}
+        )
+        return data
     except Exception:
         raise HTTPException(
             503, "Human annotation progress unavailable; no counts assumed"

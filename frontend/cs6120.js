@@ -25,7 +25,9 @@ async function corpus(){
  content.append(el('p','Annotation progress: '+(d.annotation_counts?JSON.stringify(d.annotation_counts):'No review ledger configured')+' · Candidate suggestions are not ground truth.'));const grid=el('div',undefined,'grid');for(const [label,value] of [['Stored news rows',d.database[0].total_articles],['Unique real indexed articles',d.unique_real_indexed_articles],['Total vectors / chunks',d.total_vectors],['Valid dense vectors',d.valid_dense_vectors],['Manifest indexing coverage',percent(d.coverage)],['10,000-article target',d.target_reached?'Reached in this verified scan':'Not reached']]){const c=section(label);c.append(el('p',value,'stat'));grid.append(c);}content.append(grid,el('p',d.freshness,'muted'),el('p','Counts distinguish article IDs, original URLs and duplicate lead text. Translations are different articles, not different events. Unknown dates remain unknown; no dates are borrowed from parallel articles.','warning'));
  await humanProgress(content);content.append(el('h2','Indexed languages'),table(['Language','Articles'],Object.entries(d.indexed_languages)),el('h2','Indexed sources'),table(['Source','Articles'],Object.entries(d.indexed_sources)),details('Dates, duplicate counts and vector provenance',d));
 }
+let evaluationHistorical=false;
 async function evaluation(historical=false){
+ evaluationHistorical=historical;
  title('RAG vs. non-RAG');const d=await api('evaluation'+(historical?'?historical=true':''));status.textContent=d.status;content.replaceChildren();await humanProgress(content);
  if(!historical && d.primary_kind!=='formal'){content.append(el('h2','Formal human-reviewed evaluation'),el('p','No completed formal results are available yet. Review finalization and scientific evaluation are separate milestones.','warning'),button('View historical smoke results (not formal evaluation)',()=>evaluation(true)));return;}
  if(d.primary_kind==='formal')content.append(el('h2',d.completion_status+' · Formal held-out study'),el('p',`${d.paired_completed} pairs with both modes recorded. Failed predictions remain in the denominator.`),button('Refresh formal results',()=>evaluation()),button('View historical smoke results',()=>evaluation(true)));
@@ -59,4 +61,4 @@ async function annotation(){
 const routes={'/cs6120':overview,'/corpus':corpus,'/evaluation':evaluation,'/system-status':system,'/annotation':teamAnnotation};
 Promise.resolve().then(routes[location.pathname]||overview).catch(e=>{status.textContent='Unavailable: '+e.message;content.append(el('p','No replacement statistics or predictions are fabricated. Retry when the configured service/report is available.','warning'));});
 
-if(['/cs6120','/corpus','/evaluation'].includes(location.pathname))setInterval(()=>{if(document.visibilityState==='visible')humanProgress(content).catch(()=>{});},30000);
+if(['/cs6120','/corpus','/evaluation'].includes(location.pathname))setInterval(()=>{if(document.visibilityState==='visible')(location.pathname==='/evaluation'?evaluation(evaluationHistorical):humanProgress(content)).catch(()=>{});},30000);

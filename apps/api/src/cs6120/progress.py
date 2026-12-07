@@ -72,3 +72,28 @@ def annotation_state_counts(path: Path) -> dict:
     with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=1) as db:
         db.execute("PRAGMA query_only=ON")
         return dict(db.execute("SELECT state,count(*) FROM pairs GROUP BY state"))
+
+
+def frozen_split_status(directory: Path) -> dict:
+    """Only aggregate metadata from the immutable, human-reviewed evaluation export."""
+    import hashlib
+    import json
+
+    manifest = json.loads((directory / "manifest.json").read_text())
+    raw = (directory / "reviewed.jsonl").read_bytes()
+    if (
+        manifest.get("status") != "READY"
+        or hashlib.sha256(raw).hexdigest() != manifest["dataset_sha256"]
+    ):
+        raise ValueError("Invalid frozen dataset")
+    rows = [json.loads(line) for line in raw.splitlines() if line]
+    if any(row.get("annotation_source") != "human_reviewed" for row in rows):
+        raise ValueError("Unreviewed dataset")
+    splits = Counter(row["split"] for row in rows)
+    return {
+        "status": "FROZEN_VERIFIED",
+        "test_pairs": splits["test"],
+        "validation_pairs": splits["validation"],
+        "dataset_sha256": manifest["dataset_sha256"],
+        "frozen_at": manifest["created_at"],
+    }

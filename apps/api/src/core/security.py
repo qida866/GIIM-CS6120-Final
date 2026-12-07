@@ -1,10 +1,14 @@
 """单实例公共 API 限流与请求边界；不记录请求凭据。"""
 
+import asyncio
 from collections import defaultdict, deque
 import time
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
+
+
+REQUEST_BODY_TIMEOUT = 10
 
 
 class PublicLimits(BaseHTTPMiddleware):
@@ -31,11 +35,15 @@ class PublicLimits(BaseHTTPMiddleware):
         if request.method in ("POST", "PUT", "PATCH"):
             chunks = []
             size = 0
-            async for chunk in request.stream():
-                size += len(chunk)
-                if size > 32768:
-                    return JSONResponse({"detail": "Request too large"}, 413)
-                chunks.append(chunk)
+            try:
+                async with asyncio.timeout(REQUEST_BODY_TIMEOUT):
+                    async for chunk in request.stream():
+                        size += len(chunk)
+                        if size > 32768:
+                            return JSONResponse({"detail": "Request too large"}, 413)
+                        chunks.append(chunk)
+            except TimeoutError:
+                return JSONResponse({"detail": "Request body timeout"}, 408)
             request._body = b"".join(chunks)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"

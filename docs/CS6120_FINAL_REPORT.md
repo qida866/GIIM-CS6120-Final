@@ -1,5 +1,7 @@
 # Cross-lingual News Event Relationship Classification Using Retrieval-Augmented Generation
 
+> December 7 update: all 560 reviews are submitted; 497 pairs are approved and 3 rejected, with no unresolved disagreements. The new grading release is implemented but awaits deployment approval; formal evaluation has not started. See [current verification and execution gate](CS6120_GRADING_RELEASE.md). Earlier results below are historical.
+
 CS6120 final engineering and academic report. Verified December 5, 2026 (some evidence timestamps are December 6 UTC). **Ready for team review; formal professor acceptance remains blocked by human annotation, formal evaluation and a separate-device check.** The previous engineering report and unsuccessful runs are preserved under `cs6120-evidence/history/` and the evidence files linked below.
 
 ## 1. Abstract

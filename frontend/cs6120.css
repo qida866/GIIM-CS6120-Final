@@ -3,3 +3,9 @@
 #course{overflow-wrap:anywhere}#course .scroll{max-width:100%;min-width:0}#course .login-form{display:block;width:100%;max-width:420px;background:white;overflow:visible;border:1px solid #ddd;padding:1.2rem}#course .login-form input{width:100%;display:block;font:inherit;padding:.6rem;margin:.3rem 0 1rem}
 
 #course .scroll table.wide{min-width:850px}
+/* Live grading summary uses actual approved/finalized counts, not suggested labels. */
+#human-progress{border-top:4px solid #247769;background:#f4faf7;margin-block:1.5rem}
+#human-progress progress{width:100%;height:1rem;accent-color:#247769}
+.optional-sign-in{font-size:.8rem;margin-left:auto;white-space:nowrap}
+.metric-bar{width:100%;height:.7rem;accent-color:#247769}
+@media(max-width:650px){.masthead{flex-wrap:wrap}.optional-sign-in{margin-left:0}}

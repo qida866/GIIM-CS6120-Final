@@ -83,3 +83,21 @@ def test_benchmark_keeps_production_citation_validation() -> None:
     answer["citations"][0]["evidence_id"] = "fabricated"
     with pytest.raises(RuntimeError, match="unsupported_or_duplicate_citation"):
         validate(json.dumps(answer), evidence)
+
+
+def test_freeze_reports_post_quarantine_split_counts(tmp_path, monkeypatch):
+    import scripts.cs6120_reviewed as reviewed
+
+    store, corpus = ledger(tmp_path)
+    for i, label in enumerate(("SAME_EVENT", "FOLLOW_UP_EVENT", "UNRELATED_EVENT")):
+        store.save(str(i), 0, label, "approved", "Synthetic test only", "test-reviewer")
+
+    def quarantine(rows):
+        return [dict(r, split="validation") if r["pair_id"] == "1" else r for r in rows], {
+            "development_pairs": ["1"]
+        }
+
+    monkeypatch.setattr(reviewed, "quarantine", quarantine)
+    result = freeze(store.path, corpus, tmp_path / "frozen", 3, 3)
+    assert result["source_splits"] == {"validation": 1, "test": 2}
+    assert result["splits"] == {"validation": 2, "test": 1}

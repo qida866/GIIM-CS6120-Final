@@ -1,5 +1,7 @@
 # Final professor acceptance checklist
 
+> December 7 update: all 560 reviews are submitted; 497 pairs are approved and 3 rejected, with no unresolved disagreements. The new grading release is implemented but awaits deployment approval; formal evaluation has not started. See [current verification and execution gate](CS6120_GRADING_RELEASE.md). Earlier results below are historical.
+
 Verified December 5, 2026 local time / December 6 UTC. **READY FOR TEAM REVIEW; not full professor acceptance.** Tests below distinguish real services from isolated regression fixtures. The current tunnel availability is recorded in the delivery access sheet; a successful historical HTTPS test does not guarantee the current URL is live.
 
 | # | Requirement | Status | Actual procedure and observed evidence | Remaining action |

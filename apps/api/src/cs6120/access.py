@@ -1,11 +1,13 @@
 """演示访问边界：文件凭据、角色、全局限流及同源写操作。"""
 
+import asyncio
 import base64
 from collections import defaultdict, deque
 import hashlib
 import hmac
 import json
 import os
+import secrets
 from pathlib import Path
 import time
 
@@ -14,6 +16,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response, RedirectResponse
 from urllib.parse import quote
 from src.cs6120.sessions import Sessions, COOKIE
+from src.cs6120.public_demo import public_route
 
 PAGES = {"/cs6120", "/event-lab", "/corpus", "/evaluation", "/system-status", "/annotation"}
 
@@ -47,6 +50,7 @@ class DemoAccess(BaseHTTPMiddleware):
         super().__init__(app)
         self.buckets: dict[str, deque] = defaultdict(deque)
         self.sessions = Sessions()
+        self.anonymous_sessions = Sessions()
 
     def limited(self, key: str, limit: int) -> bool:
         now = time.monotonic()
@@ -61,6 +65,12 @@ class DemoAccess(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         path = request.url.path.rstrip("/") or "/"
         demo = os.getenv("CS6120_PUBLIC_DEMO") == "1"
+        anonymous_allowed = (
+            demo
+            and os.getenv("CS6120_ANONYMOUS_DEMO") == "1"
+            and public_route(path, request.method)
+        )
+        anonymous_token = None
         lab = path.startswith("/api/v1/event-lab/")
         course = path.startswith("/api/v1/cs6120/")
         if path == "/cs6120/login" or path in {
@@ -69,6 +79,17 @@ class DemoAccess(BaseHTTPMiddleware):
             "/assets/cs6120-login.js",
         }:
             return await call_next(request)
+        if request.method not in {"GET", "HEAD", "OPTIONS"}:
+            body = bytearray()
+            try:
+                async with asyncio.timeout(10):
+                    async for chunk in request.stream():
+                        body.extend(chunk)
+                        if len(body) > 65536:
+                            return JSONResponse({"detail": "Request exceeds 64 KiB"}, 413)
+            except TimeoutError:
+                return JSONResponse({"detail": "Request body timeout"}, 408)
+            request._body = bytes(body)
         if path == "/api/v1/cs6120/session":
             return await self.session_request(request)
         if path == "/api/v1/health" and request.method in {"GET", "HEAD"}:
@@ -89,11 +110,21 @@ class DemoAccess(BaseHTTPMiddleware):
         )
         if not protected:
             return await call_next(request)
-        if self.limited("auth-global", 120):
+        if self.limited("auth-global", 600 if os.getenv("CS6120_ANONYMOUS_DEMO") == "1" else 120):
             return JSONResponse({"detail": "Access rate limit"}, 429, headers={"Retry-After": "60"})
         identity = self.sessions.resolve(request.cookies.get(COOKIE, "")) or authenticate(
             request.headers.get("authorization", "")
         )
+        if identity is None and anonymous_allowed:
+            identity = self.anonymous_sessions.resolve(request.cookies.get("giim_cs6120_demo", ""))
+            if identity is None:
+                identity = ("anonymous:" + secrets.token_urlsafe(24), "public")
+                try:
+                    anonymous_token = self.anonymous_sessions.issue(identity)
+                except ValueError:
+                    return JSONResponse(
+                        {"detail": "Demo session capacity reached; retry later"}, 429
+                    )
         if identity is None:
             if path in PAGES:
                 return RedirectResponse(
@@ -131,6 +162,15 @@ class DemoAccess(BaseHTTPMiddleware):
                 )
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
+        if anonymous_token:
+            response.set_cookie(
+                "giim_cs6120_demo",
+                anonymous_token,
+                max_age=3600,
+                httponly=True,
+                secure=demo,
+                samesite="strict",
+            )
         return response
 
     async def session_request(self, request: Request) -> Response:

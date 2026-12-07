@@ -10,7 +10,7 @@ async def runtime(provider: OllamaClient) -> dict:
         if model is None:
             return {
                 "state": "NOT_LOADED",
-                "note": "Run the authenticated inference probe to measure active residency.",
+                "note": "Run the rate-limited inference probe to measure active residency.",
             }
         total, gpu = model.get("size", 0), model.get("size_vram", 0)
         return {

@@ -51,6 +51,8 @@ def convert(source: Path, output: Path, corpus_path: Path) -> dict:
     corpus_ids = {json.loads(line)["article_id"] for line in corpus_path.read_text().splitlines()}
     return {
         "pairs": len(rows),
+        "source_splits": dict(Counter(r["split"] for r in rows)),
+        "splits": dict(Counter(r["split"] for r in converted)),
         "development_quarantine": development,
         "dataset_sha256": digest,
         "annotation_source": "human_reviewed",

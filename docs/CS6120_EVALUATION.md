@@ -1,5 +1,7 @@
 # CS6120 evaluation protocol and evidence
 
+> December 7 update: all 560 reviews are submitted; 497 pairs are approved and 3 rejected, with no unresolved disagreements. The new grading release is implemented but awaits deployment approval; formal evaluation has not started. See [current verification and execution gate](CS6120_GRADING_RELEASE.md). Earlier results below are historical.
+
 ## Current evidence boundary
 
 There is no 300–500-pair human-reviewed dataset yet. The newly generated 500 real pairs have provisional suggestions only; annotation progress is persisted separately. Do not compute or present model accuracy against these suggestions as human-grounded performance. A future full run is blocked on completed review/adjudication and sufficient local compute.

@@ -39,6 +39,8 @@ def evaluation(path: Path) -> dict:
         [json.loads(line) for line in raw.read_text().splitlines()]
         if raw.exists()
         else json.loads((path / "predictions.json").read_text())
+        if (path / "predictions.json").exists()
+        else []
     )
     keys = [(r["pair_id"], r["mode"]) for r in rows]
     if len(set(keys)) != len(keys):

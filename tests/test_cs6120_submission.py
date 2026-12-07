@@ -87,6 +87,23 @@ class SubmissionTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sanitize(self.source(), origin)
 
+    def test_complete_report_and_speech_do_not_claim_pending_evaluation(self):
+        data = sanitize(self.source(), "https://example.org")
+        data.update(paired_completed=368, recorded_predictions=736, not_recorded=0,
+                    completion_status="COMPLETE")
+        for mode in data["modes"].values():
+            mode.update(count=368, completed=358, failed=10)
+        with tempfile.TemporaryDirectory() as directory:
+            render(data, Path(directory))
+            report = (Path(directory) / "FINAL_PROJECT_REPORT.md").read_text()
+            speech = (Path(directory) / "ONE_MINUTE_SCRIPT.md").read_text()
+            self.assertIn("**COMPLETE**", report)
+            self.assertIn("358 / 10", report)
+            self.assertNotIn("Remaining work resumes", report)
+            self.assertNotIn("still partial", speech)
+            self.assertIn("80.00%", speech)
+            self.assertTrue(110 <= len(speech.split("\n\n")[1].split()) <= 130)
+
 
 if __name__ == "__main__":
     unittest.main()

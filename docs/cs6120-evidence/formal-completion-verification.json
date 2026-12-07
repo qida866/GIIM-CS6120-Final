@@ -1,0 +1,16 @@
+{
+  "verified_at": "2026-12-07T22:49:01.666163+00:00",
+  "completed_at": "2026-12-07T22:48:51.376505+00:00",
+  "pairs": 368,
+  "predictions": 736,
+  "duplicates": 0,
+  "original_81_byte_identical": true,
+  "frozen_configuration_byte_identical": true,
+  "all_labels_match_frozen_dataset": true,
+  "pending_job": false,
+  "predictions_sha256": "e570f91a0a47487c7d3ad1c5a871157f211f23f204fc35a4205b5e01b967b5a4",
+  "failures": {
+    "LLM_WITHOUT_RAG": 0,
+    "LLM_WITH_RAG": 14
+  }
+}

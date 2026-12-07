@@ -101,3 +101,15 @@ A private bounded guard watches the active runner without competing for its lock
 If it exits before the deadline, the guard permits at most five sequential continuation
 attempts using this same recovery driver; an ambiguous POST marker stops the guard.
 It never deletes a running lock, restarts services or changes the frozen protocol.
+
+## Verified completion
+
+The run finished **December 7 at 2:48:51 PM Pacific**, before the 3:15 PM cutoff.
+All 368 pairs / 736 outcomes match the frozen test IDs and labels, with no duplicates
+or pending job. The original 81-pair prefix and protocol file remain byte-identical.
+The runner and bounded supervisor exited normally. Across 287 resumed pairs, total
+elapsed time including pauses averaged **20.24 seconds per pair**, versus 31.08
+seconds between original records (approximately 35% less wall time per pair).
+Different subsets and cache/transport phases prevent a controlled speedup claim.
+The completed report records 14 rejected RAG citation outputs and zero non-RAG
+failures. None were deleted or changed. Final report regression checks: **30 passed**.

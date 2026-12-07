@@ -1,6 +1,6 @@
 # December 7 grading release - deployed
 
-**Anonymous grading deployment is active.** The approved 368-pair formal experiment began at 12:06 PM Pacific and remains partial until all pairs finish. The current [report/PDF and slide materials](../deliverables/CS6120_FINAL_SUBMISSION/) contain a dated snapshot, not invented final accuracy. The [pre-deployment record](cs6120-evidence/history/GRADING_RELEASE_PRE_DEPLOYMENT.md) preserves earlier pending/blocked states.
+**Anonymous grading deployment is active.** The approved 368-pair formal experiment completed at 2:48:51 PM Pacific, with all 736 predictions preserved, before the grading cutoff. The current [report/PDF and slide materials](../deliverables/CS6120_FINAL_SUBMISSION/) contain the completed dated measurements and retained failures. The [pre-deployment record](cs6120-evidence/history/GRADING_RELEASE_PRE_DEPLOYMENT.md) preserves earlier pending/blocked states.
 
 Public grading site: https://accountability-trout-celebrate-moore.trycloudflare.com/cs6120
 

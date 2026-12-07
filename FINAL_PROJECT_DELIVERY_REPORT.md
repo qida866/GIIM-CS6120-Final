@@ -1,6 +1,6 @@
 # GIIM CS6120 final delivery report
 
-**Overall: PARTIAL.** The anonymous website, completed review data, real inference and submission materials are ready for use. Formal evaluation is running and is not complete until all 368 paired records are saved. The owner confirmed anonymous Overview and Event Lab access on another physical device; no academic submission or grading outcome is claimed.
+**Local delivery and formal evaluation: COMPLETE.** The anonymous website, completed review data, real inference and submission materials are ready for use. All 368 paired records / 736 predictions were saved by 2:48:51 PM Pacific on December 7, before the 3:15 PM cutoff. Manual course submission and access invitations remain outstanding. The owner confirmed anonymous Overview and Event Lab access on another physical device; no academic submission or grading outcome is claimed.
 
 ## 1. Website and source
 
@@ -25,16 +25,16 @@
 Authenticated persistent loopback execution resumed at 1:12 PM, with no inter-pair
 cooldown and unchanged serving code, prompts, labels, retrieval and model settings.
 The original 81 pairs and configuration remain byte-identical. The refreshed report
-contains **173/368 pairs at 1:42 PM Pacific**; the live dashboard can be newer.
+contains **368/368 pairs and 736/736 predictions**, with no duplicate or pending records.
 See [diagnosis, measured throughput and latency limitations](docs/CS6120_EVALUATION_RECOVERY.md).
 
-**PARTIAL:** The real paired run began December 7, 2026 at 12:06 PM Pacific. Its exact dated counts, metrics, per-class scores, matrices, latency and paired cases are in [aggregate results](docs/cs6120-evidence/grading-evaluation-aggregate.json) and the [report](deliverables/CS6120_FINAL_SUBMISSION/FINAL_PROJECT_REPORT.md). The live dashboard may have newer results. No partial snapshot is described as final accuracy, and no claim that RAG improves performance is forced.
+**COMPLETE:** The real paired run began December 7, 2026 at 12:06 PM Pacific and finished at 2:48:51 PM. Non-RAG accuracy is **84.51%** (Macro-F1 **0.7706**, zero failures); RAG accuracy is **79.62%** (Macro-F1 **0.7287**, 14 rejected citation outputs). Failures count as incorrect. RAG corrected 18 pairs but regressed 36; this experiment does not support an accuracy benefit from the tested retrieval configuration. Its exact dated counts, metrics, per-class scores, matrices, latency and paired cases are in [aggregate results](docs/cs6120-evidence/grading-evaluation-aggregate.json) and the [report](deliverables/CS6120_FINAL_SUBMISSION/FINAL_PROJECT_REPORT.md). The dashboard and published snapshot contain all frozen test pairs. This is a completed study on this dataset, not evidence of universal performance.
 
 The runner uses the same fixed model/settings/test pairs, excludes ground-truth fields from model requests, durably records both modes including failures, and checks immutable code/data/model identities. Known target/near-duplicate retrieval exclusions and temporal checks remain; unknown dates and residual translations mean complete answer-leakage elimination is **not** established. Fixed mode order and shared-host load confound latency.
 
 The SAME_EVENT and UNRELATED_EVENT validation examples returned their approved labels in both modes. The FOLLOW_UP_EVENT example returned SAME_EVENT in both modes. This semantic failure remains in the evidence. All six original input URLs returned HTTP 200, and citation ID/quote checks passed on the real RAG outputs.
 
-The evaluator stops admitting work six minutes before 3:15 PM. Checkpoints are preserved for unchanged-configuration resume after 7 PM. Do not run the older offline wrapper during grading because it stops the API.
+The evaluator and bounded supervisor exited normally after completion. The checkpoint and transport history are preserved; no further test inference is needed. Do not run the older offline wrapper during grading because it stops the API.
 
 ## 4. Tests and security
 
@@ -45,7 +45,7 @@ The evaluator stops admitting work six minutes before 3:15 PM. Checkpoints are p
 | Failed external LLM integration tests | Two: DeepSeek credentials intentionally unset; no unauthorized paid calls |
 | Focused earlier CS6120 suite | 76 passed |
 | New submission export/privacy tests | 3 passed; also included in full backend count |
-| Recovery runner + original runner + submission regressions | 29 passed after recovery changes; includes 11 new recovery tests |
+| Recovery runner + original runner + submission regressions | 30 passed at final report refresh; includes 11 recovery tests and completed-report wording coverage |
 | Frontend tests | 6 passed |
 | Syntax, changed-file Ruff, operator shell syntax | Passed |
 | Source/history security | No known active credential matches; two pattern findings verified as documentation checksums |
@@ -66,7 +66,7 @@ Private backup directory on the owner's Mac: `GIIM-Private-Backups/grading-20261
 - [Editable final report](deliverables/CS6120_FINAL_SUBMISSION/FINAL_PROJECT_REPORT.md)
 - [Rendered final report PDF](deliverables/CS6120_FINAL_SUBMISSION/FINAL_PROJECT_REPORT.pdf)
 - [Single 16:9 slide content and verified references](deliverables/CS6120_FINAL_SUBMISSION/ONE_SLIDE_CONTENT.md)
-- [121-word one-minute script](deliverables/CS6120_FINAL_SUBMISSION/ONE_MINUTE_SCRIPT.md)
+- [119-word one-minute script](deliverables/CS6120_FINAL_SUBMISSION/ONE_MINUTE_SCRIPT.md)
 - [Professor click-by-click demonstration](deliverables/CS6120_FINAL_SUBMISSION/DEMO_GUIDE.md)
 - [Safe startup, shutdown and recovery](docs/CS6120_GRADING_OPERATIONS.md)
 - [Fourteen-requirement evidence matrix](docs/CS6120_REQUIREMENTS_TRACEABILITY.md)
@@ -85,4 +85,4 @@ The PDF is visually rendered and checked; its source can be regenerated from a n
 
 **MANUAL ACTION REQUIRED:** Add the three real LDAPs and truthful contribution statement; insert slide content into the professor's shared Google Slides; submit required files to the course system. Private GitHub collaborators must be invited/accept separately if they lack access. No invitation, Gradescope upload, Google Slides edit or external grading was performed.
 
-**PARTIAL:** Finish remaining formal pairs after grading if the cutoff prevents completion, regenerate the report from measured output, and review the result before submission. Preserve unfavorable results and all earlier checkpoints.
+**COMPLETE:** Full formal outputs and the final report are preserved, including unfavorable outcomes, all 14 citation failures and the original 81-pair checkpoint. Review the completed report before manual course submission.

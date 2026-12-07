@@ -2,7 +2,7 @@
 
 **CS6120 Final Project | Qida Wang, Dongbi Jin, Junnan Ye**
 
-**PARTIAL - PROVISIONAL REPORT**. Measurement snapshot: 2026-12-07T21:42:51.323878+00:00. Formal paired records: **173/368**.
+**COMPLETE**. Measurement snapshot: 2026-12-07T22:49:16.963867+00:00. Formal paired records: **368/368**.
 The website can contain newer results; this report describes the dated snapshot only.
 
 ## 1. Abstract
@@ -12,7 +12,7 @@ and unrelated events across languages. Its course extension integrates BGE-M3 de
 Qdrant retrieval and self-hosted Qwen3-4B with a real interactive interface and strict citation
 checks. A verified corpus contains 14,887 indexed articles in 33 languages. Three reviewers
 submitted all 560 assigned reviews; adjudication approved 497 of 500 pairs and rejected three.
-The frozen study contains 368 test and 129 validation pairs. At this snapshot, 173 test pairs
+The frozen study contains 368 test and 129 validation pairs. At this snapshot, 368 test pairs
 have both model outcomes recorded. Results below include failed predictions and do not
 establish that RAG necessarily improves performance.
 
@@ -152,64 +152,64 @@ benchmark, and increased throughput does not establish faster model inference.
 Both outcomes append and fsync together; failed outcomes remain in denominators. Resume
 rejects changed configurations, duplicate results or unresolved in-flight jobs. A deadline
 stops admitting work six minutes before 3:15 PM Pacific to reserve the website for grading.
-The experiment began December 7 at 12:06 PM Pacific. Remaining work resumes after grading
-with the same protocol and output directory; a new stop time does not alter model settings.
+The experiment began December 7 at 12:06 PM Pacific. All 368 paired outcomes are now recorded; no further held-out inference is required.
 
 ## 14. Actual formal results
 
-**PARTIAL - PROVISIONAL REPORT: 173/368 paired test records; 346/736 predictions.**
+**COMPLETE: 368/368 paired test records; 736/736 predictions.**
 
 | Mode | Recorded N | Successful / failed | Accuracy | Macro-F1 |
 |---|---:|---:|---:|---:|
-| Non-RAG | 173 | 173 / 0 | 84.39% | 0.7623 |
-| RAG | 173 | 164 / 9 | 76.30% | 0.6782 |
+| Non-RAG | 368 | 368 / 0 | 84.51% | 0.7706 |
+| RAG | 368 | 354 / 14 | 79.62% | 0.7287 |
 
-Paired outcomes: both_correct: 125, both_incorrect: 20, rag_correction: 7, rag_regression: 21.
+Paired outcomes: both_correct: 275, both_incorrect: 39, rag_correction: 18, rag_regression: 36.
+
+The tested RAG configuration changed accuracy by -4.89 percentage points relative to non-RAG. This is a descriptive result for the frozen dataset, not a universal claim about retrieval-augmented generation.
 
 **Non-RAG: class-specific scores**
 
 | Class | Precision | Recall | F1 | Support |
 |---|---:|---:|---:|---:|
-| SAME_EVENT | 71.79% | 100.00% | 83.58% | 56 |
-| FOLLOW_UP_EVENT | 85.71% | 35.29% | 50.00% | 34 |
-| UNRELATED_EVENT | 96.30% | 93.98% | 95.12% | 83 |
+| SAME_EVENT | 72.56% | 98.35% | 83.51% | 121 |
+| FOLLOW_UP_EVENT | 87.50% | 37.33% | 52.34% | 75 |
+| UNRELATED_EVENT | 95.35% | 95.35% | 95.35% | 172 |
 
 **Confusion matrix: rows are human labels, columns are predictions.**
 
 | Actual / predicted | SAME_EVENT | FOLLOW_UP_EVENT | UNRELATED_EVENT | INVALID |
 |---|---|---|---|---|
-| SAME_EVENT | 56 | 0 | 0 | 0 |
-| FOLLOW_UP_EVENT | 19 | 12 | 3 | 0 |
-| UNRELATED_EVENT | 3 | 2 | 78 | 0 |
+| SAME_EVENT | 119 | 2 | 0 | 0 |
+| FOLLOW_UP_EVENT | 39 | 28 | 8 | 0 |
+| UNRELATED_EVENT | 6 | 2 | 164 | 0 |
 
 
 **RAG: class-specific scores**
 
 | Class | Precision | Recall | F1 | Support |
 |---|---:|---:|---:|---:|
-| SAME_EVENT | 70.00% | 87.50% | 77.78% | 56 |
-| FOLLOW_UP_EVENT | 66.67% | 23.53% | 34.78% | 34 |
-| UNRELATED_EVENT | 91.46% | 90.36% | 90.91% | 83 |
+| SAME_EVENT | 74.17% | 92.56% | 82.35% | 121 |
+| FOLLOW_UP_EVENT | 72.73% | 32.00% | 44.44% | 75 |
+| UNRELATED_EVENT | 92.35% | 91.28% | 91.81% | 172 |
 
 **Confusion matrix: rows are human labels, columns are predictions.**
 
 | Actual / predicted | SAME_EVENT | FOLLOW_UP_EVENT | UNRELATED_EVENT | INVALID |
 |---|---|---|---|---|
-| SAME_EVENT | 49 | 2 | 0 | 5 |
-| FOLLOW_UP_EVENT | 17 | 8 | 7 | 2 |
-| UNRELATED_EVENT | 4 | 2 | 75 | 2 |
+| SAME_EVENT | 112 | 3 | 0 | 6 |
+| FOLLOW_UP_EVENT | 35 | 24 | 13 | 3 |
+| UNRELATED_EVENT | 4 | 6 | 157 | 5 |
 
 
 **Measured latency (seconds)**
 
 | Mode | Mean total | Median total | Mean retrieval | Mean inference |
 |---|---:|---:|---:|---:|
-| Non-RAG | 3.70 | 3.59 | 0.00 | 3.22 |
-| RAG | 15.36 | 13.92 | 10.86 | 3.96 |
+| Non-RAG | 3.60 | 3.45 | 0.00 | 3.15 |
+| RAG | 15.98 | 14.90 | 11.61 | 3.87 |
 
 These statistics describe recorded pairs only; failed predictions count as incorrect,
-while unprocessed pairs are not scored. Partial results are not a random final sample and
-cannot justify a completed-study conclusion. Full per-class precision/recall/F1, confusion
+and all frozen test pairs are included. Earlier partial snapshots are superseded by this full run. Full per-class precision/recall/F1, confusion
 matrices, latency and failure categories are in the adjacent aggregate JSON and live
 dashboard. Historical six-pair authored smoke results are kept separately and never pooled.
 
@@ -231,8 +231,7 @@ difficult. Candidate selection, language imbalance, single-reviewed majority and
 overlap reduce generalizability. Broad answer leakage cannot be completely excluded: label
 fields and target IDs are excluded, but related translations remain. Temporal eligibility
 of undated documents is unknown. Fixed mode order, caches and shared Mac load confound
-latency comparisons. The owner confirmed anonymous Overview and Event Lab access on another device. That confirmation does not assert second-device model inference. Partial
-evaluation remains partial until all 368 pairs finish. No state-of-the-art, production uptime
+latency comparisons. The owner confirmed anonymous Overview and Event Lab access on another device. That confirmation does not assert second-device model inference. All 368 paired outcomes are recorded; completion does not imply correct predictions. No state-of-the-art, production uptime
 or universal cross-language accuracy claim is made.
 
 ## 17. Verification, privacy and preservation
@@ -256,7 +255,7 @@ container, with nine public tables. No live data reset or password change occurr
 GIIM demonstrates working multilingual encoding, dense retrieval, self-hosted generation,
 strict evidence-reference checks, completed human review and reproducible paired evaluation.
 The dated results, including errors, support a limited evaluation of retrieval's effects.
-The remaining study must finish before a final accuracy claim. Future work includes broader
+The completed study retains all failed predictions and does not establish universal generalization. Future work includes broader
 independent labeling, better temporal provenance and controlled retrieval ablations, without
 representing those plans as implemented features.
 

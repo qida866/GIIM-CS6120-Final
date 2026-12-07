@@ -17,6 +17,16 @@ def render(snapshot: dict, output: Path):
     n = snapshot["paired_completed"]
     complete = n == 368 and snapshot["recorded_predictions"] == 736
     state = "COMPLETE" if complete else "PARTIAL - PROVISIONAL REPORT"
+    continuation = (
+        "All 368 paired outcomes are now recorded; no further held-out inference is required."
+        if complete else
+        "Remaining work resumes after grading with the same protocol and output directory; "
+        "a new stop time does not alter model settings."
+    )
+    conclusion = (
+        "The completed study retains all failed predictions and does not establish universal generalization."
+        if complete else "The remaining study must finish before a final accuracy claim."
+    )
     modes = snapshot["modes"]
     plain = modes.get("LLM_WITHOUT_RAG", {})
     rag = modes.get("LLM_WITH_RAG", {})
@@ -236,8 +246,7 @@ benchmark, and increased throughput does not establish faster model inference.
 Both outcomes append and fsync together; failed outcomes remain in denominators. Resume
 rejects changed configurations, duplicate results or unresolved in-flight jobs. A deadline
 stops admitting work six minutes before 3:15 PM Pacific to reserve the website for grading.
-The experiment began December 7 at 12:06 PM Pacific. Remaining work resumes after grading
-with the same protocol and output directory; a new stop time does not alter model settings.
+The experiment began December 7 at 12:06 PM Pacific. {continuation}
 
 ## 14. Actual formal results
 
@@ -300,7 +309,7 @@ container, with nine public tables. No live data reset or password change occurr
 GIIM demonstrates working multilingual encoding, dense retrieval, self-hosted generation,
 strict evidence-reference checks, completed human review and reproducible paired evaluation.
 The dated results, including errors, support a limited evaluation of retrieval's effects.
-The remaining study must finish before a final accuracy claim. Future work includes broader
+{conclusion} Future work includes broader
 independent labeling, better temporal provenance and controlled retrieval ablations, without
 representing those plans as implemented features.
 
@@ -329,6 +338,23 @@ this extension; the current engineering work used an AI coding assistant under t
 instructions. Google Slides, Gradescope and external grading submissions have not been
 performed by this delivery process.
 """
+    if complete:
+        report = report.replace(
+            "while unprocessed pairs are not scored. Partial results are not a random final sample and\n"
+            "cannot justify a completed-study conclusion.",
+            "and all frozen test pairs are included. Earlier partial snapshots are superseded by this full run.",
+        ).replace(
+            "Partial\nevaluation remains partial until all 368 pairs finish.",
+            "All 368 paired outcomes are recorded; completion does not imply correct predictions.",
+        )
+        delta = rag.get("accuracy", 0) - plain.get("accuracy", 0)
+        report = report.replace(
+            "Paired outcomes: " + outcomes + ".",
+            "Paired outcomes: " + outcomes + ".\n\n"
+            f"The tested RAG configuration changed accuracy by {100 * delta:+.2f} percentage points "
+            "relative to non-RAG. This is a descriptive result for the frozen dataset, "
+            "not a universal claim about retrieval-augmented generation.",
+        )
     (output / "FINAL_PROJECT_REPORT.md").write_text(report)
     slide = f"""# One-slide content (16:9)
 
@@ -379,9 +405,16 @@ three hundred sixty-eight for testing. Our formal evaluation is still partial, s
 claim retrieval improves accuracy. Follow-up reasoning remains difficult, and valid citations
 do not guarantee a correct relationship. The live interface exposes model outputs, source
 links, annotation completion, and measured evaluation results."""
+    if complete:
+        speech = speech.replace(
+            "Our formal evaluation is still partial, so we do not\nclaim retrieval improves accuracy.",
+            f"Our completed evaluation measured {percent(plain.get('accuracy'))} accuracy without "
+            f"retrieval and {percent(rag.get('accuracy'))} with retrieval.",
+        )
     (output / "ONE_MINUTE_SCRIPT.md").write_text(
         "# One-minute presentation script\n\n" + speech + f"\n\nWord count: {len(speech.split())}. "
-        "If the complete experiment finishes, update the partial-evaluation sentence from verified results.\n"
+        + ("Complete held-out results; failures remain included.\n" if complete else
+           "If the complete experiment finishes, update the partial-evaluation sentence from verified results.\n")
     )
     (output / "evaluation-aggregate.json").write_text(json.dumps(snapshot, indent=2))
     print(f"Rendered submission source: {n}/368 pairs; {len(speech.split())} script words")

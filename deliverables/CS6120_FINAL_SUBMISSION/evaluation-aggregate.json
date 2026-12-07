@@ -1,149 +1,149 @@
 {
-  "paired_completed": 173,
-  "recorded_predictions": 346,
+  "paired_completed": 368,
+  "recorded_predictions": 736,
   "expected_predictions": 736,
-  "not_recorded": 390,
-  "completion_status": "PARTIAL_OR_UNKNOWN",
+  "not_recorded": 0,
+  "completion_status": "COMPLETE",
   "differences": {
-    "accuracy": -0.08092485549132955,
-    "macro_f1": -0.08411521129743371
+    "accuracy": -0.048913043478260865,
+    "macro_f1": -0.041946022064222266
   },
-  "snapshot_at": "2026-12-07T21:42:51.323878+00:00",
+  "snapshot_at": "2026-12-07T22:49:16.963867+00:00",
   "public_origin": "https://accountability-trout-celebrate-moore.trycloudflare.com",
   "modes": {
     "LLM_WITHOUT_RAG": {
-      "count": 173,
-      "accuracy": 0.8439306358381503,
-      "macro_f1": 0.7623468025725032,
-      "macro_precision": 0.8460181793515127,
-      "macro_recall": 0.7642334042050556,
-      "completed": 173,
+      "count": 368,
+      "accuracy": 0.845108695652174,
+      "macro_f1": 0.7706468591241924,
+      "macro_precision": 0.8513660427301948,
+      "macro_recall": 0.7700975932688406,
+      "completed": 368,
       "failed": 0,
       "per_class": {
         "SAME_EVENT": {
-          "precision": 0.717948717948718,
-          "recall": 1.0,
-          "f1": 0.835820895522388,
-          "support": 56
+          "precision": 0.725609756097561,
+          "recall": 0.9834710743801653,
+          "f1": 0.8350877192982457,
+          "support": 121
         },
         "FOLLOW_UP_EVENT": {
-          "precision": 0.8571428571428571,
-          "recall": 0.35294117647058826,
-          "f1": 0.5,
-          "support": 34
+          "precision": 0.875,
+          "recall": 0.37333333333333335,
+          "f1": 0.5233644859813085,
+          "support": 75
         },
         "UNRELATED_EVENT": {
-          "precision": 0.9629629629629629,
-          "recall": 0.9397590361445783,
-          "f1": 0.9512195121951219,
-          "support": 83
+          "precision": 0.9534883720930233,
+          "recall": 0.9534883720930233,
+          "f1": 0.9534883720930233,
+          "support": 172
         }
       },
       "confusion_matrix": {
         "SAME_EVENT": {
-          "SAME_EVENT": 56,
-          "FOLLOW_UP_EVENT": 0,
+          "SAME_EVENT": 119,
+          "FOLLOW_UP_EVENT": 2,
           "UNRELATED_EVENT": 0,
           "INVALID": 0
         },
         "FOLLOW_UP_EVENT": {
-          "SAME_EVENT": 19,
-          "FOLLOW_UP_EVENT": 12,
-          "UNRELATED_EVENT": 3,
+          "SAME_EVENT": 39,
+          "FOLLOW_UP_EVENT": 28,
+          "UNRELATED_EVENT": 8,
           "INVALID": 0
         },
         "UNRELATED_EVENT": {
-          "SAME_EVENT": 3,
+          "SAME_EVENT": 6,
           "FOLLOW_UP_EVENT": 2,
-          "UNRELATED_EVENT": 78,
+          "UNRELATED_EVENT": 164,
           "INVALID": 0
         }
       },
       "invalid_response_rate": 0.0,
       "inference_ms": {
-        "mean": 3218.1683367076516,
-        "median": 3093.6836259206757,
-        "measurements": 173
+        "mean": 3147.3356930120804,
+        "median": 3002.9783139470965,
+        "measurements": 368
       },
       "retrieval_ms": {
         "mean": 0.0,
         "median": 0.0,
-        "measurements": 173
+        "measurements": 368
       },
       "total_ms": {
-        "mean": 3704.5328348001594,
-        "median": 3592.9600851377472,
-        "measurements": 173
+        "mean": 3602.2711962713915,
+        "median": 3451.017584418878,
+        "measurements": 368
       },
       "failure_categories": {}
     },
     "LLM_WITH_RAG": {
-      "count": 173,
-      "accuracy": 0.7630057803468208,
-      "macro_f1": 0.6782315912750695,
-      "macro_precision": 0.7604336043360433,
-      "macro_recall": 0.6713028584927947,
-      "completed": 164,
-      "failed": 9,
+      "count": 368,
+      "accuracy": 0.7961956521739131,
+      "macro_f1": 0.7287008370599701,
+      "macro_precision": 0.7975079977806897,
+      "macro_recall": 0.7194701774617208,
+      "completed": 354,
+      "failed": 14,
       "per_class": {
         "SAME_EVENT": {
-          "precision": 0.7,
-          "recall": 0.875,
-          "f1": 0.7777777777777777,
-          "support": 56
+          "precision": 0.7417218543046358,
+          "recall": 0.9256198347107438,
+          "f1": 0.8235294117647058,
+          "support": 121
         },
         "FOLLOW_UP_EVENT": {
-          "precision": 0.6666666666666666,
-          "recall": 0.23529411764705882,
-          "f1": 0.3478260869565218,
-          "support": 34
+          "precision": 0.7272727272727273,
+          "recall": 0.32,
+          "f1": 0.4444444444444444,
+          "support": 75
         },
         "UNRELATED_EVENT": {
-          "precision": 0.9146341463414634,
-          "recall": 0.9036144578313253,
-          "f1": 0.9090909090909091,
-          "support": 83
+          "precision": 0.9235294117647059,
+          "recall": 0.9127906976744186,
+          "f1": 0.9181286549707601,
+          "support": 172
         }
       },
       "confusion_matrix": {
         "SAME_EVENT": {
-          "SAME_EVENT": 49,
-          "FOLLOW_UP_EVENT": 2,
+          "SAME_EVENT": 112,
+          "FOLLOW_UP_EVENT": 3,
           "UNRELATED_EVENT": 0,
-          "INVALID": 5
+          "INVALID": 6
         },
         "FOLLOW_UP_EVENT": {
-          "SAME_EVENT": 17,
-          "FOLLOW_UP_EVENT": 8,
-          "UNRELATED_EVENT": 7,
-          "INVALID": 2
+          "SAME_EVENT": 35,
+          "FOLLOW_UP_EVENT": 24,
+          "UNRELATED_EVENT": 13,
+          "INVALID": 3
         },
         "UNRELATED_EVENT": {
           "SAME_EVENT": 4,
-          "FOLLOW_UP_EVENT": 2,
-          "UNRELATED_EVENT": 75,
-          "INVALID": 2
+          "FOLLOW_UP_EVENT": 6,
+          "UNRELATED_EVENT": 157,
+          "INVALID": 5
         }
       },
-      "invalid_response_rate": 0.05202312138728324,
+      "invalid_response_rate": 0.03804347826086957,
       "inference_ms": {
-        "mean": 3959.890297708247,
-        "median": 3887.4677519779652,
-        "measurements": 173
+        "mean": 3865.97567911952,
+        "median": 3766.5032100048847,
+        "measurements": 368
       },
       "retrieval_ms": {
-        "mean": 10861.278399559293,
-        "median": 8920.340586919338,
-        "measurements": 173
+        "mean": 11609.33437275589,
+        "median": 9935.402962495573,
+        "measurements": 368
       },
       "total_ms": {
-        "mean": 15355.610984880235,
-        "median": 13916.259880992584,
-        "measurements": 173
+        "mean": 15984.842551858848,
+        "median": 14896.170694439206,
+        "measurements": 368
       },
       "failure_categories": {
-        "unsupported_or_duplicate_citation": 3,
-        "unsupported_citation_quote": 6
+        "unsupported_or_duplicate_citation": 4,
+        "unsupported_citation_quote": 10
       }
     }
   },
@@ -169,10 +169,10 @@
     }
   },
   "paired_outcomes": {
-    "both_correct": 125,
-    "both_incorrect": 20,
-    "rag_regression": 21,
-    "rag_correction": 7
+    "both_correct": 275,
+    "both_incorrect": 39,
+    "rag_regression": 36,
+    "rag_correction": 18
   },
   "paired_cases": [
     {

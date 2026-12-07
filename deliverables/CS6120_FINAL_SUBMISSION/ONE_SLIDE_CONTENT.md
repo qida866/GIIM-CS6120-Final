@@ -19,9 +19,9 @@ local Qwen3-4B / Ollama Metal -> structured classification + citation checks.
 **Demo prompt:** "Do these English and Chinese articles describe the same event,
 a linked follow-up, or unrelated events? Compare with and without retrieval."
 
-**Measured status (2026-12-07T21:42:51.323878+00:00):** 173/368 paired test records.
-Non-RAG accuracy 84.39%; RAG 76.30%.
-PARTIAL results, not final research accuracy.
+**Measured status (2026-12-07T22:49:16.963867+00:00):** 368/368 paired test records.
+Non-RAG accuracy 84.51%; RAG 79.62%.
+Full paired run recorded; inspect failed outputs and limitations.
 
 **Challenges:** Follow-up reasoning; irrelevant evidence; unknown dates; safe citations;
 shared-host latency. Validation follow-up remains SAME/SAME in both modes.

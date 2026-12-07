@@ -15,7 +15,7 @@ This supersedes the pending-annotation statements preserved in `cs6120-evidence/
 | Clickable original citations | VERIFIED for implementation and representative URLs | Existing safe-link frontend tests pass; six validation input originals return HTTP 200. Prior browser-click evidence remains historical; no new browser click is claimed. |
 | Verifiable model backend | VERIFIED | Anonymous controlled probe succeeds, sanitized status shows model/digest/settings and observed full GPU residency. Raw administration remains unavailable. |
 | Human-annotated dataset | COMPLETE | Live ledger: 560/560 reviews, 500 finalized pairs, 497 approvals, three rejections, 60 double reviews, no pending/unresolved. |
-| Fair RAG vs. non-RAG comparison | PARTIAL | Same frozen model/settings/pairs and durable paired outcomes; partial run until all 368 complete. Fixed order, undated evidence and residual translation overlap remain explicit confounds. |
+| Fair RAG vs. non-RAG comparison | COMPLETE, with methodological limitations | All 368 pairs / 736 outcomes recorded by 2:48:51 PM; same frozen model/settings/pairs, 14 RAG failures retained. Transport/cooldown changed during recovery. Fixed order, undated evidence and residual translation overlap remain explicit confounds. |
 | Reproducible methodology | VERIFIED with limits | Dataset/corpus/code/model fingerprints, quarantine, failed-result accounting, bounded serial HTTP runner and unchanged-config resume. Crash recovery deliberately requires investigation. |
 | Public grading endpoint | VERIFIED at check time | New free Quick Tunnel, public no-cookie pages/APIs and real inference. Mac/connector/internet dependent; no uptime guarantee. |
 

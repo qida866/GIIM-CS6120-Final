@@ -1,8 +1,8 @@
 # Frozen human-reviewed RAG versus non-RAG study
 
-The December 7 run uses **368 held-out test pairs**, from 497 human approvals and three rejections. The separate 129 validation pairs are not scored or used to tune against test answers. Eight earlier development exposures are quarantined. See [dated aggregate measurements](cs6120-evidence/grading-evaluation-aggregate.json) and the [submission report](../deliverables/CS6120_FINAL_SUBMISSION/FINAL_PROJECT_REPORT.md). Partial results remain provisional.
+The December 7 run uses **368 held-out test pairs**, from 497 human approvals and three rejections. The separate 129 validation pairs are not scored or used to tune against test answers. Eight earlier development exposures are quarantined. See [dated aggregate measurements](cs6120-evidence/grading-evaluation-aggregate.json) and the [submission report](../deliverables/CS6120_FINAL_SUBMISSION/FINAL_PROJECT_REPORT.md). The run completed at **2:48:51 PM Pacific on December 7**: all 368 pairs / 736 predictions. Non-RAG accuracy is 84.51% (Macro-F1 0.7706); RAG is 79.62% (Macro-F1 0.7287), including 14 failed citation outputs. No further held-out inference is needed. Earlier partial snapshots remain historical.
 
-## Protocol actually running
+## Protocol used
 
 `scripts/cs6120_grading_evaluate.py` submits serial comparisons to the live API's shared inference gate. It does not stop the API or load a second encoder. Both modes use Qwen3:4b Q4_K_M, the same digest, 16,384 context, temperature 0, seed 42, output cap 1,024, batch 64 and keep-alive 300. RAG adds Top-K 3 attributed evidence within 2,048 UTF-8 bytes (a conservative token bound). No commercial API fallback is used.
 

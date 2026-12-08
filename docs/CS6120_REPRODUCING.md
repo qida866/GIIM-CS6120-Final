@@ -1,18 +1,18 @@
-# Reproducing the private CS6120 delivery
+# Reproducing the public CS6120 anonymous demo
 
-Repository: https://github.com/qida866/GIIM-CS6120-Final (private). Source baseline: `cc08cc4447e88f5636f78289237a2eefb52c0c63`; this is the initial packaging baseline; the current grading feature adds anonymous access and frozen paired evaluation. The existing public `qida866/giim` repository is a separate project destination and is not modified by this delivery.
+Repository: https://github.com/qida866/GIIM-CS6120-Final (public). Source baseline: `cc08cc4447e88f5636f78289237a2eefb52c0c63`; this is the initial packaging baseline; the current grading feature adds anonymous access and frozen paired evaluation. The existing public `qida866/giim` repository is a separate project destination and is not modified by this delivery.
 
 ## What is included and excluded
 
 Included: `apps/api`, `apps/agent`, `apps/mcp_server`, `frontend`, `scripts`, `alembic`, Docker/Compose configuration, dependency locks, tests, authored smoke fixtures, aggregate results, attributed development examples, screenshots and course reports. No implementation requires copying a developer's credentials.
 
-Excluded: private `.env` files, account/password files, session state, SQLite/PostgreSQL/vector databases and dumps, raw corpus downloads, annotation ledgers, local predictions and model weights. These are generated locally. Private GitHub visibility does not authorize redistribution of publisher material. Follow [dataset provenance](CS6120_DATASET.md) and [licensing](licensing.md); no new source-code license is granted by this publication.
+Excluded: private `.env` files, account/password files, session state, SQLite/PostgreSQL/vector databases and dumps, raw corpus downloads, annotation ledgers, local predictions and model weights. These are generated locally. Public GitHub visibility does not authorize redistribution of publisher material. Follow [dataset provenance](CS6120_DATASET.md) and [licensing](licensing.md); no new source-code license is granted by this publication.
 
 ## Fresh-machine prerequisites
 
-Use Docker Desktop/Engine with Compose v2, Python 3, Git, and internet access for dependencies, the licensed corpus and model downloads. Allow at least 12–16 GB available host RAM and enough disk for image layers, BGE-M3, Qwen and databases. CPU inference is slow. The final demo used native Apple Metal, Qwen3-4B Q4, 16,384 context and temperature 0; the portable CPU configuration below is a fallback and is not a reproduction of native GPU latency.
+Use Docker Desktop/Engine with Compose v2, Python 3, Node.js (frontend tests), Git, and internet access for dependencies, the licensed corpus and model downloads. Allow at least 12–16 GB available host RAM and enough disk for image layers, BGE-M3, Qwen and databases. CPU inference is slow. The final demo used native Apple Metal, Qwen3-4B Q4, 16,384 context and temperature 0; the portable CPU configuration below is a fallback with context 8,192, unload-on-completion and embedding release. It is not the frozen formal model configuration or a reproduction of native GPU latency. The optional Metal overlay retains the recorded context 16,384 and keep-alive 300; neither configuration is changed by this anonymous-access update.
 
-Clone this private repository using your own GitHub authentication. Never embed a token in its URL:
+Clone this public repository without credentials. Never embed a token in its URL:
 
 ```sh
 git clone https://github.com/qida866/GIIM-CS6120-Final.git
@@ -71,9 +71,9 @@ lab run --rm -T --no-deps api python -m scripts.cs6120_candidates \
 
 The corpus retains original Wikinews URLs, curator/source provenance and license attribution. Missing dates remain unknown. Candidates are automatically suggested examples, **not human annotations**. The generator refuses to overwrite its output; preserve completed review data.
 
-## Create individual accounts and review assignments
+## Optional protected accounts and review assignments
 
-Use the existing interactive hashing utility; enter new unique passwords privately. Do not reuse the hosting Mac's demonstration credentials. The example usernames below are newly created local identities:
+Public viewing and bounded inference do not require an account. You can start the API with `lab up -d --no-deps --wait api` after indexing. Annotation and administration fail closed until accounts are configured. For review work, use the existing interactive hashing utility; enter new unique passwords privately. Do not reuse the hosting Mac's demonstration credentials. The example usernames below are newly created local identities:
 
 ```sh
 python3 -m scripts.cs6120_access --file .runs/cs6120/access.json --user owner --role owner
@@ -89,9 +89,9 @@ PY
 lab up -d --no-deps --wait api
 ```
 
-Open http://127.0.0.1:18005/cs6120 and the connected `/event-lab`, `/corpus`, `/annotation`, `/evaluation`, `/system-status` pages. Use `/cs6120/login` to sign in. Annotation requires reviewer/owner permissions; the professor viewer cannot modify annotations. The 500-pair ledger and its assignments are local data. Follow [annotation guidelines](CS6120_ANNOTATION_GUIDE.md) and [team workflow](CS6120_TEAM_GUIDE.md). Existing assignments cannot be silently changed by rerunning setup.
+Open http://localhost:18005/cs6120 and the connected `/event-lab`, `/corpus`, `/annotation`, `/evaluation`, `/system-status` pages. Overview, Event Lab, Corpus, Evaluation and System Status are anonymous by default; use `/cs6120/login` only for protected work. Secure cookies are retained, so use `localhost` locally or HTTPS externally. Annotation requires reviewer/owner permissions; the professor viewer cannot modify annotations. The 500-pair ledger and its assignments are local data. Follow [annotation guidelines](CS6120_ANNOTATION_GUIDE.md) and [team workflow](CS6120_TEAM_GUIDE.md). Existing assignments cannot be silently changed by rerunning setup.
 
-For the recorded native Metal configuration, install/start native Ollama using [the native guide](CS6120_LATENCY_BENCHMARK.md) and `scripts/cs6120_native.sh`, then append `-f compose.cs6120.metal.yml` to the Compose helper. Keep raw Ollama on loopback. Do not assume GPU acceleration merely because its model catalog is reachable; use the authenticated System Status model probe and inspect actual GPU residency.
+For the recorded native Metal configuration, install/start native Ollama using [the native guide](CS6120_LATENCY_BENCHMARK.md) and `scripts/cs6120_native.sh`, then append `-f compose.cs6120.metal.yml` to the Compose helper. Keep raw Ollama on loopback. Do not assume GPU acceleration merely because its model catalog is reachable; use the bounded System Status model probe and inspect actual GPU residency.
 
 ## Evaluation and tests
 
@@ -110,10 +110,23 @@ node --test tests/cs6120_frontend.test.cjs
 
 Skip `createdb` if that dedicated test database already exists; do not drop it. Node.js is needed for frontend tests. Tests enforce a `_test` database suffix. Two paid-provider tests are excluded deliberately; do not run them without provider credentials and spending approval. Agent/MCP dependencies are separate: follow [Agent/MCP setup and tests](mcp-agent.md). Historical verified results are in [the final verification record](CS6120_FINAL_VERIFICATION.md); the private publication audit records fresh checks separately. A complete clean-machine image build, corpus download/index and GPU run were not repeated during publication, to avoid interrupting the live website.
 
+## Restore private study artifacts without resetting data
+
+A fresh clone does not contain the original review ledger, frozen labels or prediction records. The completed aggregate report is in `deliverables/CS6120_FINAL_SUBMISSION/`. Do not present new heuristic candidates as the original approvals or run the evaluator to manufacture the recorded results.
+
+For an authorized backup restoration, use a **new isolated Compose project and empty destination directories**, never the currently running installation. Restore the private corpus and review ledger to the paths configured by `compose.cs6120.yml`; preserve account files separately. Restore `frozen-v3/` and `formal-evaluation/` under your private `.runs/cs6120/` directory, including `manifest.json`, `reviewed.jsonl`, `evaluation_config.json` and `predictions.jsonl`. Set these container paths in the private Compose env file:
+
+```dotenv
+CS6120_FROZEN_DATASET_DIR=/app/.runs/event-lab/cs6120/frozen-v3
+CS6120_FORMAL_EVALUATION_DIR=/app/.runs/event-lab/cs6120/formal-evaluation
+```
+
+Verify backup checksums and ledger state before starting that new installation. Do not overwrite a nonempty destination. For PostgreSQL and Qdrant, follow [backup/restore operations](deployment.md), using only the new project's services/volumes; alternatively rebuild the vector index from the checksum-verified corpus using the importer/indexer above. Never attach the live Mac's volumes to a second writable instance. Model weights must be downloaded separately. The upstream corpus URL and model tags can change: the corpus checksum fails closed, and historical model/encoder fingerprints must match before claiming exact reproduction. CPU latency is not comparable to the recorded native Metal run.
+
 ## HTTPS and GitHub access
 
-The repository does not deploy or restart the current website. For a new host, review [application-protected temporary HTTPS](CS6120_TEMPORARY_HTTPS.md) and the current access implementation before exposure. Do not expose raw Ollama, PostgreSQL or Qdrant. The existing one-click launchers are configured for the original host; adapt private paths and Compose project settings before using them elsewhere. Temporary tunnel URLs can change.
+The repository does not deploy or restart the current website. For a new host, install the official `cloudflared` CLI and run `cloudflared tunnel --url http://localhost:18005` in a separate terminal. Set `CS6120_PUBLIC_ORIGIN` in the private Compose env file to the exact HTTPS origin it prints, then run `lab up -d --no-deps api` on that new installation. Keep both demo flags at their default `1`. Verify all five public pages and the protected annotation boundary before sharing. The older [application-protected temporary HTTPS guide](CS6120_TEMPORARY_HTTPS.md) describes the all-login option, not the default anonymous configuration. Do not expose raw Ollama, PostgreSQL or Qdrant. The existing one-click launchers are historical host-specific helpers and may load an older private override. Use the Compose recipe above on a new computer; do not copy those private overrides or run the launchers blindly. Temporary tunnel URLs can change.
 
-To invite teammates or the professor, open this repository on GitHub → **Settings → Collaborators → Add people**, select each person's GitHub account, and send the invitation. They must accept before cloning. Website usernames/passwords are unrelated to GitHub accounts. No invitations are sent by the publication process.
+To invite teammates or the professor, open this repository on GitHub → **Settings → Collaborators → Add people**, select each person's GitHub account, and send the invitation. Public read/clone access needs no invitation; invitations grant collaboration access. Website usernames/passwords are unrelated to GitHub accounts. No invitations are sent by the publication process.
 
 For a private repository owned by a personal account, GitHub collaborator access includes **write access**, not a selectable read-only role. If the professor should only view the project, share the application viewer account/report or discuss an organization-based repository with read permissions before changing ownership. See [GitHub invitation instructions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository) and [personal repository permissions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository).

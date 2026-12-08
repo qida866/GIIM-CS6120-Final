@@ -210,3 +210,35 @@ def test_public_corpus_counts_preserve_legacy_ledger_without_schema_writes(tmp_p
     before = path.read_bytes()
     assert annotation_state_counts(path) == {"approved": 1}
     assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize("anonymous", ["1", "0"])
+async def test_fresh_install_without_accounts_keeps_sensitive_routes_closed(
+    tmp_path, monkeypatch, anonymous
+):
+    """Course defaults permit visitors, never an implicit reviewer/admin account."""
+    monkeypatch.setenv("CS6120_PUBLIC_DEMO", "1")
+    monkeypatch.setenv("CS6120_ANONYMOUS_DEMO", anonymous)
+    missing = tmp_path / "not-created-access.json"
+    monkeypatch.setenv("CS6120_AUTH_FILE", str(missing))
+    app = FastAPI()
+
+    @app.api_route("/{path:path}", methods=["GET", "POST"])
+    async def endpoint(path: str):
+        return {"status": "ok"}
+
+    app.add_middleware(DemoAccess)
+    async with AsyncClient(
+        transport=ASGITransport(app=app), base_url="https://course.test"
+    ) as visitor:
+        for path in ["/cs6120", "/event-lab", "/corpus", "/evaluation", "/system-status"]:
+            assert (await visitor.get(path)).status_code == (200 if anonymous == "1" else 303)
+        assert (await visitor.get("/annotation")).status_code == 303
+        for path in [
+            "/api/v1/cs6120/review/pairs",
+            "/api/v1/cs6120/admin",
+            "/api/v1/ingestion/trigger",
+        ]:
+            assert (await visitor.get(path)).status_code == 401
+            assert (await visitor.post(path, json={})).status_code == 401
+    assert not missing.exists()

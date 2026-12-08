@@ -8,8 +8,13 @@ services:
       CS6120_AUTH_FILE: /app/.runs/event-lab/cs6120/access.json
       CS6120_EXAMPLES_PATH: /app/.runs/event-lab/cs6120/examples.json
       CS6120_EVALUATION_DIR: /app/.runs/event-lab/cs6120/evaluation
+      # Optional private restored artifacts; never bundled with a fresh clone.
+      CS6120_FROZEN_DATASET_DIR: ${CS6120_FROZEN_DATASET_DIR:-}
+      CS6120_FORMAL_EVALUATION_DIR: ${CS6120_FORMAL_EVALUATION_DIR:-}
       CS6120_MAINTENANCE: ${CS6120_MAINTENANCE:-0}
-      CS6120_PUBLIC_DEMO: ${CS6120_PUBLIC_DEMO:-0}
+      # Restrict exposed routes while allowing the five public course pages.
+      CS6120_PUBLIC_DEMO: ${CS6120_PUBLIC_DEMO:-1}
+      CS6120_ANONYMOUS_DEMO: ${CS6120_ANONYMOUS_DEMO:-1}
       CS6120_PUBLIC_ORIGIN: ${CS6120_PUBLIC_ORIGIN:-}
     volumes:
       - ${CS6120_DATA_DIR:-./.runs/cs6120}:/app/.runs/event-lab/cs6120

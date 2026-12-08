@@ -3,7 +3,7 @@
 
 **Current submission:** [Report and PDF](deliverables/CS6120_FINAL_SUBMISSION/) · [Demo guide](deliverables/CS6120_FINAL_SUBMISSION/DEMO_GUIDE.md) · [Grading operations](docs/CS6120_GRADING_OPERATIONS.md).
 
-**Private CS6120 source delivery:** [qida866/GIIM-CS6120-Final](https://github.com/qida866/GIIM-CS6120-Final). Start with the [clean-machine reproduction guide](docs/CS6120_REPRODUCING.md), [course report](docs/CS6120_FINAL_REPORT.md), and [professor demo guide](docs/CS6120_DEMO_GUIDE.md). This repository includes the complete backend/frontend, local RAG, independent annotation, resumable evaluation, Docker setup, tests and prior Agent/MCP system. Runtime credentials, article databases, raw datasets and model weights are intentionally excluded. The December 7 database audit verifies all 560 assigned reviews submitted, 497 approved pairs and 3 rejected pairs, with no pending decisions or unresolved disagreements. The frozen 368-pair held-out evaluation completed December 7 at 2:48:51 PM Pacific: 736 predictions, non-RAG accuracy 84.51% / Macro-F1 0.7706, RAG accuracy 79.62% / Macro-F1 0.7287. All 14 RAG citation failures remain counted; retrieval did not improve accuracy in this configuration. Historical metrics below are not new research results. See the [grading release](docs/CS6120_GRADING_RELEASE.md).
+**Public CS6120 source repository:** [qida866/GIIM-CS6120-Final](https://github.com/qida866/GIIM-CS6120-Final). Start with the [clean-machine reproduction guide](docs/CS6120_REPRODUCING.md), [course report](docs/CS6120_FINAL_REPORT.md), and [professor demo guide](docs/CS6120_DEMO_GUIDE.md). This repository includes the complete backend/frontend, local RAG, blinded annotation, resumable evaluation, Docker setup, tests and prior Agent/MCP system. Runtime credentials, article databases, raw datasets and model weights are intentionally excluded. The December 7 database audit verifies all 560 assigned reviews submitted, 497 approved pairs and 3 rejected pairs, with no pending decisions or unresolved disagreements. The frozen 368-pair held-out evaluation completed December 7 at 2:48:51 PM Pacific: 736 predictions, non-RAG accuracy 84.51% / Macro-F1 0.7706, RAG accuracy 79.62% / Macro-F1 0.7287. All 14 RAG citation failures remain counted; retrieval did not improve accuracy in this configuration. Historical metrics below are not new research results. See the [grading release](docs/CS6120_GRADING_RELEASE.md).
 
 **Multilingual reporting → coherent stories → attributable evidence.**
 
@@ -54,7 +54,7 @@ The course extension studies **Cross-lingual News Event Relationship Classificat
 
 The final full scan verifies **14,887 unique real indexed Wikinews articles**, **15,317 valid 1,024D BGE-M3 vectors**, **33 languages** and **100% indexing coverage**. Article IDs and chunk counts are distinguished. The corpus is historical and unevenly distributed; 9,663 dates are unknown/unparsed.
 
-There are **500 automatically suggested real pairs**, including **484 cross-lingual pairs**, and **zero fabricated human approvals**. Three individual reviewers have blinded, balanced assignments and a 60-pair independent overlap, with UNSURE, save/resume, optimistic edit versions, explicit owner adjudication, agreement statistics and approved-only exports. On December 7, the live ledger verified all 560 submissions and 500 finalized decisions: 497 human-approved and 3 rejected. All 60 overlap pairs have both independent reviews. Approved-only freezing yields 368 held-out test pairs and 129 validation pairs; eight earlier development exposures are quarantined from testing. The approved formal paired study ran December 7 from 12:06 PM to 2:48:51 PM Pacific through the live shared inference gate, completing all 368 pairs. The runner quarantines exposed development examples, verifies a frozen prompt/model/corpus protocol, saves intermediate predictions and resumes unchanged work.
+There are **500 automatically suggested real pairs**, including **484 cross-lingual pairs**, and **account-attributed review records**. Three individual reviewers have blinded, balanced assignments and a 60-pair double-assigned overlap, with UNSURE, save/resume, optimistic edit versions, explicit owner adjudication, agreement statistics and approved-only exports. On December 7, the live ledger verified all 560 submissions and 500 finalized decisions: 497 approved and 3 rejected. All 60 overlap pairs have both assigned reviews. Approved-only freezing yields 368 held-out test pairs and 129 validation pairs; eight earlier development exposures are quarantined from testing. The approved formal paired study ran December 7 from 12:06 PM to 2:48:51 PM Pacific through the live shared inference gate, completing all 368 pairs. The runner quarantines exposed development examples, verifies a frozen prompt/model/corpus protocol, saves intermediate predictions and resumes unchanged work.
 
 The final local configuration uses self-hosted **Qwen3-4B Q4**, native Apple Metal, context 16,384, temperature 0 and identical settings for both modes. Twelve final development predictions completed with strict citation-ID/quote validation. Semantic failures remain: Discovery was UNRELATED without RAG and FOLLOW_UP with RAG; its earlier SAME/SAME failure is preserved. These developer-visible examples do not establish held-out accuracy or RAG improvement. The historical six authored pairs remain labeled as smoke evidence.
 
@@ -62,7 +62,7 @@ The December 7 free temporary HTTPS grading preview allows anonymous viewing and
 
 Historical final local regressions: **243 backend + 175 Agent/MCP + 4 frontend tests passed (422 total)**; two existing paid-provider tests were deselected. December 7 grading-change verification and its environment-related integration failures are recorded separately in the grading release report. Earlier failed intermediate runs remain recorded. See [acceptance evidence](docs/CS6120_ACCEPTANCE_CHECKLIST.md), [academic report](docs/CS6120_FINAL_REPORT.md), [data provenance](docs/CS6120_DATASET.md), [architecture](docs/CS6120_ARCHITECTURE.md), [evaluation protocol](docs/CS6120_EVALUATION.md), [deployment](docs/CS6120_DEPLOYMENT.md), [team guide](docs/CS6120_TEAM_GUIDE.md), and [presentation/demo](docs/CS6120_PRESENTATION.md).
 
-The current Mac has separate local/start-external/stop-external Desktop launchers. On a new machine, follow the explicit dependency, corpus import, model and private account setup in the deployment guide; raw datasets, weights, credentials and local volumes are intentionally excluded from Git. The final course source is delivered in this **private** repository. The existing public `qida866/giim` repository is unchanged. See the [reproduction and collaborator instructions](docs/CS6120_REPRODUCING.md).
+The current Mac has separate local/start-external/stop-external Desktop launchers. On a new machine, follow the explicit dependency, corpus import, model and private account setup in the deployment guide; raw datasets, weights, credentials and local volumes are intentionally excluded from Git. The final course source is delivered in this **public** repository. The existing public `qida866/giim` repository is unchanged. See the [reproduction and collaborator instructions](docs/CS6120_REPRODUCING.md).
 
 ## December 7 grading mode
 
@@ -71,7 +71,7 @@ loopback transport and no inter-pair cooldown. The original recorded predictions
 frozen inference protocol are preserved; operational speed and model latency are
 reported separately. See the [recovery record](docs/CS6120_EVALUATION_RECOVERY.md).
 
-The opt-in anonymous demo was deployed on December 7 with operator approval and verified through public HTTPS. Set `CS6120_PUBLIC_DEMO=1` and `CS6120_ANONYMOUS_DEMO=1` together. Public visitors can use `/cs6120`, `/event-lab`, `/corpus`, `/evaluation` and `/system-status`; optional Sign In preserves authenticated annotation and administration. Public progress is read transactionally from the SQLite annotation ledger, while news remains in PostgreSQL. No reviewer identities or individual votes are included in public totals.
+The anonymous demo was deployed on December 7 with operator approval and verified through public HTTPS. The README course startup uses `compose.cs6120.yml`, which now defaults both `CS6120_PUBLIC_DEMO=1` and `CS6120_ANONYMOUS_DEMO=1`; no visitor account is required. Set only `CS6120_ANONYMOUS_DEMO=0` to opt into a fully login-protected preview. Public visitors can use `/cs6120`, `/event-lab`, `/corpus`, `/evaluation` and `/system-status`; optional Sign In preserves authenticated annotation and administration. Public progress is read transactionally from the SQLite annotation ledger, while news remains in PostgreSQL. No reviewer identities or individual votes are included in public totals.
 
 The public inference gate permits one analysis at a time, with no hidden queue and shared request quotas. Anonymous job results are scoped to an opaque HttpOnly session. Do not expose Ollama, PostgreSQL or Qdrant ports. Keep the Mac awake throughout grading and obtain the current temporary HTTPS URL from the private tunnel launcher.
 
@@ -148,6 +148,25 @@ The Phase 3 suite passed **132 tests** in development and a standalone image. A 
 See the [full methodology, failed trials and limitations](PHASE3_EVENT_RECALL_REPORT.md), [public aggregate measurements](evaluation/phase3-summary.json), and [test report](FINAL_TEST_REPORT.md). Original publisher excerpts and raw review outputs are withheld from this public release. The authored synthetic demo does not reproduce those historical measurements; see [data licensing](docs/licensing.md#news-and-evaluation-data).
 
 ## Quick start
+
+### CS6120 anonymous demo (recommended)
+
+Follow the complete [fresh-machine startup, corpus import and vector rebuild instructions](docs/CS6120_REPRODUCING.md). They use the isolated CS6120 Compose stack, local Qwen3-4B, and anonymous demo mode by default. No commercial API key is required. Do not run the legacy briefing commands below when setting up the course demo.
+
+| Page | Local URL | Access |
+|---|---|---|
+| Overview | http://localhost:18005/cs6120 | Anonymous |
+| Event Intelligence Lab | http://localhost:18005/event-lab | Anonymous, bounded inference |
+| Corpus | http://localhost:18005/corpus | Anonymous |
+| Evaluation | http://localhost:18005/evaluation | Anonymous |
+| System Status | http://localhost:18005/system-status | Anonymous |
+| Annotation | http://localhost:18005/annotation | Reviewer/owner login |
+
+Administrative operations remain restricted. Use `localhost` for local browser access; public access requires HTTPS and the matching `CS6120_PUBLIC_ORIGIN`. Session cookies remain Secure/HttpOnly. Raw database, vector and Ollama ports are not published.
+
+A clone includes the completed aggregate report, not the hosting Mac’s private corpus, review ledger, frozen labels or 736 per-prediction records. Import/index the licensed corpus locally, and either complete new reviews/evaluation or restore authorized private backups into a separate installation. A fresh dashboard must not be mistaken for a copy of the completed hosted study. The hosted 14,887 articles, 15,317 vectors, 497 approved pairs and 368-pair/736-prediction study are preserved separately. See [verification of this update](docs/CS6120_ANONYMOUS_RELEASE.md).
+
+### Original GIIM briefing stack (separate workflow)
 
 Requires Docker Engine/Desktop with Compose v2 and Python 3 for generating local configuration. Allow roughly 8 GB RAM for light CPU usage and several GB of disk for the image and model cache; capacity has not been load-tested. Initial dependency/model downloads need internet access. Feed refreshes require network access; AI review additionally needs a privately configured provider key.
 
@@ -266,4 +285,4 @@ Key APIs: `GET /api/v1/events/today`, `GET /api/v1/events/{id}`, `POST /api/v1/s
 
 **No project code license has been selected.** Public visibility alone is not an open-source license. See [licensing decisions and third-party materials](docs/licensing.md) for MIT/Apache-2.0 implications, bge-m3's upstream license and the separate rights in news content. No license for publisher articles or model weights is granted by this repository.
 
-Built with the open-source components named above. Development included AI-assisted implementation and evaluation; the recorded label review is machine-assisted, not independent human validation. [Security guidance](SECURITY.md) · [Contribution workflow](CONTRIBUTING.md).
+Built with the open-source components named above. Development included AI-assisted implementation and evaluation. Historical Phase 3 labels were model-assisted. The final course ledger records assigned account submissions and owner adjudication; records alone do not establish human authorship or independent review. [Security guidance](SECURITY.md) · [Contribution workflow](CONTRIBUTING.md).
